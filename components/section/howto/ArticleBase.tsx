@@ -36,8 +36,8 @@ export function Article(
           {/* ===== IMPORTANT NOTES SECTION ===== */}
           {importantNotes?.length > 0 && (
             <div>
-              <h6 class={`${subtitleNeutral}`}>
-                <span class="font-black text-color-neutral-400 pr-1">
+              <h6 class={`${subtitleNeutral} !font-black`}>
+                <span class="text-color-neutral-500 pr-1.5">
                   !
                 </span>IMPORTANT
               </h6>
