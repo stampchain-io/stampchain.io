@@ -50,7 +50,7 @@ const ItemHeader = ({
   return (
     <div class="flex flex-row justify-between items-center gap-3 w-full relative">
       <div class="flex items-end">
-        <p class="text-2xl mobileMd:text-3xl mobileLg:text-4xl desktop:text-5xl font-extralight text-color-purple-light">
+        <p class="text-2xl mobileMd:text-3xl mobileLg:text-4xl desktop:text-5xl font-extralight text-color-primary-300">
           {title}
         </p>
       </div>
@@ -236,7 +236,7 @@ function DispenserRow(
 
   return (
     <div
-      class={`flex justify-between ${container1} rounded-2xl hover:border-color-purple-light ${shadowGlowPurple} border-2 border-transparent`}
+      class={`flex justify-between ${container1} rounded-2xl hover:border-color-primary-300 ${shadowGlowPurple} border-2 border-transparent`}
     >
       <div class="flex p-3 mobileLg:p-6 gap-6 uppercase w-full">
         <a
@@ -283,11 +283,11 @@ function DispenserRow(
 
           <div class="flex justify-between flex-row w-full">
             <p
-              class={`text-base text-color-purple-semilight font-light text-ellipsis overflow-hidden ${
+              class={`text-base text-color-primary-400 font-light text-ellipsis overflow-hidden ${
                 view === "mobile" ? "tablet:w-full" : ""
               }`}
             >
-              <span class="font-bold text-color-purple-semilight text-base mobileLg:text-xl normal-case">
+              <span class="font-bold text-color-primary-400 text-base mobileLg:text-xl normal-case">
                 {/* Abbreviate origin address differently depending on screen size */}
                 <span class="mobileMd:hidden">
                   {abbreviateAddress(dispenser.origin, 4)}
@@ -319,17 +319,17 @@ function DispenserRow(
             </div>
           </div>
           <div class="text-center flex justify-between mt-[6px]">
-            <p class="text-base mobileLg:text-lg text-color-grey-semidark font-light">
+            <p class="text-base mobileLg:text-lg text-color-neutral-600 font-light">
               GIVE{" "}
-              <span class="font-bold text-color-grey-semilight">
+              <span class="font-bold text-color-neutral-400">
                 {Number(dispenser.give_quantity).toLocaleString()}
               </span>
             </p>
           </div>
           <div class="flex flex-row justify-between w-full">
-            <p class="text-base mobileLg:text-lg text-color-grey-semidark font-light">
+            <p class="text-base mobileLg:text-lg text-color-neutral-600 font-light">
               QUANTITY{" "}
-              <span class="font-bold text-color-grey-semilight">
+              <span class="font-bold text-color-neutral-400">
                 {dispenser.give_remaining === 0
                   ? Number(dispenser.escrow_quantity).toLocaleString()
                   : `${Number(dispenser.give_remaining).toLocaleString()}/${
@@ -338,7 +338,7 @@ function DispenserRow(
               </span>
             </p>
             <p
-              class={`text-color-grey-semidark text-lg font-light -mt-1 ${
+              class={`text-color-neutral-600 text-lg font-light -mt-1 ${
                 view === "mobile" ? "hidden mobileLg:block" : ""
               }`}
             >
@@ -346,17 +346,17 @@ function DispenserRow(
             </p>
           </div>
           <div class="flex flex-row justify-between w-full">
-            <p class="text-base mobileLg:text-lg text-color-grey-semidark font-light">
+            <p class="text-base mobileLg:text-lg text-color-neutral-600 font-light">
               PRICE{" "}
-              <span class="font-bold text-color-grey-semilight">
+              <span class="font-bold text-color-neutral-400">
                 {formatBTCAmount(Number(dispenser.btcrate), {
                   includeSymbol: false,
                 })}
               </span>{" "}
-              <span class="text-color-grey-semilight">{coinUnit()}</span>
+              <span class="text-color-neutral-400">{coinUnit()}</span>
             </p>
             <p
-              class={`text-xl mobileMd:text-2xl text-color-grey-semilight font-bold -mt-1 ${
+              class={`text-xl mobileMd:text-2xl text-color-neutral-400 font-bold -mt-1 ${
                 view === "mobile" ? "hidden mobileLg:block" : ""
               }`}
             >
@@ -364,7 +364,7 @@ function DispenserRow(
                 Number(dispenser.btcrate) * Number(dispenser.escrow_quantity),
                 { includeSymbol: false },
               )}{" "}
-              <span class="text-color-grey-semilight font-light">
+              <span class="text-color-neutral-400 font-light">
                 {coinUnit()}
               </span>
             </p>

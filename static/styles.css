@@ -115,15 +115,15 @@ b, strong {
 
 /* Custom scrollbar colors */
 .scrollbar-background-overlay {
-  @apply [&::-webkit-scrollbar-track]:bg-[var(--color-background)] [&::-webkit-scrollbar-thumb]:bg-[var(--color-neutral-700)] [&::-webkit-scrollbar-thumb]:opacity-50 [&::-webkit-scrollbar-thumb:hover]:bg-[var(--color-grey-semidark)];
+  @apply [&::-webkit-scrollbar-track]:bg-[var(--color-background)] [&::-webkit-scrollbar-thumb]:bg-[var(--color-neutral-700)] [&::-webkit-scrollbar-thumb]:opacity-50 [&::-webkit-scrollbar-thumb:hover]:bg-[var(--color-neutral-500)];
 }
 
 .scrollbar-background-layer1 {
-  @apply [&::-webkit-scrollbar-track]:bg-[var(--color-background)] [&::-webkit-scrollbar-thumb]:bg-[var(--color-neutral-700)] [&::-webkit-scrollbar-thumb]:opacity-50 [&::-webkit-scrollbar-thumb:hover]:bg-[var(--color-grey-semidark)];
+  @apply [&::-webkit-scrollbar-track]:bg-[var(--color-background)] [&::-webkit-scrollbar-thumb]:bg-[var(--color-neutral-700)] [&::-webkit-scrollbar-thumb]:opacity-50 [&::-webkit-scrollbar-thumb:hover]:bg-[var(--color-neutral-500)];
 }
 
 .scrollbar-background-layer2 {
-  @apply [&::-webkit-scrollbar]:w-[2px] [&::-webkit-scrollbar-track]:bg-[var(--color-background)] [&::-webkit-scrollbar-thumb]:bg-[var(--color-neutral-700)] [&::-webkit-scrollbar-thumb]:opacity-50 [&::-webkit-scrollbar-thumb:hover]:bg-[var(--color-grey-semidark)];
+  @apply [&::-webkit-scrollbar]:w-[2px] [&::-webkit-scrollbar-track]:bg-[var(--color-background)] [&::-webkit-scrollbar-thumb]:bg-[var(--color-neutral-700)] [&::-webkit-scrollbar-thumb]:opacity-50 [&::-webkit-scrollbar-thumb:hover]:bg-[var(--color-neutral-500)];
 }
 
 /* ========================================================================== */

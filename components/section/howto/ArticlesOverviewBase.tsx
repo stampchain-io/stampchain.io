@@ -2,7 +2,12 @@
 import { Button } from "$button";
 import { ARTICLE_LINKS } from "$components/section/howto/data.ts"; // needs direct import - cannot use "$howto"
 import { bodyArticle, containerGap } from "$layout";
-import { headingGreyLDLink, subtitleNeutral, text, titleNeutral } from "$text";
+import {
+  headingNeutralGradientLink,
+  subtitleNeutral,
+  text,
+  titleNeutral,
+} from "$text";
 
 /* ===== COMPONENT ===== */
 export function ArticlesOverview() {
@@ -25,7 +30,7 @@ export function ArticlesOverview() {
                 key={`${title}-${href}`}
                 href={href}
                 f-partial={href}
-                class={`${headingGreyLDLink} pb-1 tablet:pb-0`}
+                class={`${headingNeutralGradientLink} pb-1 tablet:pb-0`}
               >
                 {title}
               </a>

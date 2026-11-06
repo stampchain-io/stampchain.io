@@ -266,7 +266,7 @@ export default function CarouselGallery(props: CarouselHomeProps) {
                 >
                   <a target="_top" href={`/stamp/${stamp.tx_hash}`}>
                     <div
-                      class={`hover-gradient hover:bg-color-purple-light ${shadowGlowPurple} p-0.5 rounded-3xl`}
+                      class={`hover-gradient hover:bg-color-hover ${shadowGlowPurple} p-0.5 rounded-3xl`}
                     >
                       <div
                         class={`relative min-h-[150px] mobileMd:min-h-[242px] mobileLg:min-h-[200px] tablet:min-h-[269px] desktop:min-h-[408px] p-[6px] mobileMd:p-[12px] desktop:p-[18px] rounded-3xl ${container2} hover:bg-black`}
@@ -297,7 +297,7 @@ export default function CarouselGallery(props: CarouselHomeProps) {
                             <div class="w-full pb-1">
                               <div class="desktop:hidden flex justify-center items-center w-full">
                                 <h3 class="font-black text-lg bg-gradient-to-l color-neutral-gradient text-center">
-                                  <span class="font-light text-color-grey-light">
+                                  <span class="font-light text-color-neutral-200">
                                     #
                                   </span>
                                   {stamp.stamp}
@@ -305,7 +305,7 @@ export default function CarouselGallery(props: CarouselHomeProps) {
                               </div>
                               <div class="hidden mobileLg:flex justify-between items-end w-full flex-1 px-1 desktop:px-3 pb-1.5 desktop:pb-2">
                                 <h3 class="hidden desktop:block font-black text-3xl bg-gradient-to-l color-neutral-gradient desktop:text-left">
-                                  <span class="font-light text-color-grey-light">
+                                  <span class="font-light text-color-neutral-200">
                                     #
                                   </span>
                                   {stamp.stamp}
@@ -315,7 +315,7 @@ export default function CarouselGallery(props: CarouselHomeProps) {
                                     ? stamp.creator_name
                                     : abbreviateAddress(stamp.creator, 8)}
                                 </h4>
-                                <h5 class="font-bold text-base desktop:text-lg text-color-grey text-right">
+                                <h5 class="font-bold text-base desktop:text-lg text-color-neutral-500 text-right">
                                   {formatEditionCount(
                                     stamp.supply,
                                     stamp.divisible,

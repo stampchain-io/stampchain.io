@@ -5,7 +5,7 @@ import { useState } from "preact/hooks";
 
 /* ===== STYLES ===== */
 const containerClassName =
-  `border-2 border-color-grey-semidark rounded-2xl relative overflow-hidden
+  `border-2 border-color-border rounded-2xl relative overflow-hidden
   w-full h-[92px] mobileMd:h-[116px] mobileLg:h-[130px] tablet:h-[148px] desktop:h-[160px]`;
 const imageContentClassName =
   `bg-center bg-no-repeat bg-[length:100%] w-full h-full grayscale ${transitionAll}`;
@@ -49,13 +49,13 @@ export function CollectionsBanner(
       <div
         class={`${gradientContentClassName} ${
           isDarkMode
-            ? "from-color-grey-semidark/100 via-color-grey/50 to-color-grey-semilight/0"
-            : "from-color-grey-semilight/100 via-color-grey/50 to-color-grey-semidark/0"
+            ? "from-color-neutral-600/100 via-color-neutral-500/50 to-color-neutral-400/0"
+            : "from-color-neutral-400/100 via-color-neutral-500/50 to-color-neutral-600/0"
         } ${isHovered ? "hidden" : ""}`}
       />
       <h3
         class={`${nameClassName} ${
-          isDarkMode ? "text-color-grey-light" : "text-color-grey-dark"
+          isDarkMode ? "text-color-neutral-200" : "text-color-neutral-800"
         } ${isHovered ? "!hidden" : ""}`}
       >
         {collection.collection_name}

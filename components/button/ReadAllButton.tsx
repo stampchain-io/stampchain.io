@@ -22,7 +22,7 @@ export function ReadAllButton({ href = "/howto" }: ReadAllButtonProps) {
   <a
     href={href}
     target="_top"
-    class="font-semibold text-base text-color-grey-light hover:text-color-grey link-neutral-200-bold"
+    class="font-semibold text-base text-color-neutral-200 hover:text-color-hover link-neutral-200-bold"
   >
     Read the full guide
   </a>

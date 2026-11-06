@@ -1479,19 +1479,6 @@ export interface ColorPalette {
   background: string;
   border: string;
   hover: string;
-
-  /**
-   * @deprecated Legacy Bitcoin Stamps purple/grey aliases. tailwind.config.ts
-   * marks these "refactor and delete" - prefer `primary`/`neutral` instead.
-   */
-  stamp?: {
-    purple: string;
-    "purple-dark": string;
-    "purple-light": string;
-    grey: string;
-    "grey-dark": string;
-    "grey-light": string;
-  };
 }
 
 /**
@@ -4134,7 +4121,8 @@ export interface XcpBalance {
  */
 export interface HowToStepProps {
   title: string;
-  image: string;
+  /** Screenshot for the step. Omit for a text-only step. */
+  image?: string | undefined;
   description: string | string[];
 }
 
