@@ -74,18 +74,12 @@ export const subtitleSecondary =
 /* ======================================================================== */
 
 /* ===== HEADING STYLES ===== */
-export const headingGrey2 =
-  `font-black text-3xl mobileLg:text-4xl text-color-grey-light tracking-wide ${select}`; // was used in about donate section - rename
-export const headingGreyLD =
+export const headingNeutralGradient =
   `font-bold text-xl bg-gradient-to-r color-neutral-gradient tracking-wide inline-block w-fit relative ${select}`;
-export const headingGreyLDLink =
+export const headingNeutralGradientLink =
   `font-bold text-lg bg-gradient-to-r color-neutral-gradient color-gradient-hover tracking-wide inline-block w-fit relative cursor-pointer ${select}`; // used in media page / keep reading in howto pages / accordion titles (custom code)
-export const headingGreyDLLink =
-  `font-bold text-lg bg-gradient-to-l color-neutral-gradient color-gradient-hover tracking-wide inline-block w-fit relative -mt-1 cursor-pointer ${select}`; // used in collection and stamp detail pages
 export const headingGrey =
   `font-bold text-2xl text-color-neutral-300 cursor-default ${select}`; // used in howto overview and detail pages / donate CTA
-export const headingPurpleLD =
-  `font-black text-sm mobileMd:text-lg bg-gradient-to-r color-primary-gradient tracking-wide inline-block w-fit text-center mt-3 mobileMd:mt-4 mobileLg:mt-5 mb-1 mobileMd:mb-0 ${select}`; // used specifically in team banner gallery
 
 /* ======================================================================== */
 
@@ -115,9 +109,8 @@ export const label = `${labelFont} text-base ${select}`;
 export const labelLg = `${labelFont} text-lg ${select}`;
 export const labelXl = `${labelFont} text-xl ${select}`;
 export const labelXsR = `${labelFont} text-xs tablet:text-[0.625rem] ${select}`; // used for the filter file type labels
-export const labelLightSm = `font-light text-sm text-color-grey ${select}`;
-export const labelSmPurple =
-  `font-light text-sm text-color-purple-light tracking-wide mb-0.5 ${select}`;
+export const labelSmPrimary =
+  `font-light text-sm text-color-primary-400 tracking-wide mb-0.5 ${select}`;
 
 export const labelLogicResponsive = ( // used for the filter labels
   checked: boolean,
@@ -148,17 +141,15 @@ export const valueSmLink =
 export const value = `${valueFont} text-base ${select}`;
 export const valueLg = `${valueFont} text-lg ${select}`;
 export const valueXl =
-  `font-black text-xl text-color-grey-light -mt-1  ${select}`;
+  `font-black text-xl text-color-neutral-200 -mt-1  ${select}`;
 export const value2xl =
-  `font-black text-2xl text-color-grey-light -mt-1 ${select}`;
+  `font-black text-2xl text-color-neutral-200 -mt-1 ${select}`;
 export const value3xl =
-  `font-black text-3xl text-color-grey-light -mt-1 ${select}`;
+  `font-black text-3xl text-color-neutral-200 -mt-1 ${select}`;
 // Transparent variants
 export const value2xlTransparent = `font-black text-2xl -mt-1 ${select}`;
 export const value3xlTransparent = `font-black text-3xl -mt-1 ${select}`; // used in DetailsTableBase.tsx
 // Purple variants
-export const valueSmPurple =
-  `font-medium text-xs text-color-purple text-center wcursor-default ${select}`; // used in team banner gallery
 export const value2xlPurpleGlow =
   `font-black text-2xl text-black text-stroke-glow-small cursor-default ${select}`; // used in about header
 export const value5xlPurpleGlow =
@@ -262,12 +253,9 @@ export type TextStyles = {
   subtitlePrimary: string;
   subtitleSecondary: string;
   // Heading styles
-  headingGrey2: string;
-  headingGreyLD: string;
-  headingGreyLDLink: string;
-  headingGreyDLLink: string;
+  headingNeutralGradient: string;
+  headingNeutralGradientLink: string;
   headingGrey: string;
-  headingPurpleLD: string;
   // Body text styles
   textXxs: string;
   textXs: string;
@@ -287,8 +275,7 @@ export type TextStyles = {
   labelXl: string;
   labelXsR: string;
 
-  labelLightSm: string;
-  labelSmPurple: string;
+  labelSmPrimary: string;
   labelLogicResponsive: (
     checked: boolean,
     canHoverSelected: boolean,
@@ -304,7 +291,6 @@ export type TextStyles = {
   value3xl: string;
   value2xlTransparent: string;
   value3xlTransparent: string;
-  valueSmPurple: string;
   value2xlPurpleGlow: string;
   value5xlPurpleGlow: string;
   value7xlPurpleGlow: string;

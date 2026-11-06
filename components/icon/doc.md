@@ -439,7 +439,7 @@ export function MediaControl({ isPlaying }) {
       weight="bold"
       size="xxl"
       color="custom"
-      className="p-6 fill-color-grey hover:fill-color-grey-light transition-all duration-300"
+      className="p-6 fill-color-neutral-500 hover:fill-color-neutral-300 transition-all duration-300"
       onClick={() => togglePlay()}
     />
   );

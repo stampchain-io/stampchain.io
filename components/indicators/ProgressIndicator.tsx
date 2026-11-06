@@ -40,9 +40,9 @@ export function ProgressIndicator({
       default:
         return {
           icon: "circle",
-          color: "color-grey-light",
-          bgColor: "color-grey-semidark/20",
-          borderColor: "color-grey-light/30",
+          color: "color-neutral-400",
+          bgColor: "color-neutral-500/20",
+          borderColor: "color-neutral-400/30",
           animate: false,
         };
     }
@@ -107,7 +107,7 @@ export function TransactionProgress({
                     ? "bg-purple-500/20 border-2 border-purple-500 text-purple-400"
                     : step.status === "error"
                     ? "bg-red-500/20 border-2 border-red-500 text-red-400"
-                    : "bg-color-grey-semidark border-2 border-color-grey-light/30 text-color-grey-light"
+                    : "bg-color-neutral-500 border-2 border-color-neutral-400/30 text-color-neutral-400"
                 }`}
               >
                 {step.status === "completed"
@@ -146,7 +146,7 @@ export function TransactionProgress({
                     ? "text-purple-300"
                     : step.status === "error"
                     ? "text-red-400"
-                    : "text-color-grey-light"
+                    : "text-color-neutral-400"
                 }`}
               >
                 {step.label}
@@ -160,7 +160,7 @@ export function TransactionProgress({
                   class={`h-full ${transitionAll} ${
                     steps[index + 1].status !== "pending"
                       ? "bg-purple-500"
-                      : "bg-color-grey-light/30"
+                      : "bg-color-neutral-400/30"
                   }`}
                 />
               </div>

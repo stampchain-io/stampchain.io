@@ -3,7 +3,7 @@
 import { Button } from "$button";
 import { body, container1, containerBackground, containerGap } from "$layout";
 import {
-  headingGreyLDLink,
+  headingNeutralGradientLink,
   subtitleNeutral,
   text,
   textLg,
@@ -138,7 +138,7 @@ export default function MediaPage() {
                 <a
                   href="https://academy.binance.com/en/articles/what-are-bitcoin-stamps"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   WHAT ARE BITCOIN STAMPS
                 </a>
@@ -149,7 +149,7 @@ export default function MediaPage() {
                 <a
                   href="https://finance.yahoo.com/video/project-bitcoin-stamps-renews-debate-164902188.html?guccounter=1"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   RENEWED DEBATE OVER BITCOIN NFTS
                 </a>
@@ -160,7 +160,7 @@ export default function MediaPage() {
                 <a
                   href="https://blog.bingx.com/bingx-insights/a-dive-into-bitcoin-stamps/"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   A DIVE INTO BITCOIN STAMPS
                 </a>
@@ -171,7 +171,7 @@ export default function MediaPage() {
                 <a
                   href="https://hackernoon.com/what-are-bitcoin-stamps"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   WHAT ARE BITCOIN STAMPS
                 </a>
@@ -182,7 +182,7 @@ export default function MediaPage() {
                 <a
                   href="https://coinmarketcap.com/community/articles/6554749e8f19ea588322c1ae/"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   BITCOIN STAMPS VS ORDINALS
                 </a>
@@ -190,57 +190,57 @@ export default function MediaPage() {
             </div>
             <div class="flex flex-col w-full -mt-1 mobileMd:-mt-2 mobileLg:-mt-4 tablet:-mt-7 min-[940px]:mt-0
                           min-[940px]:w-1/2 min-[940px]:justify-end min-[940px]:pt-0 min-[940px]:text-right">
-              <p class={`${text} min-[940px]:text-color-grey-semidark`}>
+              <p class={`${text} min-[940px]:text-color-neutral-500`}>
                 M2
                 <br />
                 <a
                   href="https://explore.m2.com/learn/what-are-bitcoin-stamps"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   WHAT ARE BITCOIN STAMPS
                 </a>
               </p>
-              <p class={`${text} min-[940px]:text-color-grey-semidark`}>
+              <p class={`${text} min-[940px]:text-color-neutral-500`}>
                 GATE
                 <br />
                 <a
                   href="https://www.gate.io/learn/articles/what-are-bitcoin-stamps-and-src-20/1006"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   WHAT ARE BITCOIN STAMPS AND SRC-20
                 </a>
               </p>
-              <p class={`${text} min-[940px]:text-color-grey-semidark`}>
+              <p class={`${text} min-[940px]:text-color-neutral-500`}>
                 BITCOIN.COM
                 <br />
                 <a
                   href="https://news.bitcoin.com/study-src20-protocols-unmatched-data-permanence-makes-it-a-superior-choice-over-brc20-and-runes/"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   UNMATCHED DATA PERMANENCE
                 </a>
               </p>
-              <p class={`${text} min-[940px]:text-color-grey-semidark`}>
+              <p class={`${text} min-[940px]:text-color-neutral-500`}>
                 OKX
                 <br />
                 <a
                   href="https://www.okx.com/learn/what-is-src20-spurring-innovation-in-bitcoin-ecosystem"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   WHAT IS SRC-20
                 </a>
               </p>
-              <p class={`${text} min-[940px]:text-color-grey-semidark`}>
+              <p class={`${text} min-[940px]:text-color-neutral-500`}>
                 COIN CODEX
                 <br />
                 <a
                   href="https://coincodex.com/article/44872/src-20-tokens/"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   WHAT ARE SRC-20 TOKENS
                 </a>

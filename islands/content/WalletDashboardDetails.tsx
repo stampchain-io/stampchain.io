@@ -289,7 +289,7 @@ function WalletOverview(
         </button>
       </div>
 
-      <div class="flex items-center pt-5 text-base mobileLg:text-lg text-color-purple-semilight font-medium select-none">
+      <div class="flex items-center pt-5 text-base mobileLg:text-lg text-color-primary-400 font-medium select-none">
         <h6 class="hidden tablet:block">
           {abbreviateAddress(walletData.address, 12)}
         </h6>
@@ -417,7 +417,7 @@ function DashboardProfile() {
   return (
     <div class="flex flex-col">
       <div class="flex">
-        <div class="flex items-center justify-center relative -top-3 -left-3 mobileMd:-top-6 mobileMd:-left-6 w-[58px] h-[58px] mobileLg:w-[76px] mobileLg:h-[76px] bg-color-purple-semilight rounded-full">
+        <div class="flex items-center justify-center relative -top-3 -left-3 mobileMd:-top-6 mobileMd:-left-6 w-[58px] h-[58px] mobileLg:w-[76px] mobileLg:h-[76px] bg-color-primary-400 rounded-full">
           <img
             src="/img/banner/kevin.png"
             alt="Avatar"
@@ -432,21 +432,21 @@ function DashboardProfile() {
       </div>
       <div class="flex justify-between">
         <div class="flex flex-col gap-0.5">
-          <h6 class="text-color-grey font-light text-base mobileLg:text-lg">
+          <h6 class="text-color-neutral-500 font-light text-base mobileLg:text-lg">
             anonymous.btc
           </h6>
-          <h6 class="text-color-grey font-light text-base mobileLg:text-lg">
+          <h6 class="text-color-neutral-500 font-light text-base mobileLg:text-lg">
             kevin.btc
           </h6>
-          <h6 class="text-color-grey font-light text-base mobileLg:text-lg">
+          <h6 class="text-color-neutral-500 font-light text-base mobileLg:text-lg">
             pepe.btc
           </h6>
-          <h6 class="text-color-grey font-light text-base mobileLg:text-lg">
+          <h6 class="text-color-neutral-500 font-light text-base mobileLg:text-lg">
             satoshi.btc
           </h6>
         </div>
         <div class="flex">
-          <h6 class="text-color-grey-semidark font-medium text-sm mobileLg:text-base">
+          <h6 class="text-color-neutral-600 font-medium text-sm mobileLg:text-base">
             website // X
           </h6>
         </div>

@@ -97,7 +97,7 @@ function ImagePlaceholder(
         )
         : (
           <svg
-            class="w-16 h-16 text-color-grey-semidark opacity-60"
+            class="w-16 h-16 text-color-neutral-600 opacity-60"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -136,7 +136,9 @@ function ColorSwatch(
       <span class={`${labelXxs} text-center leading-tight`}>
         {name}
         <br />
-        <span class="font-medium text-color-grey">{hex.toUpperCase()}</span>
+        <span class="font-medium text-color-neutral-500">
+          {hex.toUpperCase()}
+        </span>
       </span>
     </div>
   );
@@ -145,20 +147,20 @@ function ColorSwatch(
 /* ===== PAGE COMPONENT ===== */
 export default function PressKit() {
   /* ===== COLOR PALETTE DATA ===== */
-  const stampchainPurplePalette = [
-    { color: "purple-dark", hex: "#43005c", name: "Dark" },
-    { color: "purple-semidark", hex: "#610085", name: "Semi Dark" },
-    { color: "purple", hex: "#7f00ad", name: "Default" },
-    { color: "purple-semilight", hex: "#9d00d6", name: "Semi Light" },
-    { color: "purple-light", hex: "#BB00FF", name: "Light" },
+  const stampchainPrimaryPalette = [
+    { color: "primary-700", hex: "#A21CAF", name: "700" },
+    { color: "primary-600", hex: "#C026D3", name: "600" },
+    { color: "primary-500", hex: "#D946EF", name: "500" },
+    { color: "primary-400", hex: "#E879F9", name: "400" },
+    { color: "primary-300", hex: "#F0ABFC", name: "300" },
   ];
 
-  const stampchainGreyPalette = [
-    { color: "grey-dark", hex: "#585552", name: "Dark" },
-    { color: "grey-semidark", hex: "#817e78", name: "Semi Dark" },
-    { color: "grey", hex: "#a8a39d", name: "Default" },
-    { color: "grey-semilight", hex: "#d1cbc3", name: "Semi Light" },
-    { color: "grey-light", hex: "#f9f2e9", name: "Light" },
+  const stampchainNeutralPalette = [
+    { color: "neutral-700", hex: "#404040", name: "700" },
+    { color: "neutral-600", hex: "#525252", name: "600" },
+    { color: "neutral-500", hex: "#737373", name: "500" },
+    { color: "neutral-400", hex: "#A3A3A3", name: "400" },
+    { color: "neutral-300", hex: "#D4D4D4", name: "300" },
   ];
 
   const bitcoinStampsOrangePalette = [
@@ -171,8 +173,8 @@ export default function PressKit() {
   const bitcoinStampsPurplePalette = [
     { color: "black", hex: "#000000", name: "Black" },
     { color: "dark-grey", hex: "#4d4d4d", name: "Dark Grey" },
-    { color: "purple", hex: "#7f00ad", name: "Default" },
-    { color: "purple-light", hex: "#BB00FF", name: "Light" },
+    { color: "primary-500", hex: "#D946EF", name: "500" },
+    { color: "primary-300", hex: "#F0ABFC", name: "300" },
   ];
 
   /* ===== RENDER ===== */
@@ -224,7 +226,7 @@ export default function PressKit() {
                   href="https://fonts.google.com/specimen/Open+Sans"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class={`${valueSmLink} group-hover:text-color-grey`}
+                  class={`${valueSmLink} group-hover:text-color-neutral-500`}
                 >
                   OPEN SANS
                 </a>
@@ -234,7 +236,8 @@ export default function PressKit() {
                   weight="bold"
                   size="md"
                   color="custom"
-                  className={`stroke-color-grey-light group-hover:stroke-color-grey ${transitionColors}`}
+                  className={`stroke-color-neutral-300
+                    group-hover:stroke-color-neutral-500 ${transitionColors}`}
                   href="https://fonts.google.com/specimen/Open+Sans"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -310,7 +313,7 @@ export default function PressKit() {
           <div class="flex flex-col gap-3 mobileLg:w-1/2 tablet:w-2/3">
             <p class={text}>
               Stampchain uses a Montserrat typeface, with heavy italic uppercase
-              lettering, and a two-tone purple and grey color palette for logo
+              lettering, and a two-tone primary and neutral palette for logo
               branding.
               <br />
               The logo icon is available in outline and fill variants, either as
@@ -333,7 +336,7 @@ export default function PressKit() {
                   href="https://fonts.google.com/specimen/Montserrat"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class={`${valueSmLink} group-hover:text-color-grey`}
+                  class={`${valueSmLink} group-hover:text-color-neutral-500`}
                 >
                   MONTSERRAT
                 </a>
@@ -343,7 +346,8 @@ export default function PressKit() {
                   weight="bold"
                   size="md"
                   color="custom"
-                  className={`stroke-color-grey-light group-hover:stroke-color-grey ${transitionColors}`}
+                  className={`stroke-color-neutral-300
+                    group-hover:stroke-color-neutral-500 ${transitionColors}`}
                   href="https://fonts.google.com/specimen/Montserrat"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -355,9 +359,9 @@ export default function PressKit() {
               <h3 class={labelSm}>COLOR PALETTE</h3>
               <div class="flex flex-col gap-4">
                 <div>
-                  <p class={`${valueSm} mb-1`}>PURPLE</p>
+                  <p class={`${valueSm} mb-1`}>PRIMARY</p>
                   <div class="flex justify-between">
-                    {stampchainPurplePalette.map((c) => (
+                    {stampchainPrimaryPalette.map((c) => (
                       <ColorSwatch
                         key={c.hex}
                         {...c}
@@ -366,9 +370,9 @@ export default function PressKit() {
                   </div>
                 </div>
                 <div>
-                  <p class={`${valueSm} mb-1`}>GREY</p>
+                  <p class={`${valueSm} mb-1`}>NEUTRAL</p>
                   <div class="flex justify-between">
-                    {stampchainGreyPalette.map((c) => (
+                    {stampchainNeutralPalette.map((c) => (
                       <ColorSwatch key={c.hex} {...c} />
                     ))}
                   </div>

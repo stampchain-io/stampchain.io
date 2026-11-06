@@ -112,7 +112,7 @@ export default function BlockTransactions({
 
   return (
     <div
-      class={`${containerBackground} text-color-grey-light gap-6 ${transitionAll}`}
+      class={`${containerBackground} text-color-neutral-200 gap-6 ${transitionAll}`}
     >
       <div class="flex justify-between">
         <h4 class={text2xl}>TRANSACTIONS</h4>
