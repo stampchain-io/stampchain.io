@@ -26,12 +26,14 @@ export function List({ title, image, description }: HowToStepProps) {
       {/* ===== LIST CONTENT ===== */}
       <section class="flex flex-col gap-3">
         {/* ===== LIST IMAGE ===== */}
-        <img
-          src={image}
-          width="100%"
-          alt="Screenshot"
-          class="my-2 rounded-2xl aspect-16/9"
-        />
+        {image && (
+          <img
+            src={image}
+            width="100%"
+            alt="Screenshot"
+            class="my-2 rounded-2xl aspect-16/9"
+          />
+        )}
 
         {/* ===== LIST DESCRIPTION ===== */}
         <div class="flex flex-col">

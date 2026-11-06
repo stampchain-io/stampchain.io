@@ -1,5 +1,7 @@
 /* ===== SALES ACTIVITY FEED COMPONENT ===== */
 import { ExplorerLink } from "$components/layout/ExplorerLink.tsx";
+import { Icon, LoadingIcon } from "$icon";
+import { container2, transitionColors } from "$layout";
 import {
   addressExplorerUrl,
   showMarketData,
@@ -7,8 +9,6 @@ import {
   stampPrefix,
   txExplorerUrl,
 } from "$lib/utils/chain/clientChain.ts";
-import { Icon, LoadingIcon } from "$icon";
-import { container2, transitionColors } from "$layout";
 import {
   abbreviateAddress,
   formatBTCAmount,
@@ -91,22 +91,22 @@ export default function SalesActivityFeed({
     return (
       <div
         key={`${sale.tx_hash}-${saleData.tx_hash}-${index}`}
-        class={`feed-item border-l-2 border-color-purple-light pl-4 pb-6 relative ${
+        class={`feed-item border-l-2 border-color-primary-400 pl-4 pb-6 relative ${
           !compact
-            ? `hover:bg-gray-800/30 ${transitionColors} cursor-pointer rounded-r-lg p-4 -ml-4`
+            ? `hover:bg-color-neutral-800/30 ${transitionColors} cursor-pointer rounded-r-lg p-4 -ml-4`
             : ""
         }`}
         onClick={() => !compact && handleItemClick(sale)}
       >
         {/* Timeline dot */}
-        <div class="absolute -left-2 top-2 w-4 h-4 bg-color-purple-light rounded-full border-2 border-gray-900">
+        <div class="absolute -left-2 top-2 w-4 h-4 bg-color-primary-400 rounded-full border-2 border-color-border">
         </div>
 
         <div class="flex gap-4">
           {/* Stamp Preview */}
           {showStampPreviews && (
             <div class="flex-shrink-0">
-              <div class="w-12 h-12 bg-gray-700 rounded-2xl border-2 border-gray-600 overflow-hidden">
+              <div class="w-12 h-12 bg-color-neutral-700 rounded-2xl border-2 border-color-border overflow-hidden">
                 <img
                   src={`/api/v2/stamps/src/${sale.tx_hash}?size=small`}
                   alt={`${stampPrefix(sale.stamp, "Stamp")}${
@@ -129,7 +129,7 @@ export default function SalesActivityFeed({
                     {stampPrefix(sale.stamp, "Stamp")}
                     {stampNumberText(sale.stamp)}
                   </span>
-                  <span class="text-gray-400 text-xs">sold for</span>
+                  <span class="text-color-neutral-400 text-xs">sold for</span>
                   <span class="text-green-400 font-mono font-bold text-sm">
                     {formatBTCAmount(saleData.btc_amount)}
                     {
@@ -140,14 +140,14 @@ export default function SalesActivityFeed({
                     }
                   </span>
                   {usdValue && showMarketData() && (
-                    <span class="text-gray-400 text-xs">
+                    <span class="text-color-neutral-400 text-xs">
                       (${usdValue.toFixed(2)})
                     </span>
                   )}
                 </div>
 
                 {/* Transaction details */}
-                <div class="flex flex-wrap items-center gap-2 text-xs text-gray-400">
+                <div class="flex flex-wrap items-center gap-2 text-xs text-color-neutral-400">
                   {saleData.buyer_address && (
                     <div class="flex items-center gap-1">
                       <span>to</span>
@@ -155,7 +155,7 @@ export default function SalesActivityFeed({
                         href={addressExplorerUrl(saleData.buyer_address)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="text-blue-400 hover:text-blue-300 font-mono"
+                        class="text-color-secondary-400 hover:text-color-secondary-300 font-mono"
                         onClick={(e) => e.stopPropagation()}
                       >
                         {abbreviateAddress(saleData.buyer_address, 4)}
@@ -170,7 +170,7 @@ export default function SalesActivityFeed({
                         href={addressExplorerUrl(saleData.dispenser_address)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="text-purple-400 hover:text-purple-300 font-mono"
+                        class="text-color-primary-400 hover:text-color-primary-300 font-mono"
                         onClick={(e) => e.stopPropagation()}
                       >
                         {abbreviateAddress(saleData.dispenser_address, 4)}
@@ -188,7 +188,7 @@ export default function SalesActivityFeed({
 
                 {/* Timestamp */}
                 {showTimestamps && saleData.time_ago && (
-                  <div class="text-xs text-gray-500 mt-1">
+                  <div class="text-xs text-color-neutral-500 mt-1">
                     {saleData.time_ago}
                   </div>
                 )}
@@ -201,7 +201,7 @@ export default function SalesActivityFeed({
                   fallback="none"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class={`p-1 text-blue-400 hover:text-blue-300 ${transitionColors}`}
+                  class={`p-1 text-color-secondary-400 hover:text-color-secondary-300 ${transitionColors}`}
                   title="View transaction"
                   onClick={(e) => e.stopPropagation()}
                 >
@@ -216,7 +216,7 @@ export default function SalesActivityFeed({
                 {!compact && (
                   <button
                     type="button"
-                    class={`p-1 text-gray-400 hover:text-white ${transitionColors}`}
+                    class={`p-1 text-color-neutral-400 hover:text-white ${transitionColors}`}
                     title="View stamp details"
                     onClick={(e) => {
                       e.stopPropagation();
@@ -265,7 +265,7 @@ export default function SalesActivityFeed({
               type="button"
               onClick={handleRefresh}
               disabled={refreshLoading}
-              class={`p-2 text-gray-400 hover:text-white ${transitionColors} disabled:opacity-50`}
+              class={`p-2 text-color-neutral-400 hover:text-white ${transitionColors} disabled:opacity-50`}
               title="Refresh feed"
             >
               <Icon
@@ -278,7 +278,7 @@ export default function SalesActivityFeed({
               />
             </button>
             {autoRefresh && (
-              <div class="text-xs text-gray-500">
+              <div class="text-xs text-color-neutral-500">
                 Auto: {refreshIntervalMs / 1000}s
               </div>
             )}
@@ -292,7 +292,9 @@ export default function SalesActivityFeed({
           ? (
             <div class="flex items-center justify-center py-12">
               <LoadingIcon />
-              <span class="ml-2 text-gray-400">Loading sales activity...</span>
+              <span class="ml-2 text-color-neutral-400">
+                Loading sales activity...
+              </span>
             </div>
           )
           : displayedSales.length > 0
@@ -306,10 +308,10 @@ export default function SalesActivityFeed({
           )
           : (
             <div class="text-center py-12">
-              <div class="text-gray-400 text-lg mb-2">
+              <div class="text-color-neutral-400 text-lg mb-2">
                 No recent sales activity
               </div>
-              <div class="text-gray-500 text-sm">
+              <div class="text-color-neutral-500 text-sm">
                 Sales will appear here as they happen
               </div>
             </div>
@@ -317,10 +319,10 @@ export default function SalesActivityFeed({
 
         {/* Timeline end marker */}
         {displayedSales.length > 0 && !isLoading && (
-          <div class="border-l-2 border-gray-600 pl-4 pb-2 relative">
-            <div class="absolute -left-2 top-0 w-4 h-4 bg-gray-600 rounded-full border-2 border-gray-900">
+          <div class="border-l-2 border-color-border pl-4 pb-2 relative">
+            <div class="absolute -left-2 top-0 w-4 h-4 bg-color-neutral-600 rounded-full border-2 border-color-border">
             </div>
-            <div class="text-xs text-gray-500 italic">
+            <div class="text-xs text-color-neutral-500 italic">
               Showing latest {displayedSales.length} sales
             </div>
           </div>

@@ -29,8 +29,6 @@ export const Accordion = (
         class="flex justify-between items-center cursor-pointer group"
         onClick={toggleAccordion}
       >
-        {/* Title with Gradient Styling - uses bg-gradient-to-r color-neutral-gradient color-gradient-hover instead of headingGreyLDLink because group-hover overrides the hover state */}
-        {/* group-hover overrides --gradient-stop-* to a custom grey instead of the default primary-400 used by color-gradient-hover */}
         <h2
           class={`font-bold text-lg text-color-neutral-200 group-hover:text-color-hover tracking-wide
             ${isOpen ? "text-color-primary-400" : ""}`}

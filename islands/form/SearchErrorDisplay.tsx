@@ -30,10 +30,10 @@ export function SearchErrorDisplay(
               key={index}
               class={`${
                 index === 0
-                  ? "font-light text-base text-color-grey-light"
+                  ? "font-light text-base text-color-neutral-200"
                   : index === lines.length - 1
                   ? textSm
-                  : "font-medium text-sm text-color-grey pt-0.5 pb-1"
+                  : "font-medium text-sm text-color-neutral-500 pt-0.5 pb-1"
               } break-all overflow-hidden`}
             >
               {text}

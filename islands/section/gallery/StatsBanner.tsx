@@ -1,7 +1,7 @@
 /* ===== STATS BANNER COMPONENT ===== */
 import { loaderSpinLgPurple } from "$layout";
 import {
-  labelSmPurple,
+  labelSmPrimary,
   value2xlPurpleGlow,
   value5xlPurpleGlow,
   value7xlPurpleGlow,
@@ -44,7 +44,7 @@ export default function StatsBanner() {
       {/* ===== STATISTICS SECTION ===== */}
       {/* ===== GENESIS STAMP INFO ===== */}
       <div class="flex flex-col w-full h-full justify-start items-center pr-[50%]">
-        <p class={`${labelSmPurple} !text-center !mb-1.5`}>
+        <p class={`${labelSmPrimary} !text-center !mb-1.5`}>
           GENESIS STAMP
         </p>
         <div class="flex flex-col items-center">
@@ -67,7 +67,7 @@ export default function StatsBanner() {
 
       {/* ===== TOTAL STAMPS SECTION ===== */}
       <div class="flex flex-col w-full h-full justify-start items-center pl-[10%] mt-28">
-        <h5 class={labelSmPurple}>
+        <h5 class={labelSmPrimary}>
           STAMPS STAMPED
         </h5>
         {isLoading
@@ -81,7 +81,7 @@ export default function StatsBanner() {
 
       {/* ===== TOTAL TOKENS SECTION ===== */}
       <div class="flex flex-col w-full h-full justify-start items-center pl-[45%] mt-32">
-        <h5 class={labelSmPurple}>
+        <h5 class={labelSmPrimary}>
           TOKENS DEPLOYED
         </h5>
         {isLoading
@@ -95,7 +95,7 @@ export default function StatsBanner() {
 
       {/* ===== OG TOKEN SECTION ===== */}
       <div class="flex flex-col w-full h-full justify-start items-center pr-[15%] mt-24">
-        <h5 class={labelSmPurple}>
+        <h5 class={labelSmPrimary}>
           OG TOKEN
         </h5>
         <h6 class={value5xlPurpleGlow}>

@@ -1,18 +1,18 @@
 /* ===== WALLET CONTENT DISPENSER COMPONENT ===== */
-import { stampNumberText, stampPrefix } from "$lib/utils/chain/clientChain.ts";
 import { Button } from "$button";
 import { StampImage } from "$content";
 import { Icon } from "$icon";
 import { openStampBuyTool } from "$islands/modal/tool/StampBuyTool.tsx";
 import { containerBackground, StatItem, StatPrice, StatTitle } from "$layout";
 import type { WalletOverviewInfo } from "$lib/types/wallet.d.ts";
+import { stampNumberText, stampPrefix } from "$lib/utils/chain/clientChain.ts";
 import { formatEditionCount } from "$lib/utils/ui/formatting/formatEditionCount.ts";
 import {
   abbreviateAddress,
   formatBTCAmount,
 } from "$lib/utils/ui/formatting/formatUtils.ts";
 import { tooltipIcon } from "$notification";
-import { headingGreyLD, textXs, titleNeutral } from "$text";
+import { headingNeutralGradient, textXs, titleNeutral } from "$text";
 import type { StampRow } from "$types/stamp.d.ts";
 import type { WalletContentDispenserProps } from "$types/ui.d.ts";
 import { useEffect, useRef, useState } from "preact/hooks";
@@ -453,15 +453,17 @@ function WalletOverview({ walletData }: { walletData: WalletOverviewInfo }) {
       <div class="flex gap-6">
         <div class="flex">
           <p
-            class={`${headingGreyLD} hidden mobileMd:block mobileLg:hidden desktop:block`}
+            class={`${headingNeutralGradient} hidden mobileMd:block mobileLg:hidden desktop:block`}
           >
             {walletData.address}
           </p>
-          <p class={`${headingGreyLD} hidden tablet:block desktop:hidden`}>
+          <p
+            class={`${headingNeutralGradient} hidden tablet:block desktop:hidden`}
+          >
             {abbreviateAddress(walletData.address, 14)}
           </p>
           <p
-            class={`${headingGreyLD} block mobileMd:hidden mobileLg:block tablet:hidden`}
+            class={`${headingNeutralGradient} block mobileMd:hidden mobileLg:block tablet:hidden`}
           >
             {abbreviateAddress(walletData.address, 10)}
           </p>

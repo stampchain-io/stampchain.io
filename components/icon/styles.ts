@@ -171,21 +171,6 @@ export const iconStyles = {
 export const iconButtonPill = `p-[5px] bg-transparent rounded-full
   hover:bg-gradient-to-b hover:from-color-neutral-700/80 hover:via-color-neutral-800/90 hover:to-color-neutral-800`;
 
-/* ===== SLIDER HANDLE ===== */
-export const handleIcon = `
-  absolute w-full h-4 tablet:h-3 rounded-full appearance-none bg-transparent pointer-events-none
-  [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:pointer-events-auto
-  [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:tablet:size-3
-  [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-color-grey
-  [&::-webkit-slider-thumb]:hover:bg-color-grey-light [&::-webkit-slider-thumb]:cursor-grab
-  [&::-webkit-slider-thumb]:active:cursor-grabbing
-  [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:pointer-events-auto
-  [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:tablet:size-3
-  [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-color-grey
-  [&::-moz-range-thumb]:hover:bg-color-grey-light [&::-moz-range-thumb]:cursor-grab
-  [&::-moz-range-thumb]:active:cursor-grabbing [&::-moz-range-thumb]:border-0
-`;
-
 /* ===== PLACEHOLDER IMAGE ICON STYLES ===== */
 export type PlaceholderVariant = "no-image" | "audio" | "library" | "error";
 
