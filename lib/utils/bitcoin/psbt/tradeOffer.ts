@@ -226,6 +226,9 @@ export function assembleCompletedSale(
   }
 
   const next = new Psbt({ network });
+  // The seller's signature commits to the offer's locktime (on ECX it is the
+  // replay marker), so the completed sale must carry the same value.
+  next.setLocktime(seller.locktime);
   const buyerInput: any = {
     hash: buyer.txid,
     index: buyer.vout,

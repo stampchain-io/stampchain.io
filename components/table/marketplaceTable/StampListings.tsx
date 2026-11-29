@@ -1,4 +1,5 @@
 /* ===== MARKETPLACE LISTINGS TABLE COMPONENT ===== */
+import { stampNumberText, stampPrefix } from "$lib/utils/chain/clientChain.ts";
 import { Button } from "$button";
 import { ActivityLevelIndicator } from "$components/indicators/ActivityLevelIndicator.tsx";
 import { colGroup } from "$components/layout/types.ts";
@@ -181,8 +182,8 @@ export function StampListingsRow({ stamp }: StampListingsRowProps) {
           {stamp.stamp != null
             ? (
               <>
-                <span class="font-light">#</span>
-                {stamp.stamp}
+                <span class="font-light">{stampPrefix(stamp.stamp)}</span>
+                {stampNumberText(stamp.stamp)}
               </>
             )
             : <span class="text-color-neutral-500">N/A</span>}

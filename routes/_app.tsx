@@ -13,6 +13,19 @@ import { ToastProvider } from "$islands/Toast/ToastProvider.tsx";
 import WebVitalsReporter from "$islands/WebVitalsReporter.tsx";
 import { Footer, NavigatorProvider } from "$layout";
 import { getPageMetadata } from "$lib/utils/pageMetadata.ts";
+import { getClientConfig } from "$server/config/config.ts";
+import { brandPageMetadata, chainStylesheet } from "$lib/utils/chain/brand.ts";
+import { ChainBanner } from "$components/layout/ChainBanner.tsx";
+import {
+  chainEnv,
+  getChainId,
+  siteOrigin,
+} from "$server/services/chain/chainProfile.ts";
+import { ECX_FORK_BLOCK } from "$lib/utils/chain/ecxView.ts";
+import {
+  type ChainLabel,
+  getClientChainInfo,
+} from "$server/services/chain/chainLabel.ts";
 
 /* ===== ROOT COMPONENT ===== */
 export default function App({ Component, state, url }: PageProps<unknown>) {
@@ -27,7 +40,26 @@ export default function App({ Component, state, url }: PageProps<unknown>) {
   /* Per-route <title> and description. Without this every route rendered the
     MetaTags default ("Bitcoin Stamps"), so all 41 routes shipped an identical
     title and search results could not tell the FAQ from the explorer. */
-  const pageMeta = getPageMetadata(url.pathname);
+  const chain = getChainId();
+  /* https://stampchain.io on Bitcoin; https://APP_DOMAIN on ECX. */
+  const origin = siteOrigin();
+  const pageMeta = brandPageMetadata(
+    getPageMetadata(url.pathname),
+    url.pathname,
+    chain,
+  );
+  /* Off Bitcoin only: routes/_middleware.ts puts the indexed tip in state,
+    and Header gets the chain as a prop so islands in the browser know it.
+    On Bitcoin both are absent and the markup is unchanged. */
+  const chainLabel = (state as { chainLabel?: ChainLabel | null } | undefined)
+    ?.chainLabel;
+  const clientChain = getClientChainInfo(chain);
+  const chainCss = chainStylesheet(chain);
+
+  /* Chain marker for browser code that cannot read the server env (the
+    broadcast guard in lib/utils/bitcoin/minting/broadcast.ts). Undefined under
+    Bitcoin, so the attribute is not rendered and the HTML is unchanged. */
+  const htmlChain = getClientConfig().CHAIN;
 
   /* ===== RENDER ===== */
   return (
@@ -35,6 +67,7 @@ export default function App({ Component, state, url }: PageProps<unknown>) {
       lang="en"
       data-page-type={isStampPage ? "stamp" : "other"}
       data-pathname={url.pathname}
+      data-chain={htmlChain}
     >
       {/* ===== HEAD SECTION ===== */}
       <Head>
@@ -46,8 +79,10 @@ export default function App({ Component, state, url }: PageProps<unknown>) {
           skipTitle={isStampPage}
           skipDescription={isStampPage}
           skipOgMeta={isStampPage}
-          canonicalUrl={`https://stampchain.io${url.pathname}`}
-          ogUrl={`https://stampchain.io${url.pathname}`}
+          canonicalUrl={`${origin}${url.pathname}`}
+          ogUrl={`${origin}${url.pathname}`}
+          origin={origin}
+          chain={chain}
         />
 
         {/* ===== ENHANCED RESOURCE PRELOADING ===== */}
@@ -69,6 +104,11 @@ export default function App({ Component, state, url }: PageProps<unknown>) {
         <link rel="stylesheet" href={asset("/modal.css")} />
         <link rel="preload" href={asset("/slick.css")} as="style" />
         <link rel="stylesheet" href={asset("/slick.css")} />
+        {
+          /* eSTAMPS presentation, ECX only. Every rule in it is scoped to
+            html[data-chain="ecx"], and Bitcoin pages do not load it. */
+        }
+        {chainCss && <link rel="stylesheet" href={asset(chainCss)} />}
 
         {/* ===== FONT LOADING ===== */}
         {
@@ -249,7 +289,20 @@ export default function App({ Component, state, url }: PageProps<unknown>) {
             <NavigatorProvider>
               <div class="flex flex-col min-h-screen">
                 {/* ===== LAYOUT STRUCTURE ===== */}
-                <Header />
+                {chainLabel && (
+                  <ChainBanner
+                    label={chainLabel.label}
+                    height={chainLabel.height}
+                    blockHash={chainLabel.blockHash}
+                    chain={clientChain}
+                    forkBlock={ECX_FORK_BLOCK}
+                    transactionsOpen={chainEnv().get(
+                      "ECX_BROADCAST_ENABLED",
+                    ) ===
+                      "true"}
+                  />
+                )}
+                {clientChain ? <Header chain={clientChain} /> : <Header />}
                 <main
                   class="flex flex-col flex-grow w-full max-w-desktop mx-auto px-shell-mobile mobileLg:px-shell-tablet tablet:px-shell-desktop"
                   f-client-nav

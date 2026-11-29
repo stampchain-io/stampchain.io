@@ -87,8 +87,10 @@ export class SRC20Repository {
     stampMin?: number | string | undefined;
     stampMax?: number | string | undefined;
     amtMax?: number | string | undefined;
+    /** Only operations in this block or later (ECX-native view). */
+    blockFloor?: { from: number } | undefined;
   }): { subquery: string; params: (string | number)[] } {
-    const { op, tick, stampMin, stampMax, amtMax } = options;
+    const { op, tick, stampMin, stampMax, amtMax, blockFloor } = options;
     const whereConditions: string[] = [];
     const queryParams: (string | number)[] = [];
     let needsStampJoin = false;
@@ -132,6 +134,11 @@ export class SRC20Repository {
       queryParams.push(amtMax);
     }
 
+    if (blockFloor) {
+      whereConditions.push(`src20.block_index >= ?`);
+      queryParams.push(blockFloor.from);
+    }
+
     const joinClause = needsStampJoin
       ? `LEFT JOIN ${STAMP_TABLE} st ON st.tx_hash = src20.tx_hash`
       : "";
@@ -164,6 +171,7 @@ export class SRC20Repository {
       stampMin,
       stampMax,
       amtMax,
+      blockFrom,
     } = params;
 
     const queryParams = [];
@@ -195,6 +203,11 @@ export class SRC20Repository {
     if (block_index !== null) {
       whereConditions.push(`block_index = ?`);
       queryParams.push(block_index);
+    }
+
+    if (blockFrom != null) {
+      whereConditions.push(`src20.block_index >= ?`);
+      queryParams.push(blockFrom);
     }
 
     if (address !== null) {
@@ -288,6 +301,7 @@ export class SRC20Repository {
       stampMin,
       stampMax,
       amtMax,
+      blockFrom,
     } = params;
 
     const queryParams = [];
@@ -296,6 +310,11 @@ export class SRC20Repository {
     if (block_index != null) {
       whereClauses.push(`src20.block_index = ?`);
       queryParams.push(block_index);
+    }
+
+    if (blockFrom != null) {
+      whereClauses.push(`src20.block_index >= ?`);
+      queryParams.push(blockFrom);
     }
 
     if (tick != null) {

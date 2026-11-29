@@ -19,6 +19,13 @@ import {
 } from "$lib/hooks/useLowestPriceDispenser.ts";
 import { isAtomicIconVisible } from "$lib/utils/bitcoin/stamps/stampUtils.ts";
 import {
+  coinUnit,
+  showMarketData,
+  stampNumberText,
+  stampPrefix,
+  stampPrefixClass,
+} from "$lib/utils/chain/clientChain.ts";
+import {
   abbreviateAddress,
   formatFileSize,
   formatFileType,
@@ -56,6 +63,8 @@ import { useEffect, useRef, useState } from "preact/hooks";
 interface StampWithSaleData extends Omit<StampRow, "stamp_base64"> {
   sale_data?: StampSaleData;
   stamp_base64?: string;
+  /** ECX only: creation block on a sale row (block_index is the sale's). */
+  stamp_block_index?: number | null;
 }
 
 /* ===== PILL WITH TOOLTIP (instant on hover, no delay/timeout) ===== */
@@ -98,6 +107,7 @@ function IconWithTooltip(
 }
 
 /* ===== COMPONENT ===== */
+
 export function StampCard({
   stamp,
   isRecentSale = false,
@@ -460,7 +470,7 @@ export function StampCard({
 
   const displayPriceBTC = () => {
     const formatPriceBTC = (amount: number) =>
-      `${Number(amount).toFixed(8)} BTC`;
+      `${Number(amount).toFixed(8)} ${coinUnit()}`;
 
     if (isRecentSale && saleData) {
       return {
@@ -525,7 +535,7 @@ export function StampCard({
     : abbreviateAddress(stamp.creator, abbreviationLength);
 
   const stampValue = stamp.stamp != null
-    ? stamp.stamp.toLocaleString("en-US")
+    ? stampNumberText(stamp.stamp).toLocaleString("en-US")
     : `${stamp.cpid}`;
   const displayStampHash = stamp.stamp != null;
 
@@ -634,7 +644,11 @@ export function StampCard({
               {/* Stamp Number / CPID / Creator */}
               <div class="flex flex-col min-w-0">
                 <div class={`${cardStampNumber} !text-lg`}>
-                  {displayStampHash && <span class="font-light">#</span>}
+                  {displayStampHash && (
+                    <span class={stampPrefixClass(stamp.stamp)}>
+                      {stampPrefix(stamp.stamp)}
+                    </span>
+                  )}
                   {stampValue}
                 </div>
                 {stamp.cpid && (
@@ -821,7 +835,11 @@ export function StampCard({
               {/* Stamp Number / CPID / Creator */}
               <div class="flex flex-col min-w-0">
                 <div class={`${cardStampNumber} !text-lg`}>
-                  {displayStampHash && <span class="font-light">#</span>}
+                  {displayStampHash && (
+                    <span class={stampPrefixClass(stamp.stamp)}>
+                      {stampPrefix(stamp.stamp)}
+                    </span>
+                  )}
                   {stampValue}
                 </div>
                 {stamp.cpid && (
@@ -963,7 +981,11 @@ export function StampCard({
               class={`flex items-center justify-center mt-1
               ${cardStampNumber}`}
             >
-              {displayStampHash && <span class="font-light">#</span>}
+              {displayStampHash && (
+                <span class={stampPrefixClass(stamp.stamp)}>
+                  {stampPrefix(stamp.stamp)}
+                </span>
+              )}
               {stampValue}
             </div>
 
@@ -1039,7 +1061,7 @@ export function StampCard({
                       size="md"
                       color="custom"
                       className="stroke-color-secondary-400"
-                      ariaLabel="BTC"
+                      ariaLabel={coinUnit()}
                     />
                   </IconWithTooltip>
                 )}
@@ -1150,12 +1172,14 @@ export function StampCard({
                         (it's hidden below 420px, and absent entirely for
                         COLD listings) */
                     }
-                    <div class="font-normal text-xs text-color-neutral-500 text-nowrap ml-auto">
-                      {displayPriceUSD()?.toLocaleString("en-US", {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2,
-                      })} USD
-                    </div>
+                    {showMarketData() && (
+                      <div class="font-normal text-xs text-color-neutral-500 text-nowrap ml-auto">
+                        {displayPriceUSD()?.toLocaleString("en-US", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })} USD
+                      </div>
+                    )}
                   </div>
                   <div class={`${cardPrice} min-[420px]:!text-sm text-right`}>
                     {displayPriceBTC().text}
@@ -1220,7 +1244,11 @@ export function StampCard({
               class={`flex items-center justify-center mt-1
               ${cardStampNumber}`}
             >
-              {displayStampHash && <span class="font-light">#</span>}
+              {displayStampHash && (
+                <span class={stampPrefixClass(stamp.stamp)}>
+                  {stampPrefix(stamp.stamp)}
+                </span>
+              )}
               {stampValue}
             </div>
 
@@ -1256,7 +1284,7 @@ export function StampCard({
                       size="md"
                       color="custom"
                       className="stroke-color-secondary-400"
-                      ariaLabel="BTC"
+                      ariaLabel={coinUnit()}
                     />
                   </IconWithTooltip>
                 )}
@@ -1384,7 +1412,11 @@ export function StampCard({
               class={`flex items-center justify-center mt-1
               ${cardStampNumber}`}
             >
-              {displayStampHash && <span class="font-light">#</span>}
+              {displayStampHash && (
+                <span class={stampPrefixClass(stamp.stamp)}>
+                  {stampPrefix(stamp.stamp)}
+                </span>
+              )}
               {stampValue}
             </div>
 
@@ -1434,18 +1466,20 @@ export function StampCard({
               </div>
             )}
 
-            {/* Row 2: Sale info containers: sale price USD / sale price BTC */}
+            {/* Row 2: Sale info containers: sale price USD (Bitcoin only) / sale price */}
             {saleData && (
               <>
                 <div
                   class={`flex flex-col items-end w-full mt-2 px-2.5 py-1 ${container3} cursor-pointer`}
                 >
-                  <div class="font-normal text-xs text-color-neutral-500 text-nowrap">
-                    {displayPriceUSD()?.toLocaleString("en-US", {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })} USD
-                  </div>
+                  {showMarketData() && (
+                    <div class="font-normal text-xs text-color-neutral-500 text-nowrap">
+                      {displayPriceUSD()?.toLocaleString("en-US", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })} USD
+                    </div>
+                  )}
                   <div class={`${cardPrice} min-[420px]:!text-sm`}>
                     {displayPriceBTC().text}
                   </div>
@@ -1489,7 +1523,11 @@ export function StampCard({
             <div
               class={`flex items-center justify-center mt-1 ${cardStampNumberCompact}`}
             >
-              {displayStampHash && <span class="font-light">#</span>}
+              {displayStampHash && (
+                <span class={stampPrefixClass(stamp.stamp)}>
+                  {stampPrefix(stamp.stamp)}
+                </span>
+              )}
               {stampValue}
             </div>
             <PillWithTooltip

@@ -1,4 +1,12 @@
 /* ===== SALES ACTIVITY FEED COMPONENT ===== */
+import { ExplorerLink } from "$components/layout/ExplorerLink.tsx";
+import {
+  addressExplorerUrl,
+  showMarketData,
+  stampNumberText,
+  stampPrefix,
+  txExplorerUrl,
+} from "$lib/utils/chain/clientChain.ts";
 import { Icon, LoadingIcon } from "$icon";
 import { container2, transitionColors } from "$layout";
 import {
@@ -70,8 +78,6 @@ export default function SalesActivityFeed({
 
   /* ===== DATA PROCESSING ===== */
   const displayedSales = sales.slice(0, maxItems);
-  const explorerBaseUrl = "https://mempool.space/tx/";
-  const addressExplorerUrl = "https://mempool.space/address/";
 
   /* ===== RENDER HELPERS ===== */
   const renderSaleItem = (sale: StampWithEnhancedSaleData, index: number) => {
@@ -103,7 +109,9 @@ export default function SalesActivityFeed({
               <div class="w-12 h-12 bg-gray-700 rounded-2xl border-2 border-gray-600 overflow-hidden">
                 <img
                   src={`/api/v2/stamps/src/${sale.tx_hash}?size=small`}
-                  alt={`Stamp #${sale.stamp}`}
+                  alt={`${stampPrefix(sale.stamp, "Stamp")}${
+                    stampNumberText(sale.stamp)
+                  }`}
                   class="w-full h-full object-cover"
                   loading="lazy"
                 />
@@ -118,13 +126,20 @@ export default function SalesActivityFeed({
                 {/* Stamp identifier and price */}
                 <div class="flex items-center gap-2 mb-1">
                   <span class="text-white font-bold text-sm">
-                    Stamp #{sale.stamp}
+                    {stampPrefix(sale.stamp, "Stamp")}
+                    {stampNumberText(sale.stamp)}
                   </span>
                   <span class="text-gray-400 text-xs">sold for</span>
                   <span class="text-green-400 font-mono font-bold text-sm">
-                    {formatBTCAmount(saleData.btc_amount)} BTC
+                    {formatBTCAmount(saleData.btc_amount)}
+                    {
+                      /* formatBTCAmount already appends the unit; Bitcoin
+                        keeps its historical doubled "BTC" suffix byte for
+                        byte, other chains get it once. */
+                      showMarketData() && " BTC"
+                    }
                   </span>
-                  {usdValue && (
+                  {usdValue && showMarketData() && (
                     <span class="text-gray-400 text-xs">
                       (${usdValue.toFixed(2)})
                     </span>
@@ -136,30 +151,30 @@ export default function SalesActivityFeed({
                   {saleData.buyer_address && (
                     <div class="flex items-center gap-1">
                       <span>to</span>
-                      <a
-                        href={`${addressExplorerUrl}${saleData.buyer_address}`}
+                      <ExplorerLink
+                        href={addressExplorerUrl(saleData.buyer_address)}
                         target="_blank"
                         rel="noopener noreferrer"
                         class="text-blue-400 hover:text-blue-300 font-mono"
                         onClick={(e) => e.stopPropagation()}
                       >
                         {abbreviateAddress(saleData.buyer_address, 4)}
-                      </a>
+                      </ExplorerLink>
                     </div>
                   )}
 
                   {saleData.dispenser_address && (
                     <div class="flex items-center gap-1">
                       <span>via</span>
-                      <a
-                        href={`${addressExplorerUrl}${saleData.dispenser_address}`}
+                      <ExplorerLink
+                        href={addressExplorerUrl(saleData.dispenser_address)}
                         target="_blank"
                         rel="noopener noreferrer"
                         class="text-purple-400 hover:text-purple-300 font-mono"
                         onClick={(e) => e.stopPropagation()}
                       >
                         {abbreviateAddress(saleData.dispenser_address, 4)}
-                      </a>
+                      </ExplorerLink>
                     </div>
                   )}
 
@@ -181,8 +196,9 @@ export default function SalesActivityFeed({
 
               {/* Action buttons */}
               <div class="flex items-center gap-1">
-                <a
-                  href={`${explorerBaseUrl}${saleData.tx_hash}`}
+                <ExplorerLink
+                  href={txExplorerUrl(saleData.tx_hash)}
+                  fallback="none"
                   target="_blank"
                   rel="noopener noreferrer"
                   class={`p-1 text-blue-400 hover:text-blue-300 ${transitionColors}`}
@@ -196,7 +212,7 @@ export default function SalesActivityFeed({
                     weight="normal"
                     color="custom"
                   />
-                </a>
+                </ExplorerLink>
                 {!compact && (
                   <button
                     type="button"

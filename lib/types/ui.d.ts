@@ -898,6 +898,10 @@ export interface MetaTagsProps {
   skipTitle?: boolean;
   skipDescription?: boolean;
   skipOgMeta?: boolean;
+  /** Chain the site serves; "ecx" switches brand strings. Default bitcoin. */
+  chain?: "bitcoin" | "ecx";
+  /** Public site origin for site-level links. Default https://stampchain.io. */
+  origin?: string;
 }
 
 // =============================================================================

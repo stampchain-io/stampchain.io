@@ -1,6 +1,12 @@
 /* ===== STAMP DETAIL PAGE ===== */
 /*@baba-365+390*/
 
+import { stampTitle } from "$lib/utils/chain/brand.ts";
+import { estampPagePath } from "$lib/utils/chain/ecxView.ts";
+import {
+  getChainId,
+  getEcxFirstStamp,
+} from "$server/services/chain/chainProfile.ts";
 import { StampImage, StampInfo } from "$content";
 import { Head } from "$fresh/runtime.ts";
 import { Handlers } from "$fresh/server.ts";
@@ -9,6 +15,7 @@ import {
   DATA_PLACEHOLDER_DEV,
   DATA_PLACEHOLDER_PROD_STAMP_DETAIL_PAGE,
 } from "$lib/utils/dataPlaceholderProd.ts";
+import { WebResponseUtil } from "$lib/utils/api/responses/webResponseUtil.ts";
 import { ErrorHandlingUtils } from "$lib/utils/errorHandling.ts";
 import { generateStampJsonLd } from "$lib/utils/jsonLd.ts";
 import { logger, LogNamespace } from "$lib/utils/logger.ts";
@@ -60,6 +67,14 @@ export const handler: Handlers<StampData> = {
         ...getDummyStampDetailPage(ctx.params.id),
         url: req.url,
       });
+    }
+    // ECX: /stamp/e<N> is eSTAMP #N; send it to the stamp's own page.
+    const estampPath = estampPagePath(ctx.params.id, getEcxFirstStamp());
+    if (estampPath) {
+      return WebResponseUtil.redirect(
+        `${estampPath}${new URL(req.url).search}`,
+        302,
+      );
     }
     try {
       const { id } = ctx.params;
@@ -265,7 +280,7 @@ export default function StampDetailPage(props: StampDetailPageProps) {
   const title = htmlTitle
     ? htmlTitle.toUpperCase()
     : stamp?.cpid?.startsWith("A")
-    ? `Bitcoin Stamp #${stamp?.stamp ?? ""}`
+    ? stampTitle(stamp?.stamp, getChainId(), getEcxFirstStamp())
     : stamp?.cpid ?? "Stamp Not Found";
 
   // Update the getMetaImageInfo and add dimension handling
@@ -312,6 +327,8 @@ export default function StampDetailPage(props: StampDetailPageProps) {
       { url: metaInfo.url, baseUrl },
       collectionInfo,
       lowestPriceDispenser,
+      getChainId(),
+      getEcxFirstStamp(),
     )
     : null;
 
@@ -403,7 +420,11 @@ export default function StampDetailPage(props: StampDetailPageProps) {
         <meta name="twitter:image" content={metaInfo.url} key="twitter:image" />
         <meta
           name="twitter:image:alt"
-          content={`Bitcoin Stamp #${stamp?.stamp || ""}`}
+          content={stampTitle(
+            stamp?.stamp || "",
+            getChainId(),
+            getEcxFirstStamp(),
+          )}
           key="twitter:image:alt"
         />
         {/* Always use 1200x1200 for all stamps */}

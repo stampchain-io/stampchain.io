@@ -35,6 +35,7 @@ import { labelXs, valueSm } from "$text";
 import type { StampRow } from "$types/stamp.d.ts";
 import type { JSX, TargetedEvent } from "preact";
 import { useEffect, useState } from "preact/hooks";
+import { stampNumberText, stampPrefix } from "$lib/utils/chain/clientChain.ts";
 
 /* ===== OPENER ===== */
 export function openStampSendTool() {
@@ -548,7 +549,8 @@ export function StampSendTool() {
                 {selectedStamp
                   ? (
                     <span class="font-medium text-color-neutral-400">
-                      #{selectedStamp.stamp}
+                      {stampPrefix(selectedStamp.stamp)}
+                      {stampNumberText(selectedStamp.stamp)}
                     </span>
                   )
                   : !wallet?.address
@@ -598,7 +600,8 @@ export function StampSendTool() {
                       />
                       <div class="flex items-center justify-between flex-1 min-w-0">
                         <span class="text-xs font-medium text-color-neutral-200">
-                          #{stamp.stamp}
+                          {stampPrefix(stamp.stamp)}
+                          {stampNumberText(stamp.stamp)}
                         </span>
                         <span class="hidden min-[480px]:block text-[0.625rem] font-normal text-color-neutral-500">
                           {stamp.unbound_quantity} EDITIONS

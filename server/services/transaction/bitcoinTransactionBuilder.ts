@@ -7,6 +7,12 @@ import { bytesToHex, hex2bin } from "$lib/utils/data/binary/baseUtils.ts";
 import { btcToSats } from "$lib/utils/fees.ts";
 import { addSellerOffer, assembleCompletedSale, readSellerOffer } from "$lib/utils/bitcoin/psbt/tradeOffer.ts";
 import { logger } from "$lib/utils/logger.ts";
+import {
+  applyReplayProtection,
+  getChainId,
+  isReplayProtected,
+  SEQUENCE_FINAL,
+} from "$server/services/chain/chainProfile.ts";
 import { CommonUTXOService } from "$server/services/utxo/commonUtxoService.ts";
 import * as bitcoin from "bitcoinjs-lib";
 import { Buffer } from "node:buffer";
@@ -117,6 +123,10 @@ export class BitcoinTransactionBuilderImpl {
       sellerAddress,
       salePriceSats,
     });
+
+    // ECX replay marker; no-op on Bitcoin. The seller signs this offer, and
+    // every sighash type commits to the locktime, so it must be set now.
+    applyReplayProtection(psbt);
 
     logger.debug("psbt-service", {
       message: "Created sale offer PSBT",
@@ -493,7 +503,7 @@ export class BitcoinTransactionBuilder {
       sellerUtxoInfo.utxo.value ?? offer.assetValueSats ?? 0,
     );
 
-    return assembleCompletedSale(
+    const completed = assembleCompletedSale(
       sellerPsbtHex,
       {
         txid: buyerTxid,
@@ -508,6 +518,19 @@ export class BitcoinTransactionBuilder {
       assetValue,
       network,
     );
+
+    // ECX only: the completed sale keeps the seller's locktime, so an offer
+    // signed without the replay marker cannot gain it now. Refuse it rather
+    // than hand the buyer a transaction that could be replayed onto Bitcoin.
+    if (getChainId() === "ecx") {
+      const assembled = bitcoin.Psbt.fromHex(completed.completedPsbt, { network });
+      const ins = assembled.txInputs.map((i) => ({ sequence: i.sequence ?? SEQUENCE_FINAL }));
+      if (!isReplayProtected({ locktime: assembled.locktime, ins })) {
+        throw new Error("Seller offer lacks the ECX replay marker; ask the seller to create a new offer");
+      }
+    }
+
+    return completed;
   }
 
   /**
