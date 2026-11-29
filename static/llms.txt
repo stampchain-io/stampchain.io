@@ -42,7 +42,8 @@ Full API docs: https://stampchain.io/docs
 - SRC-20 Tokens: https://stampchain.io/src20
 - Collections: https://stampchain.io/collection
 - Block Explorer: https://stampchain.io/explorer
-- Minting Tools: https://stampchain.io/tool/stamp/create
+- Minting Tools: https://stampchain.io/create
+- Leaderboard: https://stampchain.io/leaderboard
 - How-To Guides: https://stampchain.io/howto
 - About: https://stampchain.io/about
 - FAQ: https://stampchain.io/faq

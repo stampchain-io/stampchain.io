@@ -68,7 +68,7 @@ Per-address view showing:
 
 ## Minting Tools
 
-### Stamp Creation (https://stampchain.io/tool/stamp/create)
+### Stamp Creation (https://stampchain.io/create)
 Create new Bitcoin Stamps on-chain using the OLGA minting engine:
 - Upload image/content
 - Select encoding method
@@ -76,12 +76,11 @@ Create new Bitcoin Stamps on-chain using the OLGA minting engine:
 - Broadcast to Bitcoin network
 
 ### SRC-20 Tools
-- Deploy new tokens: https://stampchain.io/tool/src20/deploy
-- Mint tokens: https://stampchain.io/tool/src20/mint
-- Transfer tokens: https://stampchain.io/tool/src20/transfer
+Deploy, mint and transfer open as dialogs on the site rather than as
+separate pages. Start from https://stampchain.io/src20.
 
 ### SRC-101 Tools
-- Register names: https://stampchain.io/tool/src101/register
+Bitname registration also opens as a dialog on the site.
 
 ### Supported Wallets
 - Leather (Hiro) wallet
