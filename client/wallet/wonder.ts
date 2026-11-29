@@ -193,7 +193,9 @@ const handleAccountsChanged = async (rawAccounts: unknown) => {
   const publicKey = await withWonderRetry(() => wonder.getPublicKey());
   wallet.publicKey = typeof publicKey === "string" ? publicKey : "";
   wallet.addressType = addressTypeFor(accounts[0]);
-  const balance = await withWonderRetry(() => wonder.getBalances());
+  const balance:
+    | { confirmed?: number; unconfirmed?: number; total?: number }
+    | undefined = await withWonderRetry(() => wonder.getBalances());
   const confirmed = balance?.confirmed ?? 0;
   const unconfirmed = balance?.unconfirmed ?? 0;
   wallet.btcBalance = {
