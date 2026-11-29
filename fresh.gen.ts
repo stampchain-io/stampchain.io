@@ -21,6 +21,7 @@ import * as $api_internal_csrfToken from "./routes/api/internal/csrfToken.ts";
 import * as $api_internal_debug_headers from "./routes/api/internal/debug-headers.ts";
 import * as $api_internal_fee_security from "./routes/api/internal/fee-security.ts";
 import * as $api_internal_fees from "./routes/api/internal/fees.ts";
+import * as $api_internal_leaderboard_refresh from "./routes/api/internal/leaderboard-refresh.ts";
 import * as $api_internal_monitoring from "./routes/api/internal/monitoring.ts";
 import * as $api_internal_purge_creator_cache from "./routes/api/internal/purge-creator-cache.ts";
 import * as $api_internal_reset_connection_pool from "./routes/api/internal/reset-connection-pool.ts";
@@ -137,6 +138,7 @@ import * as $howto_template_index from "./routes/howto/template/index.tsx";
 import * as $howto_transferbitname_index from "./routes/howto/transferbitname/index.tsx";
 import * as $howto_transfertoken_index from "./routes/howto/transfertoken/index.tsx";
 import * as $index from "./routes/index.tsx";
+import * as $leaderboard_index from "./routes/leaderboard/index.tsx";
 import * as $marketplace_index from "./routes/marketplace/index.tsx";
 import * as $media_index from "./routes/media/index.tsx";
 import * as $presskit_index from "./routes/presskit/index.tsx";
@@ -155,11 +157,14 @@ import * as $test_test_image from "./routes/test/test-image.ts";
 import * as $token_image_txHash_ from "./routes/token-image/[txHash].ts";
 import * as $upload_index from "./routes/upload/index.tsx";
 import * as $wallet_address_ from "./routes/wallet/[address].tsx";
+import * as $wallet_address_settings from "./routes/wallet/[address]/settings.tsx";
 import * as $Toast_NotificationUpdate from "./islands/Toast/NotificationUpdate.tsx";
 import * as $Toast_ToastComponent from "./islands/Toast/ToastComponent.tsx";
 import * as $Toast_ToastProvider from "./islands/Toast/ToastProvider.tsx";
 import * as $WebVitalsReporter from "./islands/WebVitalsReporter.tsx";
+import * as $button_AddRemoveButton from "./islands/button/AddRemoveButton.tsx";
 import * as $button_CollectionButton from "./islands/button/CollectionButton.tsx";
+import * as $button_EditButton from "./islands/button/EditButton.tsx";
 import * as $button_FilterButton from "./islands/button/FilterButton.tsx";
 import * as $button_InfoButton from "./islands/button/InfoButton.tsx";
 import * as $button_MenuButton from "./islands/button/MenuButton.tsx";
@@ -184,12 +189,14 @@ import * as $card_index from "./islands/card/index.ts";
 import * as $content_CollectionDetailContent from "./islands/content/CollectionDetailContent.tsx";
 import * as $content_CollectionOverviewContent from "./islands/content/CollectionOverviewContent.tsx";
 import * as $content_ExplorerContent from "./islands/content/ExplorerContent.tsx";
+import * as $content_LeaderboardContent from "./islands/content/LeaderboardContent.tsx";
 import * as $content_MarketplaceContent from "./islands/content/MarketplaceContent.tsx";
 import * as $content_SRC20OverviewContent from "./islands/content/SRC20OverviewContent.tsx";
 import * as $content_WalletContent from "./islands/content/WalletContent.tsx";
 import * as $content_WalletContentDispenser from "./islands/content/WalletContentDispenser.tsx";
 import * as $content_WalletDashboardContent from "./islands/content/WalletDashboardContent.tsx";
 import * as $content_WalletDashboardDetails from "./islands/content/WalletDashboardDetails.tsx";
+import * as $content_WalletSettingsContent from "./islands/content/WalletSettingsContent.tsx";
 import * as $content_blockContent_BlockSelector from "./islands/content/blockContent/BlockSelector.tsx";
 import * as $content_blockContent_BlockTransactions from "./islands/content/blockContent/BlockTransactions.tsx";
 import * as $content_createContent_CreateStampBase from "./islands/content/createContent/CreateStampBase.tsx";
@@ -233,12 +240,14 @@ import * as $header_CreateStampHeader from "./islands/header/CreateStampHeader.t
 import * as $header_CreateStampRecursiveHeader from "./islands/header/CreateStampRecursiveHeader.tsx";
 import * as $header_ExplorerHeader from "./islands/header/ExplorerHeader.tsx";
 import * as $header_Header from "./islands/header/Header.tsx";
+import * as $header_LeaderboardHeader from "./islands/header/LeaderboardHeader.tsx";
 import * as $header_MarketplaceHeader from "./islands/header/MarketplaceHeader.tsx";
 import * as $header_SRC20DetailHeader from "./islands/header/SRC20DetailHeader.tsx";
 import * as $header_SRC20OverviewHeader from "./islands/header/SRC20OverviewHeader.tsx";
 import * as $header_WalletDashboardHeader from "./islands/header/WalletDashboardHeader.tsx";
 import * as $header_WalletHeader from "./islands/header/WalletHeader.tsx";
 import * as $header_WalletHeaderContent from "./islands/header/WalletHeaderContent.tsx";
+import * as $header_WalletSettingsHeader from "./islands/header/WalletSettingsHeader.tsx";
 import * as $header_index from "./islands/header/index.ts";
 import * as $layout_AnimationControlsManager from "./islands/layout/AnimationControlsManager.tsx";
 import * as $layout_BackgroundTopology from "./islands/layout/BackgroundTopology.tsx";
@@ -270,6 +279,7 @@ import * as $modal_info_StampCreatePoshInfo from "./islands/modal/info/StampCrea
 import * as $modal_info_StampCreateRecursiveInfo from "./islands/modal/info/StampCreateRecursiveInfo.tsx";
 import * as $modal_info_StampCreateRecursiveShortcuts from "./islands/modal/info/StampCreateRecursiveShortcuts.tsx";
 import * as $modal_info_StampSendInfo from "./islands/modal/info/StampSendInfo.tsx";
+import * as $modal_info_WalletSettingsInfo from "./islands/modal/info/WalletSettingsInfo.tsx";
 import * as $modal_states from "./islands/modal/states.ts";
 import * as $modal_tool_BTCAddressTool from "./islands/modal/tool/BTCAddressTool.tsx";
 import * as $modal_tool_BTCDonateTool from "./islands/modal/tool/BTCDonateTool.tsx";
@@ -296,6 +306,7 @@ import * as $section_feed_SalesActivityFeed from "./islands/section/feed/SalesAc
 import * as $section_gallery_Carousel from "./islands/section/gallery/Carousel.tsx";
 import * as $section_gallery_CollectionGallery from "./islands/section/gallery/CollectionGallery.tsx";
 import * as $section_gallery_CollectionGalleryBanner from "./islands/section/gallery/CollectionGalleryBanner.tsx";
+import * as $section_gallery_LeaderboardGallery from "./islands/section/gallery/LeaderboardGallery.tsx";
 import * as $section_gallery_PartnersBanner from "./islands/section/gallery/PartnersBanner.tsx";
 import * as $section_gallery_SRC20Deploys from "./islands/section/gallery/SRC20Deploys.tsx";
 import * as $section_gallery_SRC20Gallery from "./islands/section/gallery/SRC20Gallery.tsx";
@@ -353,6 +364,8 @@ const manifest = {
     "./routes/api/internal/debug-headers.ts": $api_internal_debug_headers,
     "./routes/api/internal/fee-security.ts": $api_internal_fee_security,
     "./routes/api/internal/fees.ts": $api_internal_fees,
+    "./routes/api/internal/leaderboard-refresh.ts":
+      $api_internal_leaderboard_refresh,
     "./routes/api/internal/monitoring.ts": $api_internal_monitoring,
     "./routes/api/internal/purge-creator-cache.ts":
       $api_internal_purge_creator_cache,
@@ -500,6 +513,7 @@ const manifest = {
     "./routes/howto/transferbitname/index.tsx": $howto_transferbitname_index,
     "./routes/howto/transfertoken/index.tsx": $howto_transfertoken_index,
     "./routes/index.tsx": $index,
+    "./routes/leaderboard/index.tsx": $leaderboard_index,
     "./routes/marketplace/index.tsx": $marketplace_index,
     "./routes/media/index.tsx": $media_index,
     "./routes/presskit/index.tsx": $presskit_index,
@@ -518,13 +532,16 @@ const manifest = {
     "./routes/token-image/[txHash].ts": $token_image_txHash_,
     "./routes/upload/index.tsx": $upload_index,
     "./routes/wallet/[address].tsx": $wallet_address_,
+    "./routes/wallet/[address]/settings.tsx": $wallet_address_settings,
   },
   islands: {
     "./islands/Toast/NotificationUpdate.tsx": $Toast_NotificationUpdate,
     "./islands/Toast/ToastComponent.tsx": $Toast_ToastComponent,
     "./islands/Toast/ToastProvider.tsx": $Toast_ToastProvider,
     "./islands/WebVitalsReporter.tsx": $WebVitalsReporter,
+    "./islands/button/AddRemoveButton.tsx": $button_AddRemoveButton,
     "./islands/button/CollectionButton.tsx": $button_CollectionButton,
+    "./islands/button/EditButton.tsx": $button_EditButton,
     "./islands/button/FilterButton.tsx": $button_FilterButton,
     "./islands/button/InfoButton.tsx": $button_InfoButton,
     "./islands/button/MenuButton.tsx": $button_MenuButton,
@@ -552,6 +569,7 @@ const manifest = {
     "./islands/content/CollectionOverviewContent.tsx":
       $content_CollectionOverviewContent,
     "./islands/content/ExplorerContent.tsx": $content_ExplorerContent,
+    "./islands/content/LeaderboardContent.tsx": $content_LeaderboardContent,
     "./islands/content/MarketplaceContent.tsx": $content_MarketplaceContent,
     "./islands/content/SRC20OverviewContent.tsx": $content_SRC20OverviewContent,
     "./islands/content/WalletContent.tsx": $content_WalletContent,
@@ -561,6 +579,8 @@ const manifest = {
       $content_WalletDashboardContent,
     "./islands/content/WalletDashboardDetails.tsx":
       $content_WalletDashboardDetails,
+    "./islands/content/WalletSettingsContent.tsx":
+      $content_WalletSettingsContent,
     "./islands/content/blockContent/BlockSelector.tsx":
       $content_blockContent_BlockSelector,
     "./islands/content/blockContent/BlockTransactions.tsx":
@@ -625,12 +645,14 @@ const manifest = {
       $header_CreateStampRecursiveHeader,
     "./islands/header/ExplorerHeader.tsx": $header_ExplorerHeader,
     "./islands/header/Header.tsx": $header_Header,
+    "./islands/header/LeaderboardHeader.tsx": $header_LeaderboardHeader,
     "./islands/header/MarketplaceHeader.tsx": $header_MarketplaceHeader,
     "./islands/header/SRC20DetailHeader.tsx": $header_SRC20DetailHeader,
     "./islands/header/SRC20OverviewHeader.tsx": $header_SRC20OverviewHeader,
     "./islands/header/WalletDashboardHeader.tsx": $header_WalletDashboardHeader,
     "./islands/header/WalletHeader.tsx": $header_WalletHeader,
     "./islands/header/WalletHeaderContent.tsx": $header_WalletHeaderContent,
+    "./islands/header/WalletSettingsHeader.tsx": $header_WalletSettingsHeader,
     "./islands/header/index.ts": $header_index,
     "./islands/layout/AnimationControlsManager.tsx":
       $layout_AnimationControlsManager,
@@ -668,6 +690,8 @@ const manifest = {
     "./islands/modal/info/StampCreateRecursiveShortcuts.tsx":
       $modal_info_StampCreateRecursiveShortcuts,
     "./islands/modal/info/StampSendInfo.tsx": $modal_info_StampSendInfo,
+    "./islands/modal/info/WalletSettingsInfo.tsx":
+      $modal_info_WalletSettingsInfo,
     "./islands/modal/states.ts": $modal_states,
     "./islands/modal/tool/BTCAddressTool.tsx": $modal_tool_BTCAddressTool,
     "./islands/modal/tool/BTCDonateTool.tsx": $modal_tool_BTCDonateTool,
@@ -700,6 +724,8 @@ const manifest = {
       $section_gallery_CollectionGallery,
     "./islands/section/gallery/CollectionGalleryBanner.tsx":
       $section_gallery_CollectionGalleryBanner,
+    "./islands/section/gallery/LeaderboardGallery.tsx":
+      $section_gallery_LeaderboardGallery,
     "./islands/section/gallery/PartnersBanner.tsx":
       $section_gallery_PartnersBanner,
     "./islands/section/gallery/SRC20Deploys.tsx": $section_gallery_SRC20Deploys,
