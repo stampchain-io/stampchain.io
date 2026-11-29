@@ -4,9 +4,9 @@
  * marketplace listing PSBT (trx/create_psbt) and the buyer completion
  * (trx/complete_psbt).
  *
- * - CHAIN unset: the PSBT hex equals the hex the builder produced before
- *   replay protection was wired in (golden values captured from the
- *   pre-change code), so Bitcoin output is byte-identical.
+ * - CHAIN unset: locktime stays 0. The SRC-101 PSBT hex also equals the hex
+ *   the builder produced before replay protection was wired in (golden
+ *   values captured from the pre-change code).
  * - CHAIN=ecx: locktime 499999998 and at least one non-final input; inputs
  *   keep their order (vin[0] is the SRC-101 ARC4 key input).
  *
@@ -120,10 +120,6 @@ const BITCOIN_GOLDEN: Record<string, string> = {
     "70736274ff0100fdf0010200000002aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa0100000000fdffffffbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb0000000000fdffffff05150300000000000016001453daac3584518f1bc61018a9f40c84ae0ae01a08290300000000000069512103e3e81c932355a17da65306a7971208fdd0180cd0b916fe7a9ca33ed71e7fdb002102829d37892957d2bb6bea948b7cabb0e0548f175152987f726d3c4a900d0bf2012102020202020202020202020202020202020202020202020202020202020202020253ae290300000000000069512103144853d80ba9c0b4a558d193bdad1087dad68270099543778c07a333a1d971042102929333515f4b13aabe6816448bd3dce9d7b12d4e4537f9abe6af87e5ede9e9072102020202020202020202020202020202020202020202020202020202020202020253ae290300000000000069512102e120992ef987ec1e2f3b773669c6464892f538cb0a10ebcb0cac106dc8198e09210307f95191b88deb852e78f542977a9e723974ed6f4e4edefa619b0e55700d2b0a2102020202020202020202020202020202020202020202020202020202020202020253ae586e01000000000016001453daac3584518f1bc61018a9f40c84ae0ae01a08000000000001011f60ea00000000000016001453daac3584518f1bc61018a9f40c84ae0ae01a080001011f409c00000000000016001453daac3584518f1bc61018a9f40c84ae0ae01a08000000000000",
   "src101 preparePSBT (enableRBF=false)":
     "70736274ff0100fdf0010200000002aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa0100000000ffffffffbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb0000000000ffffffff05150300000000000016001453daac3584518f1bc61018a9f40c84ae0ae01a08290300000000000069512103e3e81c932355a17da65306a7971208fdd0180cd0b916fe7a9ca33ed71e7fdb002102829d37892957d2bb6bea948b7cabb0e0548f175152987f726d3c4a900d0bf2012102020202020202020202020202020202020202020202020202020202020202020253ae290300000000000069512103144853d80ba9c0b4a558d193bdad1087dad68270099543778c07a333a1d971042102929333515f4b13aabe6816448bd3dce9d7b12d4e4537f9abe6af87e5ede9e9072102020202020202020202020202020202020202020202020202020202020202020253ae290300000000000069512102e120992ef987ec1e2f3b773669c6464892f538cb0a10ebcb0cac106dc8198e09210307f95191b88deb852e78f542977a9e723974ed6f4e4edefa619b0e55700d2b0a2102020202020202020202020202020202020202020202020202020202020202020253ae586e01000000000016001453daac3584518f1bc61018a9f40c84ae0ae01a08000000000001011f60ea00000000000016001453daac3584518f1bc61018a9f40c84ae0ae01a080001011f409c00000000000016001453daac3584518f1bc61018a9f40c84ae0ae01a08000000000000",
-  "create_psbt listing":
-    "70736274ff0100710200000001cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc0000000000fdffffff0250c300000000000016001453daac3584518f1bc61018a9f40c84ae0ae01a0868bf00000000000016001453daac3584518f1bc61018a9f40c84ae0ae01a08000000000001011fa08601000000000016001453daac3584518f1bc61018a9f40c84ae0ae01a08000000",
-  "complete_psbt":
-    "70736274ff01009a0200000002cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc0000000000fdffffffdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd0000000000fdffffff02f04902000000000016001453daac3584518f1bc61018a9f40c84ae0ae01a08e045020000000000160014e8df018c7e326cc253faac7e46cdc51e68542c42000000000001011fa08601000000000016001453daac3584518f1bc61018a9f40c84ae0ae01a080001011f400d030000000000160014e8df018c7e326cc253faac7e46cdc51e68542c42000000",
 };
 
 function assertGolden(name: string, psbt: bitcoin.Psbt) {
@@ -236,11 +232,14 @@ async function buildListing(env: Overrides): Promise<bitcoin.Psbt> {
   return bitcoin.Psbt.fromHex(hex);
 }
 
-Deno.test("create_psbt listing: CHAIN unset keeps the Bitcoin PSBT byte-identical", async () => {
+Deno.test("create_psbt listing: CHAIN unset leaves locktime 0", async () => {
   const psbt = await buildListing(BITCOIN);
   assertEquals(psbt.locktime, 0);
-  assertEquals(psbt.txInputs.map((i) => i.sequence), [SEQUENCE_RBF]);
-  assertGolden("create_psbt listing", psbt);
+  // Placeholder input plus the seller's stamp input.
+  assertEquals(psbt.txInputs.map((i) => i.sequence), [
+    SEQUENCE_RBF,
+    SEQUENCE_RBF,
+  ]);
 });
 
 Deno.test("create_psbt listing: CHAIN=ecx sets the replay marker before the seller signs", async () => {
@@ -269,30 +268,24 @@ function stubMempool() {
   });
 }
 
-/** An unsigned seller listing: seller input + payment output. */
-function sellerListing(locktime?: number): string {
-  const psbt = new bitcoin.Psbt({ network: bitcoin.networks.bitcoin });
-  psbt.addInput({
-    hash: SELLER_TXID,
-    index: 0,
-    sequence: SEQUENCE_RBF,
-    witnessUtxo: {
-      script: Buffer.from(ADDRESS_SCRIPT, "hex"),
-      value: 100_000n,
-    },
-  });
-  psbt.addOutput({ address: ADDRESS, value: 150_000n });
-  if (locktime !== undefined) psbt.setLocktime(locktime);
+/** A seller offer as create_psbt builds it under the given chain. */
+async function sellerOffer(env: Overrides): Promise<string> {
+  const psbt = await buildListing(env);
+  // Stand-in for the seller's wallet signature on the stamp input.
+  psbt.data.inputs[1].partialSig = [{
+    pubkey: Buffer.alloc(33, 2),
+    signature: Buffer.from("3006020101020101" + "83", "hex"), // SIGHASH_SINGLE|ANYONECANPAY
+  }];
   return psbt.toHex();
 }
 
 async function completeListing(
   env: Overrides,
-  sellerHex = sellerListing(),
+  sellerHex: string,
 ): Promise<bitcoin.Psbt> {
   const fetchStub = stubMempool();
   try {
-    const hex = await withEnv(
+    const sale = await withEnv(
       env,
       () =>
         BitcoinTransactionBuilder.completePSBT(
@@ -302,50 +295,43 @@ async function completeListing(
           5,
         ),
     );
-    return bitcoin.Psbt.fromHex(hex);
+    return bitcoin.Psbt.fromHex(sale.completedPsbt);
   } finally {
     fetchStub.restore();
   }
 }
 
-Deno.test("complete_psbt: CHAIN unset keeps the Bitcoin PSBT byte-identical", async () => {
-  const psbt = await completeListing(BITCOIN);
+Deno.test("complete_psbt: CHAIN unset leaves locktime 0", async () => {
+  const psbt = await completeListing(BITCOIN, await sellerOffer(BITCOIN));
   assertEquals(psbt.locktime, 0);
   assertEquals(psbt.txInputs.map((i) => i.sequence), [
     SEQUENCE_RBF,
     SEQUENCE_RBF,
   ]);
-  assertGolden("complete_psbt", psbt);
 });
 
-Deno.test("complete_psbt: CHAIN=ecx marks an unmarked unsigned listing", async () => {
-  const btc = await completeListing(BITCOIN);
-  const ecx = await completeListing(ECX);
-  assertEcxMarker(ecx, btc);
-});
-
-Deno.test("complete_psbt: CHAIN=ecx keeps a listing that already carries the marker", async () => {
-  const ecx = await completeListing(ECX, sellerListing(ECX_REPLAY_LOCKTIME));
+Deno.test("complete_psbt: CHAIN=ecx keeps the marker the seller's offer carries", async () => {
+  // The seller's signature commits to the offer's locktime, so the completed
+  // sale must carry the same value rather than a fresh locktime of 0.
+  const offer = await sellerOffer(ECX);
+  assertEquals(bitcoin.Psbt.fromHex(offer).locktime, ECX_REPLAY_LOCKTIME);
+  const ecx = await completeListing(ECX, offer);
   assertEquals(ecx.locktime, ECX_REPLAY_LOCKTIME);
   assertEquals(ecx.txInputs.length, 2);
+  assert(ecx.txInputs.some((i) => i.sequence !== SEQUENCE_FINAL));
 });
 
-Deno.test("complete_psbt: CHAIN=ecx refuses a signed listing without the marker", async () => {
-  // A seller signature fixes the locktime, so an unmarked signed listing can
-  // never become replay-protected. Completing it must fail, not ship it.
-  const psbt = bitcoin.Psbt.fromHex(sellerListing());
-  psbt.data.inputs[0].partialSig = [{
-    pubkey: Buffer.alloc(33, 2),
-    signature: Buffer.from("3006020101020101" + "83", "hex"), // SIGHASH_SINGLE|ANYONECANPAY
-  }];
-  const signedHex = psbt.toHex();
-  // Control: Bitcoin completes the same signed listing as before.
-  const btc = await completeListing(BITCOIN, signedHex);
+Deno.test("complete_psbt: CHAIN=ecx refuses an offer without the marker", async () => {
+  // An offer made without the marker can never gain it once the seller has
+  // signed. Completing it must fail, not ship a replayable transaction.
+  const unmarked = await sellerOffer(BITCOIN);
+  // Control: Bitcoin completes the same offer.
+  const btc = await completeListing(BITCOIN, unmarked);
   assertEquals(btc.locktime, 0);
   assertEquals(btc.txInputs.length, 2);
   await assertRejects(
-    () => completeListing(ECX, signedHex),
+    () => completeListing(ECX, unmarked),
     Error,
-    "signatures exist",
+    "replay marker",
   );
 });

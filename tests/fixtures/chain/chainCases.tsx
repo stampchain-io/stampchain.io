@@ -99,7 +99,7 @@ const send = {
 const LINK_CASES: Array<[string, string, string, unknown]> = [
   [
     "StatusMessages",
-    "../../../islands/tool/StatusMessages.tsx",
+    "../../../islands/modal/tool/StatusMessages.tsx",
     "StatusMessages",
     {
       submissionMessage: { message: "done", txid: TX },
@@ -168,12 +168,6 @@ const LINK_CASES: Array<[string, string, string, unknown]> = [
     "SRC101RegisterInfo",
     "../../../islands/modal/info/SRC101RegisterInfo.tsx",
     "SRC101RegisterInfo",
-    {},
-  ],
-  [
-    "SRC101RegisterHowto",
-    "../../../islands/section/howto/SRC101RegisterHowto.tsx",
-    "SRC101RegisterHowto",
     {},
   ],
 ];
