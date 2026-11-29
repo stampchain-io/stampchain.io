@@ -9,7 +9,12 @@
  */
 import { estimateFee } from "$lib/utils/bitcoin/minting/feeCalculations.ts";
 import { Buffer } from "node:buffer";
-import { address as bjsAddress, networks, Psbt } from "bitcoinjs-lib";
+import {
+  address as bjsAddress,
+  networks,
+  Psbt,
+  Transaction,
+} from "bitcoinjs-lib";
 
 export const SALE_SIGHASH = 0x03 | 0x80; // SIGHASH_SINGLE | ANYONECANPAY
 export const SIGHASH_ALL = 0x01;
@@ -131,6 +136,32 @@ function inputIsSignedWithSaleSighash(input: {
     input.finalScriptSig !== undefined;
   if (!signed) {
     throw new Error("Seller has not signed the sale input");
+  }
+}
+
+/**
+ * The seller's signature fixes only the payment output; the stamp UTXO's own
+ * BTC value goes to the buyer. Refuse an offer that would hand over more BTC
+ * than it asks for.
+ */
+export function assertOfferCoversAssetValue(psbt: Psbt): void {
+  const input = psbt.data.inputs[1];
+  const vout = psbt.txInputs[1]?.index;
+  const payment = psbt.txOutputs[1];
+  if (!input || vout === undefined || !payment) {
+    throw new Error("Sale PSBT is missing the placeholder slot");
+  }
+  const assetValue = input.witnessUtxo?.value ??
+    (input.nonWitnessUtxo
+      ? Transaction.fromBuffer(input.nonWitnessUtxo).outs[vout]?.value
+      : undefined);
+  if (assetValue === undefined) {
+    throw new Error("Sale price cannot be checked: seller UTXO value unknown");
+  }
+  if (BigInt(assetValue) > BigInt(payment.value)) {
+    throw new Error(
+      "Sale price is lower than the BTC value of the UTXO being sold",
+    );
   }
 }
 

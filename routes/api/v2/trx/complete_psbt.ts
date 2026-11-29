@@ -39,6 +39,14 @@ export const handler: Handlers = {
       if (!Number.isFinite(Number(feeRate)) || Number(feeRate) <= 0) {
         return ApiResponseUtil.badRequest("Fee rate must be a positive number");
       }
+      if (
+        typeof buyerUtxo !== "string" ||
+        !/^[0-9a-fA-F]{64}:\d{1,6}$/.test(buyerUtxo)
+      ) {
+        return ApiResponseUtil.badRequest(
+          "Invalid buyerUtxo format. Expected 'txid:vout'",
+        );
+      }
 
       const offer = readSellerOffer(sellerPsbtHex);
 

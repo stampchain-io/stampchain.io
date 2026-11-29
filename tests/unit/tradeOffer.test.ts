@@ -5,6 +5,7 @@ import { Buffer } from "node:buffer";
 import {
   addSellerOffer,
   assembleCompletedSale,
+  assertOfferCoversAssetValue,
   PLACEHOLDER_SATS,
   readSellerOffer,
   SALE_SIGHASH,
@@ -155,5 +156,34 @@ Deno.test("completed swap rejects a buyer who cannot cover the price", () => {
       ),
     Error,
     "Insufficient funds",
+  );
+});
+
+Deno.test("an offer priced below the UTXO's own BTC value is refused", () => {
+  const sellerKey = signerFrom(key(1));
+  const payment = bitcoin.payments.p2wpkh({
+    pubkey: sellerKey.publicKey,
+    network: bitcoin.networks.bitcoin,
+  });
+  const offer = (assetValue: bigint, salePriceSats: bigint) => {
+    const psbt = new bitcoin.Psbt({ network: bitcoin.networks.bitcoin });
+    addSellerOffer(psbt, {
+      assetTxid: "ab".repeat(32),
+      assetVout: 0,
+      assetValue,
+      assetScript: payment.output!,
+      isWitness: true,
+      sellerAddress: payment.address!,
+      salePriceSats,
+    });
+    return psbt;
+  };
+
+  assertOfferCoversAssetValue(offer(1000n, 50_000n));
+  assertOfferCoversAssetValue(offer(50_000n, 50_000n));
+  assertThrows(
+    () => assertOfferCoversAssetValue(offer(50_000_000n, 100_000n)),
+    Error,
+    "Sale price is lower",
   );
 });

@@ -1,6 +1,9 @@
 import { Handlers } from "$fresh/server.ts";
 import { ApiResponseUtil } from "$lib/utils/api/responses/apiResponseUtil.ts";
-import { SALE_SIGHASH } from "$lib/utils/bitcoin/psbt/tradeOffer.ts";
+import {
+  assertOfferCoversAssetValue,
+  SALE_SIGHASH,
+} from "$lib/utils/bitcoin/psbt/tradeOffer.ts";
 import { btcToSats } from "$lib/utils/fees.ts";
 import { logger } from "$lib/utils/logger.ts";
 import {
@@ -59,6 +62,7 @@ export const handler: Handlers = {
 
       const psbtHex = await builder.createPSBT(utxo, salePrice, sellerAddress);
       const parsed = Psbt.fromHex(psbtHex);
+      assertOfferCoversAssetValue(parsed);
       const salePriceSats = Number(parsed.txOutputs[1]?.value ?? 0);
 
       const response: CreatePSBTResponse = {
