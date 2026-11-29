@@ -12,6 +12,14 @@ export const handler: Handlers = {
     }
 
     // The standalone tool pages moved into modals; keep their old URLs alive.
+    if (
+      pathname === "/tool/stamp/create" || pathname === "/tool/stamp/stamping"
+    ) {
+      return WebResponseUtil.redirect("/create", 301);
+    }
+    if (pathname.startsWith("/tool/src20/")) {
+      return WebResponseUtil.redirect("/src20", 301);
+    }
     if (pathname === "/tool" || pathname.startsWith("/tool/")) {
       return WebResponseUtil.redirect("/", 302);
     }
