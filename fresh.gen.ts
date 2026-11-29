@@ -22,9 +22,6 @@ import * as $api_internal_debug_headers from "./routes/api/internal/debug-header
 import * as $api_internal_fee_security from "./routes/api/internal/fee-security.ts";
 import * as $api_internal_fees from "./routes/api/internal/fees.ts";
 import * as $api_internal_leaderboard_refresh from "./routes/api/internal/leaderboard-refresh.ts";
-import * as $api_internal_mara_fee_rate from "./routes/api/internal/mara-fee-rate.ts";
-import * as $api_internal_mara_health from "./routes/api/internal/mara-health.ts";
-import * as $api_internal_mara_submit from "./routes/api/internal/mara-submit.ts";
 import * as $api_internal_monitoring from "./routes/api/internal/monitoring.ts";
 import * as $api_internal_purge_creator_cache from "./routes/api/internal/purge-creator-cache.ts";
 import * as $api_internal_reset_connection_pool from "./routes/api/internal/reset-connection-pool.ts";
@@ -121,6 +118,7 @@ import * as $create_index from "./routes/create/index.tsx";
 import * as $create_posh from "./routes/create/posh.tsx";
 import * as $create_recursive from "./routes/create/recursive.tsx";
 import * as $dashboard_address_ from "./routes/dashboard/[address].tsx";
+import * as $dev_otc from "./routes/dev/otc.tsx";
 import * as $docs_index from "./routes/docs/index.tsx";
 import * as $explorer_index from "./routes/explorer/index.tsx";
 import * as $faq_index from "./routes/faq/index.tsx";
@@ -157,13 +155,6 @@ import * as $test_horizon_html from "./routes/test/horizon.html.ts";
 import * as $test_horizon from "./routes/test/horizon.tsx";
 import * as $test_test_image from "./routes/test/test-image.ts";
 import * as $token_image_txHash_ from "./routes/token-image/[txHash].ts";
-import * as $tool_fairmint_index from "./routes/tool/fairmint/index.tsx";
-import * as $tool_src101_action_ from "./routes/tool/src101/[action].tsx";
-import * as $tool_src20_action_ from "./routes/tool/src20/[action].tsx";
-import * as $tool_stamp_action_ from "./routes/tool/stamp/[action].tsx";
-import * as $tool_stamp_create from "./routes/tool/stamp/create.tsx";
-import * as $tool_stamp_stamping from "./routes/tool/stamp/stamping.tsx";
-import * as $tool_stamp_trade from "./routes/tool/stamp/trade.tsx";
 import * as $upload_index from "./routes/upload/index.tsx";
 import * as $wallet_address_ from "./routes/wallet/[address].tsx";
 import * as $wallet_address_settings from "./routes/wallet/[address]/settings.tsx";
@@ -218,6 +209,7 @@ import * as $content_index from "./islands/content/index.ts";
 import * as $content_stampDetailContent_StampImage from "./islands/content/stampDetailContent/StampImage.tsx";
 import * as $content_stampDetailContent_StampInfo from "./islands/content/stampDetailContent/StampInfo.tsx";
 import * as $content_stampDetailContent_StampTextContent from "./islands/content/stampDetailContent/StampTextContent.tsx";
+import * as $dev_TradeTool from "./islands/dev/TradeTool.tsx";
 import * as $error_ErrorDisplay from "./islands/error/ErrorDisplay.tsx";
 import * as $filter_FilterComponents from "./islands/filter/FilterComponents.tsx";
 import * as $filter_FilterContentExplorer from "./islands/filter/FilterContentExplorer.tsx";
@@ -300,6 +292,8 @@ import * as $modal_tool_SRC20MintTool from "./islands/modal/tool/SRC20MintTool.t
 import * as $modal_tool_SRC20TransferTool from "./islands/modal/tool/SRC20TransferTool.tsx";
 import * as $modal_tool_StampBuyTool from "./islands/modal/tool/StampBuyTool.tsx";
 import * as $modal_tool_StampSendTool from "./islands/modal/tool/StampSendTool.tsx";
+import * as $modal_tool_StatusMessages from "./islands/modal/tool/StatusMessages.tsx";
+import * as $modal_tool_XCPFairmintTool from "./islands/modal/tool/XCPFairmintTool.tsx";
 import * as $section_BlockchainStats from "./islands/section/BlockchainStats.tsx";
 import * as $section_FeeCalculatorBase from "./islands/section/FeeCalculatorBase.tsx";
 import * as $section_cta_ContactCta from "./islands/section/cta/ContactCta.tsx";
@@ -328,13 +322,6 @@ import * as $section_gallery_StampSends from "./islands/section/gallery/StampSen
 import * as $section_gallery_StatsBanner from "./islands/section/gallery/StatsBanner.tsx";
 import * as $section_gallery_SwiperStyles from "./islands/section/gallery/SwiperStyles.tsx";
 import * as $section_gallery_TeamBanner from "./islands/section/gallery/TeamBanner.tsx";
-import * as $section_howto_SRC101RegisterHowto from "./islands/section/howto/SRC101RegisterHowto.tsx";
-import * as $section_howto_SRC101TransferHowto from "./islands/section/howto/SRC101TransferHowto.tsx";
-import * as $section_howto_SRC20DeployHowto from "./islands/section/howto/SRC20DeployHowto.tsx";
-import * as $section_howto_SRC20MintHowto from "./islands/section/howto/SRC20MintHowto.tsx";
-import * as $section_howto_SRC20TransferHowto from "./islands/section/howto/SRC20TransferHowto.tsx";
-import * as $section_howto_StampSendHowTo from "./islands/section/howto/StampSendHowTo.tsx";
-import * as $section_howto_StampingHowto from "./islands/section/howto/StampingHowto.tsx";
 import * as $section_index from "./islands/section/index.ts";
 import * as $sorting_SortingComponent from "./islands/sorting/SortingComponent.tsx";
 import * as $sorting_SortingErrorBoundary from "./islands/sorting/SortingErrorBoundary.tsx";
@@ -352,18 +339,6 @@ import * as $table_HoldersPieChart from "./islands/table/HoldersPieChart.tsx";
 import * as $table_HoldersTableBase from "./islands/table/HoldersTableBase.tsx";
 import * as $table_UploadImageTable from "./islands/table/UploadImageTable.tsx";
 import * as $table_index from "./islands/table/index.ts";
-import * as $tool_StatusMessages from "./islands/tool/StatusMessages.tsx";
-import * as $tool_fairmint_FairmintTool from "./islands/tool/fairmint/FairmintTool.tsx";
-import * as $tool_index from "./islands/tool/index.ts";
-import * as $tool_src101_RegisterTool from "./islands/tool/src101/RegisterTool.tsx";
-import * as $tool_src20_DeployTool from "./islands/tool/src20/DeployTool.tsx";
-import * as $tool_src20_MintTool from "./islands/tool/src20/MintTool.tsx";
-import * as $tool_src20_TransferTool from "./islands/tool/src20/TransferTool.tsx";
-import * as $tool_stamp_SendTool from "./islands/tool/stamp/SendTool.tsx";
-import * as $tool_stamp_StampingTool from "./islands/tool/stamp/StampingTool.tsx";
-import * as $tool_stamp_StampingToolLazy from "./islands/tool/stamp/StampingToolLazy.tsx";
-import * as $tool_stamp_TradeTool from "./islands/tool/stamp/TradeTool.tsx";
-import * as $tool_stamp_TradeToolLazy from "./islands/tool/stamp/TradeToolLazy.tsx";
 import type { Manifest } from "$fresh/server.ts";
 
 const manifest = {
@@ -391,9 +366,6 @@ const manifest = {
     "./routes/api/internal/fees.ts": $api_internal_fees,
     "./routes/api/internal/leaderboard-refresh.ts":
       $api_internal_leaderboard_refresh,
-    "./routes/api/internal/mara-fee-rate.ts": $api_internal_mara_fee_rate,
-    "./routes/api/internal/mara-health.ts": $api_internal_mara_health,
-    "./routes/api/internal/mara-submit.ts": $api_internal_mara_submit,
     "./routes/api/internal/monitoring.ts": $api_internal_monitoring,
     "./routes/api/internal/purge-creator-cache.ts":
       $api_internal_purge_creator_cache,
@@ -519,6 +491,7 @@ const manifest = {
     "./routes/create/posh.tsx": $create_posh,
     "./routes/create/recursive.tsx": $create_recursive,
     "./routes/dashboard/[address].tsx": $dashboard_address_,
+    "./routes/dev/otc.tsx": $dev_otc,
     "./routes/docs/index.tsx": $docs_index,
     "./routes/explorer/index.tsx": $explorer_index,
     "./routes/faq/index.tsx": $faq_index,
@@ -557,13 +530,6 @@ const manifest = {
     "./routes/test/horizon.tsx": $test_horizon,
     "./routes/test/test-image.ts": $test_test_image,
     "./routes/token-image/[txHash].ts": $token_image_txHash_,
-    "./routes/tool/fairmint/index.tsx": $tool_fairmint_index,
-    "./routes/tool/src101/[action].tsx": $tool_src101_action_,
-    "./routes/tool/src20/[action].tsx": $tool_src20_action_,
-    "./routes/tool/stamp/[action].tsx": $tool_stamp_action_,
-    "./routes/tool/stamp/create.tsx": $tool_stamp_create,
-    "./routes/tool/stamp/stamping.tsx": $tool_stamp_stamping,
-    "./routes/tool/stamp/trade.tsx": $tool_stamp_trade,
     "./routes/upload/index.tsx": $upload_index,
     "./routes/wallet/[address].tsx": $wallet_address_,
     "./routes/wallet/[address]/settings.tsx": $wallet_address_settings,
@@ -638,6 +604,7 @@ const manifest = {
       $content_stampDetailContent_StampInfo,
     "./islands/content/stampDetailContent/StampTextContent.tsx":
       $content_stampDetailContent_StampTextContent,
+    "./islands/dev/TradeTool.tsx": $dev_TradeTool,
     "./islands/error/ErrorDisplay.tsx": $error_ErrorDisplay,
     "./islands/filter/FilterComponents.tsx": $filter_FilterComponents,
     "./islands/filter/FilterContentExplorer.tsx": $filter_FilterContentExplorer,
@@ -738,6 +705,8 @@ const manifest = {
     "./islands/modal/tool/SRC20TransferTool.tsx": $modal_tool_SRC20TransferTool,
     "./islands/modal/tool/StampBuyTool.tsx": $modal_tool_StampBuyTool,
     "./islands/modal/tool/StampSendTool.tsx": $modal_tool_StampSendTool,
+    "./islands/modal/tool/StatusMessages.tsx": $modal_tool_StatusMessages,
+    "./islands/modal/tool/XCPFairmintTool.tsx": $modal_tool_XCPFairmintTool,
     "./islands/section/BlockchainStats.tsx": $section_BlockchainStats,
     "./islands/section/FeeCalculatorBase.tsx": $section_FeeCalculatorBase,
     "./islands/section/cta/ContactCta.tsx": $section_cta_ContactCta,
@@ -778,17 +747,6 @@ const manifest = {
     "./islands/section/gallery/StatsBanner.tsx": $section_gallery_StatsBanner,
     "./islands/section/gallery/SwiperStyles.tsx": $section_gallery_SwiperStyles,
     "./islands/section/gallery/TeamBanner.tsx": $section_gallery_TeamBanner,
-    "./islands/section/howto/SRC101RegisterHowto.tsx":
-      $section_howto_SRC101RegisterHowto,
-    "./islands/section/howto/SRC101TransferHowto.tsx":
-      $section_howto_SRC101TransferHowto,
-    "./islands/section/howto/SRC20DeployHowto.tsx":
-      $section_howto_SRC20DeployHowto,
-    "./islands/section/howto/SRC20MintHowto.tsx": $section_howto_SRC20MintHowto,
-    "./islands/section/howto/SRC20TransferHowto.tsx":
-      $section_howto_SRC20TransferHowto,
-    "./islands/section/howto/StampSendHowTo.tsx": $section_howto_StampSendHowTo,
-    "./islands/section/howto/StampingHowto.tsx": $section_howto_StampingHowto,
     "./islands/section/index.ts": $section_index,
     "./islands/sorting/SortingComponent.tsx": $sorting_SortingComponent,
     "./islands/sorting/SortingErrorBoundary.tsx": $sorting_SortingErrorBoundary,
@@ -810,18 +768,6 @@ const manifest = {
     "./islands/table/HoldersTableBase.tsx": $table_HoldersTableBase,
     "./islands/table/UploadImageTable.tsx": $table_UploadImageTable,
     "./islands/table/index.ts": $table_index,
-    "./islands/tool/StatusMessages.tsx": $tool_StatusMessages,
-    "./islands/tool/fairmint/FairmintTool.tsx": $tool_fairmint_FairmintTool,
-    "./islands/tool/index.ts": $tool_index,
-    "./islands/tool/src101/RegisterTool.tsx": $tool_src101_RegisterTool,
-    "./islands/tool/src20/DeployTool.tsx": $tool_src20_DeployTool,
-    "./islands/tool/src20/MintTool.tsx": $tool_src20_MintTool,
-    "./islands/tool/src20/TransferTool.tsx": $tool_src20_TransferTool,
-    "./islands/tool/stamp/SendTool.tsx": $tool_stamp_SendTool,
-    "./islands/tool/stamp/StampingTool.tsx": $tool_stamp_StampingTool,
-    "./islands/tool/stamp/StampingToolLazy.tsx": $tool_stamp_StampingToolLazy,
-    "./islands/tool/stamp/TradeTool.tsx": $tool_stamp_TradeTool,
-    "./islands/tool/stamp/TradeToolLazy.tsx": $tool_stamp_TradeToolLazy,
   },
   baseUrl: import.meta.url,
 } satisfies Manifest;

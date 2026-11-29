@@ -11,6 +11,11 @@ export const handler: Handlers = {
       return handleLegacyRedirect(url);
     }
 
+    // The standalone tool pages moved into modals; keep their old URLs alive.
+    if (pathname === "/tool" || pathname.startsWith("/tool/")) {
+      return WebResponseUtil.redirect("/", 302);
+    }
+
     // Only handle unknown routes - don't interfere with existing routes
     // This catch-all should only handle paths that don't have their own route files
     return ctx.renderNotFound();
