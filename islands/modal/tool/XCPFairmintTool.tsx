@@ -264,7 +264,7 @@ export function XCPFairmintTool() {
 
           {showList && (
             <ul
-              class={`${inputFieldDropdown} max-h-[174px] ${dropdown.listClass}`}
+              class={`${inputFieldDropdown} max-h-[199px] ${dropdown.listClass}`}
               role="listbox"
               aria-label="Open fairminters"
             >
@@ -277,7 +277,7 @@ export function XCPFairmintTool() {
                   role="option"
                   aria-selected={formState.asset === fairminter.asset}
                 >
-                  {fairmintLabel(fairminter)}
+                  <span class="text-xs">{fairmintLabel(fairminter)}</span>
                 </li>
               ))}
             </ul>

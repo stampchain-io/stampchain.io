@@ -13,10 +13,10 @@ import { useCallback, useEffect, useState } from "preact/hooks";
 import { Button } from "$button";
 import { InputField } from "$form";
 import { bodyTool, containerBackground, containerGap } from "$layout";
-import { coinUnit } from "$lib/utils/chain/clientChain.ts";
 import type { UTXO, XcpBalance } from "$lib/types/index.d.ts";
-import { btcToSats, normalizeFeeRate } from "$lib/utils/fees.ts";
 import { walletCanSignSaleOffer } from "$lib/utils/bitcoin/psbt/saleWallets.ts";
+import { coinUnit } from "$lib/utils/chain/clientChain.ts";
+import { btcToSats, normalizeFeeRate } from "$lib/utils/fees.ts";
 import { StatusMessages } from "$notification";
 import { subtitleNeutral, titleNeutral } from "$text";
 import type { ComposeAttachOptions } from "$types/services.d.ts";
@@ -796,7 +796,7 @@ export function StampTradeTool() {
       {/* ===== CREATE PSBT FORM ===== */}
       <div class={containerBackground}>
         <h2 class={`${subtitleNeutral} mx-auto`}>SELLER</h2>
-        <h3 class=" font-bold text-xl text-color-grey-semilight mb-2">
+        <h3 class=" font-bold text-xl text-color-neutral-500 mb-2">
           CREATE PSBT
         </h3>
 
@@ -832,11 +832,11 @@ export function StampTradeTool() {
                   >
                     <span class="text-sm">
                       {asset.cpid}
-                      <span class="text-xs text-gray-400 ml-2">
+                      <span class="text-xs text-color-neutral-400 ml-2">
                         {shortUtxo(asset.utxo)}
                       </span>
                     </span>
-                    <span class="text-xs text-gray-400">
+                    <span class="text-xs text-color-neutral-400">
                       {asset.quantity} attached
                     </span>
                   </div>
@@ -854,7 +854,7 @@ export function StampTradeTool() {
             min="0"
           />
           {saleHint && (
-            <p class="text-xs text-color-grey-light -mt-3">{saleHint}</p>
+            <p class="text-xs text-color-neutral-400 -mt-3">{saleHint}</p>
           )}
         </div>
 
@@ -893,16 +893,16 @@ export function StampTradeTool() {
       {/* ===== UTXO ATTACH FORM ===== */}
       <div class={containerBackground}>
         <h2 class={`${subtitleNeutral} mx-auto`}>SELLER</h2>
-        <h3 class=" font-bold text-xl text-color-grey-semilight mb-2">
+        <h3 class=" font-bold text-xl text-color-neutral-500 mb-2">
           ATTACH TO A NEW UTXO
         </h3>
-        <p class="text-sm text-color-grey-light mb-4">
+        <p class="text-sm text-color-neutral-400 mb-4">
           The funding UTXO pays for the attach. The stamp is credited to a new
           output, not to that UTXO.
         </p>
 
         {attachEstimatedFee !== null && (
-          <p class="text-sm text-color-grey-light mb-4">
+          <p class="text-sm text-color-neutral-400 mb-4">
             Estimated fee: {attachEstimatedFee.toLocaleString("en-US")} sats
           </p>
         )}
@@ -938,7 +938,7 @@ export function StampTradeTool() {
                     onClick={() => handleAssetSelection(asset)}
                   >
                     <span class="text-sm">{asset.cpid}</span>
-                    <span class="text-xs text-gray-400">
+                    <span class="text-xs text-color-neutral-400">
                       {asset.quantity} available
                     </span>
                   </div>
@@ -955,7 +955,7 @@ export function StampTradeTool() {
             min="1"
           />
           {maxQuantity !== null && (
-            <p class="text-xs text-color-grey-light -mt-3">
+            <p class="text-xs text-color-neutral-400 -mt-3">
               {maxQuantity.toLocaleString("en-US")} available
             </p>
           )}
@@ -1001,7 +1001,7 @@ export function StampTradeTool() {
                     <span class="text-xs font-mono">
                       {utxo.txid.substring(0, 8)}...:{utxo.vout}
                     </span>
-                    <span class="text-xs text-gray-400">
+                    <span class="text-xs text-color-neutral-400">
                       {utxo.value} sats
                     </span>
                   </div>
@@ -1063,7 +1063,7 @@ export function StampTradeTool() {
       {/* ===== BUYER SECTION ===== */}
       <div class={containerBackground}>
         <h2 class={`${subtitleNeutral} mx-auto`}>BUYER</h2>
-        <h3 class=" font-bold text-xl text-color-grey-semilight mb-2">
+        <h3 class=" font-bold text-xl text-color-neutral-500 mb-2">
           COMPLETE SWAP
         </h3>
 
@@ -1106,7 +1106,7 @@ export function StampTradeTool() {
         </div>
 
         {swapPreview && (
-          <div class="mt-5 text-sm text-color-grey-light flex flex-col gap-2">
+          <div class="mt-5 text-sm text-color-neutral-400 flex flex-col gap-2">
             <p>
               Pay {(swapPreview.salePriceSats / 1e8).toLocaleString("en-US", {
                 maximumFractionDigits: 8,

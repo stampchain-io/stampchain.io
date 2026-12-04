@@ -539,7 +539,7 @@ export function SRC20MintTool({
               {dropdown.isOpen &&
                 searchResults.length > 0 && !isSelecting && (
                 <ul
-                  class={`${inputFieldDropdown} max-h-[148px] ${dropdown.listClass}`}
+                  class={`${inputFieldDropdown} max-h-[199px] ${dropdown.listClass}`}
                 >
                   {searchResults.map((result: SearchResult) => (
                     <li
@@ -550,7 +550,7 @@ export function SRC20MintTool({
                       }}
                       class={`${inputFieldDropdownHover}`}
                     >
-                      {result.tick}
+                      <span class="text-xs">{result.tick}</span>
                       <div class="text-xs text-color-neutral-500">
                         {(result.progress || 0).toFixed(1)}%
                       </div>

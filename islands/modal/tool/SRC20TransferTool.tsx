@@ -332,7 +332,7 @@ export function SRC20TransferTool(
             {/* Token Dropdown */}
             {dropdown.isOpen && searchResults.length > 0 && !isSelecting && (
               <ul
-                class={`${inputFieldDropdown} max-h-[111px] min-[420px]:max-h-[74px] ${dropdown.listClass}`}
+                class={`${inputFieldDropdown} max-h-[199px] ${dropdown.listClass}`}
                 role="listbox"
                 aria-label="Available tokens"
               >
