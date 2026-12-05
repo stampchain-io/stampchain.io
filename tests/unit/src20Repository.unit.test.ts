@@ -225,8 +225,9 @@ describe("SRC20Repository Unit Tests", () => {
         dep.lim,
         dep.tx_hash,
         dep.tick,
-        COALESCE(stats.total_minted, 0) as total_minted,
-        COALESCE(stats.holders_count, 0) as holders_count,
+        stats.total_minted as total_minted,
+        stats.holders_count as holders_count,
+        stats.last_updated as stats_updated_at,
         (SELECT COUNT(*) FROM SRC20Valid WHERE tick = dep.tick AND op = 'MINT') AS total_mints,
         st.stamp_url
       FROM SRC20Valid AS dep
@@ -258,8 +259,9 @@ describe("SRC20Repository Unit Tests", () => {
         dep.lim,
         dep.tx_hash,
         dep.tick,
-        COALESCE(stats.total_minted, 0) as total_minted,
-        COALESCE(stats.holders_count, 0) as holders_count,
+        stats.total_minted as total_minted,
+        stats.holders_count as holders_count,
+        stats.last_updated as stats_updated_at,
         (SELECT COUNT(*) FROM SRC20Valid WHERE tick = dep.tick AND op = 'MINT') AS total_mints,
         st.stamp_url
       FROM SRC20Valid AS dep

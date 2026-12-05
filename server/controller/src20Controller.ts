@@ -408,6 +408,21 @@ export class Src20Controller {
 
       const totalCount = total_transfers + total_mints;
 
+      // Denominator for each holder's share: the indexed total minted when it
+      // is known, otherwise the sum of all balances (the circulating supply).
+      // Previously an unknown total became "0" -> formatAmount("0") === ""
+      // -> every percentage rendered as "NaN" (live on ecx.stampchain.io).
+      const balanceRows = Array.isArray(balanceResponse.data)
+        ? balanceResponse.data
+        : [];
+      const knownMinted = Number(mintProgressResponse?.total_minted);
+      const shareDenominator = Number.isFinite(knownMinted) && knownMinted > 0
+        ? knownMinted
+        : balanceRows.reduce(
+          (sum: number, row: any) => sum + (parseFloat(row.amt) || 0),
+          0,
+        );
+
       return {
         last_block: balanceResponse.last_block,
         deployment,
@@ -418,22 +433,21 @@ export class Src20Controller {
           : Array.isArray(balanceResponse.data)
           ? balanceResponse.data.length
           : 0,
-        holders: Array.isArray(balanceResponse.data)
-          ? balanceResponse.data.map((row: any) => {
-            const amt = formatAmount(row.amt || "0");
-            const totalMinted = formatAmount(
-              mintProgressResponse?.total_minted || "1",
-            );
-            const percentage = this.calculatePercentage(amt, totalMinted);
-            return { ...row, amt, percentage };
-          })
-          : [],
+        holders: balanceRows.map((row: any) => {
+          const amt = formatAmount(row.amt || "0");
+          const percentage = this.calculatePercentage(
+            amt,
+            String(shareDenominator),
+          );
+          return { ...row, amt, percentage };
+        }),
         mint_status: {
           max_supply: mintProgressResponse?.max_supply?.toString() || "0",
-          total_minted: mintProgressResponse?.total_minted?.toString() || "0",
+          // null = token stats not indexed (unknown, not zero)
+          total_minted: mintProgressResponse?.total_minted?.toString() ?? null,
           limit: mintProgressResponse?.limit?.toString() || "0",
           total_mints: mintProgressResponse?.total_mints || 0,
-          progress: mintProgressResponse?.progress || "0",
+          progress: mintProgressResponse?.progress ?? null,
           decimals: mintProgressResponse?.decimals || 0,
           tx_hash: mintProgressResponse?.tx_hash || "",
         },
@@ -449,7 +463,10 @@ export class Src20Controller {
   private static calculatePercentage(amount: string, total: string): string {
     const amountNum = parseFloat(amount.replace(/,/g, ""));
     const totalNum = parseFloat(total.replace(/,/g, ""));
-    if (totalNum === 0) return "0.00";
+    if (
+      !Number.isFinite(amountNum) || !Number.isFinite(totalNum) ||
+      totalNum <= 0
+    ) return "0.00";
     const percentage = (amountNum / totalNum) * 100;
     return percentage.toFixed(2);
   }
