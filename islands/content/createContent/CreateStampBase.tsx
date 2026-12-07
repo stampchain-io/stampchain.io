@@ -38,7 +38,7 @@ import {
 } from "$layout";
 import type { StampFileController } from "$lib/hooks/useStampFile.ts";
 import type { StampMintController } from "$lib/hooks/useStampMint.ts";
-import { MAX_STAMP_FILE_BYTES } from "$lib/utils/stamps/mintHelpers.ts";
+import { MAX_STAMP_FILE_LABEL } from "$lib/utils/stamps/mintHelpers.ts";
 import { handleImageError } from "$lib/utils/ui/media/imageUtils.ts";
 import { StatusMessages } from "$notification";
 import { FeeCalculatorBase } from "$section";
@@ -709,7 +709,7 @@ export function StampUploadWorkspace(
         UPLOAD FILE
       </h5>
       <h6 class={labelXs}>
-        CLICK OR DRAG N'DROP - MAX {MAX_STAMP_FILE_BYTES / 1024}KB
+        CLICK OR DRAG N'DROP - MAX {MAX_STAMP_FILE_LABEL}
       </h6>
     </label>
   );

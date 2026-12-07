@@ -43,7 +43,9 @@ export const MIME_TYPES: { [key: string]: string } = {
  * File size thresholds for stamp content validation
  */
 export const FILE_SIZE_LIMITS = {
-  MAX_STAMP_SIZE: 64 * 1024, // 64KB maximum for stamp content
+  // OLGA (CIP33) stores the file length in 2 bytes, so 65,535 bytes is the
+  // largest file that can be stamped. 64 * 1024 would overflow the field.
+  MAX_STAMP_SIZE: 0xffff,
   MAX_PREVIEW_SIZE: 32 * 1024, // 32KB maximum for preview generation
   COMPRESSION_THRESHOLD: 16 * 1024, // 16KB threshold for compression
 } as const;
