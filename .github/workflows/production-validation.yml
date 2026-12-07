@@ -329,7 +329,7 @@ jobs:
       - name: Validate environment security
         run: |
           # Check for .env files in repository
-          if find . -name ".env*" -not -path "./.env.example" -not -path "./.env.template" -not -path "./.env.sample" -not -name "*.enc" | grep -q .; then
+          if [ -n "$(find . -name ".env*" -not -path "./.env.example" -not -path "./.env.template" -not -path "./.env.sample" -not -name "*.enc" -print -quit)" ]; then
             echo "❌ Environment files found in repository"
             exit 1
           fi
