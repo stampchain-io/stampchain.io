@@ -329,7 +329,7 @@ jobs:
       - name: Validate environment security
         run: |
           # Check for .env files in repository
-          if find . -name ".env*" -not -path "./.env.example" -not -path "./.env.template" -not -path "./.env.sample" -not -name "*.enc" | grep -q .; then
+          if [ -n "$(find . -name ".env*" -not -path "./.env.example" -not -path "./.env.template" -not -path "./.env.sample" -not -name "*.enc" -print -quit)" ]; then
             echo "❌ Environment files found in repository"
             exit 1
           fi
@@ -384,16 +384,18 @@ jobs:
 
       - name: Create deployment summary
         run: |
-          echo "## 🎯 Production Validation Summary" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "✅ All validation gates passed successfully" >> $GITHUB_STEP_SUMMARY
-          echo "✅ Performance benchmarks within acceptable limits" >> $GITHUB_STEP_SUMMARY
-          echo "✅ Cross-module integration validated" >> $GITHUB_STEP_SUMMARY
-          echo "✅ Dependency health score acceptable" >> $GITHUB_STEP_SUMMARY
-          echo "✅ Rollback procedures tested and verified" >> $GITHUB_STEP_SUMMARY
-          echo "✅ Security validation completed" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "🚀 **Ready for production deployment**" >> $GITHUB_STEP_SUMMARY
+          {
+            echo "## 🎯 Production Validation Summary"
+            echo ""
+            echo "✅ All validation gates passed successfully"
+            echo "✅ Performance benchmarks within acceptable limits"
+            echo "✅ Cross-module integration validated"
+            echo "✅ Dependency health score acceptable"
+            echo "✅ Rollback procedures tested and verified"
+            echo "✅ Security validation completed"
+            echo ""
+            echo "🚀 **Ready for production deployment**"
+          } >> "$GITHUB_STEP_SUMMARY"
 
   # Notification on failure
   notify-failure:
@@ -413,11 +415,13 @@ jobs:
     steps:
       - name: Create failure summary
         run: |
-          echo "## ❌ Production Validation Failed" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "One or more validation steps failed. Please check the job logs for details." >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**Failed Jobs:**" >> $GITHUB_STEP_SUMMARY
-          echo "- Check individual job status above" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "🚫 **Deployment blocked until issues are resolved**" >> $GITHUB_STEP_SUMMARY
+          {
+            echo "## ❌ Production Validation Failed"
+            echo ""
+            echo "One or more validation steps failed. Please check the job logs for details."
+            echo ""
+            echo "**Failed Jobs:**"
+            echo "- Check individual job status above"
+            echo ""
+            echo "🚫 **Deployment blocked until issues are resolved**"
+          } >> "$GITHUB_STEP_SUMMARY"

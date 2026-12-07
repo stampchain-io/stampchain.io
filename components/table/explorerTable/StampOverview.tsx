@@ -6,6 +6,8 @@ import {
   txExplorerUrl,
 } from "$lib/utils/chain/clientChain.ts";
 import { colGroup } from "$components/layout/types.ts";
+import { getClientChainId } from "$lib/utils/chain/clientChain.ts";
+import { stampTypeLabel } from "$lib/utils/chain/ecxView.ts";
 import { Icon, PlaceholderImage } from "$icon";
 import StampTextContent from "$islands/content/stampDetailContent/StampTextContent.tsx";
 import {
@@ -47,10 +49,7 @@ const HEADERS = [
 /* ===== HELPERS ===== */
 function getStampType(stamp: StampRow): string {
   if (stamp.ident === "SRC-721") return "RECURSIVE";
-  if (stamp.stamp !== null && stamp.stamp < 0) {
-    return stamp.cpid?.startsWith("A") ? "CURSED" : "POSH";
-  }
-  return "CLASSIC";
+  return stampTypeLabel(stamp, getClientChainId());
 }
 
 /* ===== ROW COMPONENT ===== */
