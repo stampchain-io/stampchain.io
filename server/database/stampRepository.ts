@@ -25,6 +25,7 @@ import type { SUBPROTOCOLS } from "$types/base.d.ts";
 import type { XcpBalance } from "$types/services.d.ts";
 import type { StampBalance, StampFilters } from "$types/stamp.d.ts";
 import { type BlockFloor, isBlockFloor } from "$lib/utils/chain/ecxView.ts";
+import { poshStampCondition } from "$server/services/chain/stampTypeSql.ts";
 
 const STAMP_COUNT_REFRESH_MS = 5 * 60 * 1000;
 const stampCountState: {
@@ -166,8 +167,7 @@ export class StampRepository {
         if (!isSearchQuery)
           stampCondition = "st.stamp >= 0 AND st.ident != 'SRC-20'";
       } else if (type === "posh") {
-        stampCondition =
-          "st.stamp < 0 AND st.cpid NOT LIKE 'A%' AND st.ident = 'STAMP'";
+        stampCondition = poshStampCondition("st");
       } else if (type === "classic") {
         stampCondition =
           "st.stamp >= 0 AND st.cpid LIKE 'A%' AND st.ident = 'STAMP'";
@@ -1685,7 +1685,7 @@ export class StampRepository {
       } else if (type === STAMP_TYPE_CONSTANTS.STAMPS) {
         typeCondition = "AND s.stamp >= 0 AND s.ident != 'SRC-20'";
       } else if (type === STAMP_TYPE_CONSTANTS.POSH) {
-        typeCondition = "AND s.stamp < 0 AND s.cpid NOT LIKE 'A%' AND s.ident = 'STAMP'";
+        typeCondition = `AND ${poshStampCondition("s")}`;
       } else if (type === STAMP_TYPE_CONSTANTS.SRC721) {
         typeCondition = "AND s.ident = 'SRC-721'";
       } else if (type === STAMP_TYPE_CONSTANTS.SRC20) {

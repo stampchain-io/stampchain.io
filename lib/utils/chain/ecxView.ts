@@ -109,3 +109,36 @@ export function estampPagePath(
   const match = /^e(\d{1,15})$/i.exec(id);
   return match ? `/stamp/${firstStamp + Number(match[1])}` : null;
 }
+
+/* ===== STAMP TYPE LABEL ===== */
+/**
+ * CLASSIC / CURSED / POSH for a base STAMP row.
+ *
+ * Bitcoin: negative numbers are CURSED ("A" asset) or POSH (named asset);
+ * everything else is CLASSIC. Unchanged.
+ *
+ * ECX: stamps created from the fork block on are never cursed and carry
+ * positive numbers, so a named asset stamped on ECX is POSH by its asset
+ * name alone.
+ */
+export function stampTypeLabel(
+  stamp: {
+    stamp?: number | null;
+    cpid?: string | null;
+    ident?: string | null;
+    block_index?: number | string | null;
+  },
+  chain: "bitcoin" | "ecx" = "bitcoin",
+): "CLASSIC" | "CURSED" | "POSH" {
+  const named = !!stamp.cpid && !stamp.cpid.startsWith("A");
+  if (stamp.stamp != null && stamp.stamp < 0) {
+    return named ? "POSH" : "CURSED";
+  }
+  if (
+    chain === "ecx" && named && stamp.ident === "STAMP" &&
+    isEcxNativeBlock(stamp.block_index)
+  ) {
+    return "POSH";
+  }
+  return "CLASSIC";
+}

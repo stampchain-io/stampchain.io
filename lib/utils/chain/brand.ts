@@ -32,8 +32,9 @@ export const ESTAMP_NUMBER_PREFIX = "eSTAMP #";
 /**
  * A stamp's eSTAMP number, or null: on Bitcoin (`firstStamp` null), for an
  * inherited stamp, and for cursed (negative) numbers, which are below any
- * first eSTAMP. A cursed stamp created on ECX after the fork would also get
- * null and show its plain cursed number; none exist so far.
+ * first eSTAMP. No stamp created on ECX is cursed: the ECX indexer numbers
+ * every stamp positively from the fork block, so each one has an eSTAMP
+ * number. Negative numbers on ECX are inherited Bitcoin history.
  */
 export function estampNumber(
   stamp: number | string | null | undefined,
