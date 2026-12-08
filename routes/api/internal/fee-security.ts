@@ -1,7 +1,6 @@
 import { Handlers } from "$fresh/server.ts";
 import { FeeSecurityService } from "$server/services/fee/feeSecurityService.ts";
 import { CloudflareInternalGuard } from "$server/services/security/cloudflareInternalGuard.ts";
-import { InternalRouteGuard } from "$server/services/security/internalRouteGuard.ts";
 
 export const handler: Handlers = {
   async GET(req) {
@@ -109,10 +108,13 @@ export const handler: Handlers = {
 
   async POST(req) {
     try {
-      // CSRF protection for internal endpoints
-      const csrfResult = await InternalRouteGuard.requireCSRF(req);
-      if (csrfResult) {
-        return csrfResult; // Return the error response directly
+      // Same auth as GET: every action here changes server state (fee
+      // bounds, event log), so only an authenticated internal caller may
+      // POST. A CSRF token is not auth: /api/internal/csrfToken hands one to
+      // any client (X-6 / U4).
+      const authError = CloudflareInternalGuard.requireInternalAccess(req);
+      if (authError) {
+        return authError;
       }
 
       const body = await req.json();
