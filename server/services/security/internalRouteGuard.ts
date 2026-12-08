@@ -2,6 +2,7 @@ import { SecurityService } from "$server/services/security/securityService.ts";
 import { ApiResponseUtil } from "$lib/utils/api/responses/apiResponseUtil.ts";
 import { serverConfig } from "$server/config/config.ts";
 import { logger } from "$lib/utils/logger.ts";
+import { secretsEqual } from "$server/services/security/secretCompare.ts";
 
 export class InternalRouteGuard {
   // For routes that require CSRF
@@ -98,8 +99,8 @@ export class InternalRouteGuard {
       );
     }
 
-    // Compare API keys
-    if (apiKey !== configApiKey) {
+    // Compare API keys in constant time
+    if (!secretsEqual(apiKey, configApiKey)) {
       return ApiResponseUtil.custom(
         { error: "Invalid API key" },
         401,
