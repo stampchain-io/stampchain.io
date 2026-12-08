@@ -1,65 +1,54 @@
 import { ApiResponseUtil } from "$lib/utils/api/responses/apiResponseUtil.ts";
 import { serverConfig } from "$server/config/config.ts";
+import { secretsEqual } from "$server/services/security/secretCompare.ts";
 
 /**
- * CloudFlare-aware security guard for internal endpoints
- * This provides a quick security layer while CloudFlare is in use
+ * CloudFlare-aware security guard for internal endpoints.
+ *
+ * Accepts only shared secrets, each compared in constant time:
+ *  1. X-Internal-Secret == INTERNAL_API_SECRET
+ *  2. CF-Access-Client-Id + CF-Access-Client-Secret == configured service token
+ *  3. X-API-Key == INTERNAL_API_KEY
+ *
+ * A `CF-Worker` header is NOT trusted (X-6 / H2): any client can set it.
  */
 export class CloudflareInternalGuard {
-  /**
-   * Simple security check that works with CloudFlare
-   * Uses a shared secret header that CloudFlare can be configured to add
-   */
   static requireInternalAccess(req: Request) {
     // Skip in development
     if (serverConfig.IS_DEVELOPMENT) {
       return null;
     }
 
-    // Method 1: Check for internal secret header (configure CloudFlare to add this)
+    // Method 1: internal secret header (configure CloudFlare to add this)
     const internalSecret = req.headers.get("X-Internal-Secret");
-    const expectedSecret = serverConfig.INTERNAL_API_SECRET;
-
-    if (expectedSecret && internalSecret === expectedSecret) {
-      return null; // Access granted
+    if (secretsEqual(internalSecret, serverConfig.INTERNAL_API_SECRET)) {
+      return null;
     }
 
-    // Method 2: Check CloudFlare Access Service Token (if using CloudFlare Access)
-    const cfAccessToken = req.headers.get("CF-Access-Client-Id");
+    // Method 2: CloudFlare Access service token (both parts must match)
+    const cfAccessId = req.headers.get("CF-Access-Client-Id");
     const cfAccessSecret = req.headers.get("CF-Access-Client-Secret");
-    const expectedCfId = serverConfig.CF_ACCESS_CLIENT_ID;
-    const expectedCfSecret = serverConfig.CF_ACCESS_CLIENT_SECRET;
-    
-    if (expectedCfId && expectedCfSecret && 
-        cfAccessToken === expectedCfId && 
-        cfAccessSecret === expectedCfSecret) {
-      return null; // Access granted via CloudFlare Access
+    const idOk = secretsEqual(cfAccessId, serverConfig.CF_ACCESS_CLIENT_ID);
+    const secretOk = secretsEqual(
+      cfAccessSecret,
+      serverConfig.CF_ACCESS_CLIENT_SECRET,
+    );
+    if (idOk && secretOk) {
+      return null;
     }
 
-    // Method 3: Check if request is from internal network (CloudFlare Worker or internal service)
-    const cfConnectingIp = req.headers.get("CF-Connecting-IP");
-    const cfWorkerHeader = req.headers.get("CF-Worker");
-    
-    // If it's from a CloudFlare Worker (internal request)
-    if (cfWorkerHeader === "true") {
-      return null; // Trust CloudFlare Workers
-    }
-
-    // Method 4: Simple API key check as fallback
+    // Method 3: internal API key
     const apiKey = req.headers.get("X-API-Key");
-    const expectedApiKey = serverConfig.INTERNAL_API_KEY;
-    
-    if (expectedApiKey && apiKey === expectedApiKey) {
-      return null; // Access granted
+    if (secretsEqual(apiKey, serverConfig.INTERNAL_API_KEY)) {
+      return null;
     }
 
-    // Log the rejection for debugging
     console.warn("[INTERNAL GUARD] Access denied", {
       hasInternalSecret: !!internalSecret,
-      hasCfAccess: !!cfAccessToken,
-      hasCfWorker: !!cfWorkerHeader,
+      hasCfAccess: !!cfAccessId,
+      hasCfWorker: !!req.headers.get("CF-Worker"),
       hasApiKey: !!apiKey,
-      cfConnectingIp,
+      cfConnectingIp: req.headers.get("CF-Connecting-IP"),
       origin: req.headers.get("Origin"),
       referer: req.headers.get("Referer"),
     });
