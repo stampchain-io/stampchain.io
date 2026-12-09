@@ -722,16 +722,7 @@ Rendered with compiled CSS
 ```
 
 ### Responsive Breakpoints
-Defined in `tailwind.config.ts` (`screens`):
-```typescript
-{
-  mobileSm: "360px",    // Small phones (custom; "mobile-568" is unused, use mobileSm)
-  mobileMd: "568px",    // Medium phones
-  mobileLg: "768px",    // Large phones
-  tablet: "1024px",     // Tablets (same as Tailwind's 'lg')
-  desktop: "1440px"     // Desktop (same as Tailwind's 'xl')
-}
-```
+Custom screens in `tailwind.config.ts` (`theme.extend.screens`): `mobileSm` 360, `mobileMd` 568, `mobileLg` 768, `tablet` 1024, `desktop` 1440. Tailwind’s default `sm` / `md` / `lg` / `xl` / `2xl` stay in effect. Full scale, arbitrary widths, and CSS/JS mirrors: [documentation/breakpoints.md](../../documentation/breakpoints.md).
 
 ## Performance Considerations
 
@@ -765,7 +756,7 @@ Defined in `tailwind.config.ts` (`screens`):
 
 ### Responsive Design
 - **Mobile-first approach**: Base styles target mobile, enhance for larger screens
-- **Breakpoint usage**: Use `mobileMd:`, `mobileLg:`, `tablet:`, `desktop:` prefixes
+- **Breakpoint usage**: Use `mobileMd:`, `mobileLg:`, `tablet:`, `desktop:` prefixes. See [documentation/breakpoints.md](../../documentation/breakpoints.md)
 - **Container width**: Use `bodyTool` for narrow layouts, `bodyArticle` for content
 - **Sticky elements**: Combine `containerStickyBottom` with backdrop blur
 

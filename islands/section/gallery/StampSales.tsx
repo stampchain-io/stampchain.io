@@ -107,7 +107,7 @@ export function StampSalesGallery({
     // counts (not gridClass) control the columns shown per breakpoint
     swiperSlidesPerView: 2,
     swiperBreakpoints: {
-      460: { slidesPerView: 3 },
+      480: { slidesPerView: 3 },
       568: { slidesPerView: 4 },
       820: { slidesPerView: 5 },
       1024: { slidesPerView: 6 },
