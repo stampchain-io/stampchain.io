@@ -87,15 +87,15 @@
  *
  * function IntroSection() {
  *   return (
- *     <div class="flex flex-col-reverse min-[520px]:flex-row min-[520px]:justify-between gap-5">
- *       <div class="w-full min-[520px]:w-3/4">
+ *     <div class="flex flex-col-reverse mobile-md:flex-row mobile-md:justify-between gap-5">
+ *       <div class="w-full mobile-md:w-3/4">
  *         <p>Introduction text for the new article.</p>
  *       </div>
  *       <AuthorSection
  *         name="Author Name"
  *         twitter="authortwitter"
  *         website="https://authorwebsite.com"
- *         class="justify-end items-end w-full min-[520px]:w-1/4"
+ *         class="justify-end items-end w-full mobile-md:w-1/4"
  *       />
  *     </div>
  *   );
@@ -277,14 +277,14 @@
  * @example
  * {/* ===== NEW ARTICLE GUIDE ===== *\/}
  * <section class={containerBackground}>
- *   <div class={`grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-3 ${containerGap}`}>
+ *   <div class={`grid grid-cols-1 desktop-sm:grid-cols-2 desktop-xl:grid-cols-3 ${containerGap}`}>
  *     <img
  *       src="/img/how-tos/newarticle/00.png"
  *       width="100%"
  *       alt="Description of the guide"
  *       class="rounded-2xl"
  *     />
- *     <div class="flex flex-col desktop:col-span-2">
+ *     <div class="flex flex-col desktop-xl:col-span-2">
  *       <h2 class={subtitleNeutral}>NEW ARTICLE TITLE</h2>
  *       <p class={text}>
  *         Brief introduction to the guide and its purpose.
@@ -310,8 +310,8 @@
  *
  * 3. Layout Options:
  * - Default layout: Image on left, text on right
- * - Alternative layout: Add `class="block tablet:order-last rounded-2xl"` to img for right-side image
- * - Text can span 2 columns on desktop with `desktop:col-span-2`
+ * - Alternative layout: Add `class="block desktop-sm:order-last rounded-2xl"` to img for right-side image
+ * - Text can span 2 columns on desktop with `desktop-xl:col-span-2`
  *
  * 4. Best Practices:
  * - Keep introduction text concise and engaging

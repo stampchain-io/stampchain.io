@@ -204,12 +204,12 @@ function StyledSortingLabel({
       case "inline":
         return `
           font-medium text-color-neutral-500
-          text-sm mobileLg:text-base
+          text-sm tablet-sm:text-base
         `;
       default:
         return `
           font-normal text-color-neutral-200
-          text-xs mobileLg:text-sm
+          text-xs tablet-sm:text-sm
         `;
     }
   };
@@ -309,7 +309,7 @@ function CompleteSortingInterface({
 
           {/* Current Sort Label */}
           {showLabel && (
-            <div className="hidden tablet:block">
+            <div className="hidden desktop-sm:block">
               <StyledSortingLabel variant="compact" />
             </div>
           )}

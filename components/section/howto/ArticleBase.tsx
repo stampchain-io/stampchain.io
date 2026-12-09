@@ -25,7 +25,7 @@ export function Article(
             src={headerImage}
             width="100%"
             alt="Screenshot"
-            class="pt-2 pb-5 mobileMd:pb-7.5 rounded-2xl"
+            class="pt-2 pb-5 mobile-lg:pb-7.5 rounded-2xl"
           />
 
           {/* ===== CONTENT ===== */}

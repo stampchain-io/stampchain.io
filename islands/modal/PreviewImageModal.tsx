@@ -36,7 +36,7 @@ const PreviewImageModal = ({
       }}
       title=""
       hideHeader
-      className="!w-[min(calc(100vh-40px),calc(100vw-40px))] !h-[min(calc(100vh-40px),calc(100vw-40px))] mobileLg:!w-[min(calc(100vh-80px),calc(100vw-80px))] mobileLg:!h-[min(calc(100vh-80px),calc(100vw-80px))] !p-2"
+      className="!w-[min(calc(100vh-40px),calc(100vw-40px))] !h-[min(calc(100vh-40px),calc(100vw-40px))] tablet-sm:!w-[min(calc(100vh-80px),calc(100vw-80px))] tablet-sm:!h-[min(calc(100vh-80px),calc(100vw-80px))] !p-2"
     >
       {/* ===== CLOSE BUTTON ===== */}
       <div class="absolute top-1 right-1 z-10">

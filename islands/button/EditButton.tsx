@@ -120,8 +120,8 @@ export function EditButton({
     ? "pointer-events-none max-w-0 opacity-0"
     : isConfirming
     ? `pointer-events-none max-w-[2.125rem] opacity-40
-      tablet:max-w-[1.875rem]`
-    : "max-w-[2.125rem] opacity-100 tablet:max-w-[1.875rem]";
+      desktop-sm:max-w-[1.875rem]`
+    : "max-w-[2.125rem] opacity-100 desktop-sm:max-w-[1.875rem]";
 
   return (
     <div
@@ -178,7 +178,7 @@ export function EditButton({
               duration-300 ease-out ${actionClass}`}
             aria-hidden={!isEditing}
           >
-            <div class="pl-2 tablet:pl-1">
+            <div class="pl-2 desktop-sm:pl-1">
               <Icon
                 type="iconButton"
                 name="check"

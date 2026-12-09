@@ -6,14 +6,14 @@ import { useState } from "preact/hooks";
 /* ===== STYLES ===== */
 const containerClassName =
   `border-2 border-color-border rounded-2xl relative overflow-hidden
-  w-full h-[92px] mobileMd:h-[116px] mobileLg:h-[130px] tablet:h-[148px] desktop:h-[160px]`;
+  w-full h-[92px] mobile-lg:h-[116px] tablet-sm:h-[130px] desktop-sm:h-[148px] desktop-xl:h-[160px]`;
 const imageContentClassName =
   `bg-center bg-no-repeat bg-[length:100%] w-full h-full grayscale ${transitionAll}`;
 const gradientContentClassName =
   "w-full h-full bg-gradient-to-tr absolute left-0 top-0";
-const nameClassName = `hidden mobileLg:block
-  text-xl desktop:text-2xl font-black uppercase
-  absolute mobileLg:left-[14px] mobileLg:bottom-[9px] tablet:left-3 tablet:bottom-[6px] desktop:left-[18px] desktop:bottom-3
+const nameClassName = `hidden tablet-sm:block
+  text-xl desktop-xl:text-2xl font-black uppercase
+  absolute tablet-sm:left-[14px] tablet-sm:bottom-[9px] desktop-sm:left-3 desktop-sm:bottom-[6px] desktop-xl:left-[18px] desktop-xl:bottom-3
 `;
 
 /* ===== TYPES ===== */

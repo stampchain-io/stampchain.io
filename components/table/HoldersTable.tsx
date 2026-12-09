@@ -22,15 +22,15 @@ export function HoldersTable({ holders = [] }: HoldersTableProps) {
   return (
     <div class={containerBackground}>
       {/* ===== HEADER SECTION ===== */}
-      <div class="text-left tablet:text-right">
+      <div class="text-left desktop-sm:text-right">
         <h5 class={labelSm}>HOLDERS</h5>
         <h6 class={value3xl}>
           {totalHolders}
         </h6>
       </div>
       {/* ===== CONTENT SECTION ===== */}
-      <div class="flex flex-col tablet:flex-row w-full gap-6">
-        <div class="flex justify-center tablet:justify-start">
+      <div class="flex flex-col desktop-sm:flex-row w-full gap-6">
+        <div class="flex justify-center desktop-sm:justify-start">
           <HoldersPieChart holders={holders as any} />
         </div>
 

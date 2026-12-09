@@ -11,9 +11,9 @@ export function AuthorSection({ name, twitter, website }: AuthorProps) {
   return (
     <section>
       <div
-        class={`flex min-[520px]:flex-col justify-between min-[520px]:justify-end items-center min-[520px]:items-end w-full min-[520px]:w-fit -mt-4 min-[520px]:ml-auto p-1 ${container2}`}
+        class={`flex mobile-md:flex-col justify-between mobile-md:justify-end items-center mobile-md:items-end w-full mobile-md:w-fit -mt-4 mobile-md:ml-auto p-1 ${container2}`}
       >
-        <div class="flex flex-col min-[520px]:items-end -mt-1 min-[520px]:mt-0 px-2 ">
+        <div class="flex flex-col mobile-md:items-end -mt-1 mobile-md:mt-0 px-2 ">
           <h6 class={eyebrowNeutral}>
             AUTHOR
           </h6>
@@ -21,7 +21,7 @@ export function AuthorSection({ name, twitter, website }: AuthorProps) {
             {name}
           </h5>
         </div>
-        <div class="flex items-center min-[520px]:items-end gap-1 tablet:gap-0">
+        <div class="flex items-center mobile-md:items-end gap-1 desktop-sm:gap-0">
           <Icon
             type="iconButton"
             name="twitter"

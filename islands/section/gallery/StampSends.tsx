@@ -13,14 +13,14 @@ export default function StampSendsGallery({
 
   /* ===== RENDER ===== */
   return (
-    <div class="flex flex-col w-full items-start tablet:items-end">
+    <div class="flex flex-col w-full items-start desktop-sm:items-end">
       {/* ===== TITLE SECTION ===== */}
       <div class="w-full">
-        <h3 class={`${titleNeutral} tablet:hidden`}>
+        <h3 class={`${titleNeutral} desktop-sm:hidden`}>
           RECENT SALES
         </h3>
         <h3
-          class={`hidden tablet:block w-full text-right ${titleNeutral} !bg-gradient-to-l`}
+          class={`hidden desktop-sm:block w-full text-right ${titleNeutral} !bg-gradient-to-l`}
         >
           RECENT SALES
         </h3>
@@ -32,7 +32,7 @@ export default function StampSendsGallery({
       </h4>
 
       {/* ===== CONTENT ===== */}
-      <div class="w-full grid grid-cols-4 mobileMd:grid-cols-4 mobileLg:grid-cols-6 tablet:grid-cols-4 desktop:grid-cols-4 gap-3 mobileMd:gap-6">
+      <div class="w-full grid grid-cols-4 mobile-lg:grid-cols-4 tablet-sm:grid-cols-6 desktop-sm:grid-cols-4 desktop-xl:grid-cols-4 gap-3 mobile-lg:gap-6">
         {transactions.length > 0
           ? transactions.map((stamp, index) => (
             <StampCard

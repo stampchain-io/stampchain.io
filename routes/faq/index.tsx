@@ -59,7 +59,7 @@ export default function FaqPage() {
           </div>
 
           {/* ===== ACCORDION SUBSECTION ===== */}
-          <div class="grid grid-cols-1 tablet:grid-cols-2 gap-3 tablet:gap-9 tablet:gap-y-3">
+          <div class="grid grid-cols-1 desktop-sm:grid-cols-2 gap-3 desktop-sm:gap-9 desktop-sm:gap-y-3">
             {section.items.map((item) => (
               <FaqAccordion key={item.title} item={item} />
             ))}

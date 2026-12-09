@@ -70,8 +70,8 @@ export const CollectionDetailHeader = (
     ? collection.creators[0]
     : null;
 
-  // Full (unabbreviated) address only fits comfortably at the mobileMd
-  // breakpoint - abbreviate at base and tablet+ where the row is tighter
+  // Full (unabbreviated) address only fits comfortably at mobile-lg
+  // (568). Abbreviate at base and from desktop-sm up, where the row is tighter.
   const creatorDisplayFull = creatorName ?? creatorAddress ?? "ANONYMOUS";
   const creatorDisplayAbbreviated = creatorName ??
     (creatorAddress ? abbreviateAddress(creatorAddress, 6) : "ANONYMOUS");
@@ -112,13 +112,13 @@ export const CollectionDetailHeader = (
   );
 
   /* Clicking the info icon toggles the collection description tooltip.
-    Below mobileLg the pills move to their own row, leaving nothing for
+    Below tablet-sm the pills move to their own row, leaving nothing for
     the name row to justify against, so the wrapper grows to fill the
     row (flex-1) and the icon uses ml-auto to land at the far end; at
-    mobileLg+ flex-1 is dropped and the icon sits adjacent to the name
+    tablet-sm+ flex-1 is dropped and the icon sits adjacent to the name
     as before */
   const collectionImageAndName = (
-    <div class="flex items-center gap-3 min-w-0 flex-1 mobileLg:flex-none">
+    <div class="flex items-center gap-3 min-w-0 flex-1 tablet-sm:flex-none">
       {collectionImage}
       <h1 class={`mt-1 ml-2 min-w-0 ${titlePrimary} ${truncate}`}>
         {collection.collection_name.toUpperCase()}
@@ -126,7 +126,7 @@ export const CollectionDetailHeader = (
       {collection.collection_description && (
         <div
           ref={descriptionRef}
-          class="relative shrink-0 ml-auto mobileLg:ml-0 translate-y-[1px]"
+          class="relative shrink-0 ml-auto tablet-sm:ml-0 translate-y-[1px]"
         >
           <Icon
             type="iconButton"
@@ -176,10 +176,10 @@ export const CollectionDetailHeader = (
           weight="bold"
           className="stroke-color-neutral-200"
         >
-          <span class="mobileMd:hidden tablet:inline">
+          <span class="mobile-lg:hidden desktop-sm:inline">
             {creatorDisplayAbbreviated}
           </span>
-          <span class="hidden mobileMd:inline tablet:hidden">
+          <span class="hidden mobile-lg:inline desktop-sm:hidden">
             {creatorDisplayFull}
           </span>
         </UserProfileIcon>
@@ -202,19 +202,19 @@ export const CollectionDetailHeader = (
   return (
     <div class={`${body} ${containerGap}`}>
       <div class={`relative z-header ${container1} p-0.5 flex-wrap`}>
-        {/* ===== MOBILE LAYOUT (base + mobileMd, below tablet) ===== */}
-        <div class="flex flex-col gap-3 tablet:hidden">
+        {/* ===== MOBILE LAYOUT (base + mobile-lg, below desktop-sm) ===== */}
+        <div class="flex flex-col gap-3 desktop-sm:hidden">
           <div class="flex items-center justify-between gap-5">
             {collectionImageAndName}
-            <div class="hidden mobileLg:flex items-center gap-3 shrink-0">
+            <div class="hidden tablet-sm:flex items-center gap-3 shrink-0">
               {stampsPill}
               {editionsPill}
               {floorPricePill}
             </div>
           </div>
 
-          {/* Row 2 (base, below mobileMd): pills only */}
-          <div class="flex items-center justify-between px-3 gap-3 mobileLg:hidden">
+          {/* Row 2 (base, below mobile-lg): pills only */}
+          <div class="flex items-center justify-between px-3 gap-3 tablet-sm:hidden">
             <div class="flex items-center gap-3">
               {stampsPill}
               {editionsPill}
@@ -232,7 +232,7 @@ export const CollectionDetailHeader = (
         </div>
 
         {/* ===== DESKTOP LAYOUT (tablet and up) ===== */}
-        <div class="hidden tablet:flex flex-row w-full items-center justify-between">
+        <div class="hidden desktop-sm:flex flex-row w-full items-center justify-between">
           {collectionImageAndName}
 
           <div class="flex items-center gap-3 px-5 shrink-0">

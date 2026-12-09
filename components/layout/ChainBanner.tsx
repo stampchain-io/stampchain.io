@@ -54,7 +54,7 @@ export function ChainBanner(
   return (
     <div
       class="flex flex-wrap items-center gap-x-2 max-w-desktop w-full mx-auto
-        px-shell-mobile mobileLg:px-shell-tablet tablet:px-shell-desktop
+        px-shell-mobile tablet-sm:px-shell-tablet desktop-sm:px-shell-desktop
         pt-2 text-xs font-medium text-color-neutral-400 estamps-banner"
       data-chain={label.toLowerCase()}
       data-chain-height={height ?? undefined}
@@ -85,10 +85,10 @@ export function ChainBanner(
               rel="noopener noreferrer"
               class="hover:text-color-hover"
             >
-              <span class="tablet:hidden">
+              <span class="desktop-sm:hidden">
                 {abbreviateAddress(blockHash, 8)}
               </span>
-              <span class="hidden tablet:inline">{blockHash}</span>
+              <span class="hidden desktop-sm:inline">{blockHash}</span>
             </ExplorerLink>
           </span>
         )}

@@ -322,7 +322,7 @@ export function StampCard({
                 e.preventDefault();
                 togglePlayback();
               }}
-              class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 w-[40px] tablet:w-[34px] aspect-square flex items-center justify-center group/button"
+              class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 w-[40px] desktop-sm:w-[34px] aspect-square flex items-center justify-center group/button"
             >
               <div class="absolute inset-0 bg-color-neutral-1000 opacity-50 rounded-full" />
               <Icon
@@ -1159,11 +1159,11 @@ export function StampCard({
                 <div
                   class={`flex flex-col w-full mt-2 px-2.5 py-1 ${container3} cursor-pointer`}
                 >
-                  <div class="flex items-end min-[420px]:items-center -ml-1">
+                  <div class="flex items-end mobile-sm:items-center -ml-1">
                     {stamp.activity_level && (
                       <ActivityLevelIndicator
                         level={stamp.activity_level}
-                        className="hidden min-[420px]:flex"
+                        className="hidden mobile-sm:flex"
                       />
                     )}
                     {
@@ -1181,7 +1181,7 @@ export function StampCard({
                       </div>
                     )}
                   </div>
-                  <div class={`${cardPrice} min-[420px]:!text-sm text-right`}>
+                  <div class={`${cardPrice} mobile-sm:!text-sm text-right`}>
                     {displayPriceBTC().text}
                   </div>
                 </div>
@@ -1480,7 +1480,7 @@ export function StampCard({
                       })} USD
                     </div>
                   )}
-                  <div class={`${cardPrice} min-[420px]:!text-sm`}>
+                  <div class={`${cardPrice} mobile-sm:!text-sm`}>
                     {displayPriceBTC().text}
                   </div>
                 </div>

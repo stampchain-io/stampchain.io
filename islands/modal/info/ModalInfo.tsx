@@ -40,7 +40,7 @@ export const ModalInfo = ({ title, subtitle, children }: ModalInfoProps) => {
       title={title}
       subtitle={subtitle}
       variant="neutral"
-      className="max-w-[90vw] mobileMd:w-[420px] mobileLg:w-[480px]"
+      className="max-w-[90vw] mobile-lg:w-[420px] tablet-sm:w-[480px]"
     >
       <div
         ref={scrollRef}

@@ -1438,27 +1438,27 @@ Deno.test("UI Component Types - Accessibility Structure", () => {
 Deno.test("UI Component Types - Responsive Design Structure", () => {
   // Test ResponsiveValue type
   const responsiveWidth: ResponsiveValue<string> = {
-    xs: "100%",
-    sm: "80%",
-    md: "60%",
-    lg: "40%",
-    xl: "20%",
+    mobileXs: "100%",
+    mobileSm: "80%",
+    tabletSm: "60%",
+    desktopSm: "40%",
+    desktopXl: "20%",
   };
 
-  assertEquals(responsiveWidth.xs, "100%");
-  assertEquals(responsiveWidth.lg, "40%");
+  assertEquals(responsiveWidth.mobileXs, "100%");
+  assertEquals(responsiveWidth.desktopSm, "40%");
 
   // Test DisplayCountBreakpoints interface
   const breakpoints: DisplayCountBreakpoints = {
-    xs: 1,
-    sm: 2,
-    md: 3,
-    lg: 4,
-    xl: 5,
+    mobileXs: 1,
+    mobileLg: 2,
+    tabletSm: 3,
+    desktopSm: 4,
+    desktopXl: 5,
   };
 
-  assertEquals(breakpoints.xs, 1);
-  assertEquals(breakpoints.xl, 5);
+  assertEquals(breakpoints.mobileXs, 1);
+  assertEquals(breakpoints.desktopXl, 5);
 });
 
 Deno.test("UI Component Types - Animation Structure", () => {

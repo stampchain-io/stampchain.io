@@ -117,7 +117,7 @@ export const HoldersPieChart = ({ holders: rawHolders }: PieChartProps) => {
 
     /* ===== RENDER ===== */
     return (
-      <div class="flex items-center justify-center w-[290px] h-[290px] tablet:pt-1">
+      <div class="flex items-center justify-center w-[290px] h-[290px] desktop-sm:pt-1">
         <Chart {...DoughnutConfig} />
       </div>
     );

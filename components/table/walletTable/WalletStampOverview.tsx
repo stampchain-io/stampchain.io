@@ -235,7 +235,7 @@ export function WalletStampOverviewTable(
 ) {
   const headers = withoutMarketColumns(HEADERS, HEADERS);
   return (
-    <div class="overflow-x-auto tablet:overflow-x-visible scrollbar-hide -my-3">
+    <div class="overflow-x-auto desktop-sm:overflow-x-visible scrollbar-hide -my-3">
       <table
         class={`w-full border-separate border-spacing-y-3 ${textXs}`}
       >

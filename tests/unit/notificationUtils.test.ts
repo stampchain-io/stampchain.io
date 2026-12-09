@@ -13,7 +13,7 @@ function mockShowNotification(title: string, text: string, icon: string) {
     confirmButtonText: "O K",
     customClass: {
       confirmButton:
-        "inline-flex items-center justify-center border-2 border-solid border-color-primary-400 rounded-2xl text-sm mobileLg:text-base font-extrabold text-color-primary-400 tracking-[0.05em] h-[42px] mobileLg:h-[48px] px-4 mobileLg:px-5 hover:border-color-primary-300 hover:text-color-hover transition-colors",
+        "inline-flex items-center justify-center border-2 border-solid border-color-primary-400 rounded-2xl text-sm tablet-sm:text-base font-extrabold text-color-primary-400 tracking-[0.05em] h-[42px] tablet-sm:h-[48px] px-4 tablet-sm:px-5 hover:border-color-primary-300 hover:text-color-hover transition-colors",
     },
   };
 

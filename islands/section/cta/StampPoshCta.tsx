@@ -8,15 +8,15 @@ export const StampPoshCta = () => {
   return (
     <>
       {/* ===== CONTENT SECTION ===== */}
-      <div class={`${containerBackground} mt-5 mobileLg:mt-7.5`}>
+      <div class={`${containerBackground} mt-5 tablet-sm:mt-7.5`}>
         <h4 class={subtitleNeutral}>
           NAMED ASSETS
         </h4>
         <div
-          class={`flex flex-col mobileLg:flex-row gap-5 tablet:gap-7.5 ${text}`}
+          class={`flex flex-col tablet-sm:flex-row gap-5 desktop-sm:gap-7.5 ${text}`}
         >
-          <div class={`flex flex-col w-full mobileLg:w-1/2`}>
-            <p class="tablet:mb-0">
+          <div class={`flex flex-col w-full tablet-sm:w-1/2`}>
+            <p class="desktop-sm:mb-0">
               Posh stamps are an advanced version of cursed stamps integrated
               with the Counterparty asset-naming system.<br />
               While they require additional steps to acquire XCP to conform to
@@ -27,7 +27,7 @@ export const StampPoshCta = () => {
               </b>
             </p>
           </div>
-          <div class={`flex flex-col w-full mobileLg:w-1/2`}>
+          <div class={`flex flex-col w-full tablet-sm:w-1/2`}>
             <p>
               <b>
                 With the Stampchain stamping tool we've made it smooth and

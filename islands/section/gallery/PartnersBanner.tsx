@@ -53,12 +53,12 @@ function PartnerCard({ name, largeImage, smallImage, url }: Partner) {
       <img
         src={largeImage}
         alt=""
-        class="hidden mobileMd:block w-full invisible rounded-2xl"
+        class="hidden mobile-lg:block w-full invisible rounded-2xl"
       />
       <img
         src={smallImage}
         alt=""
-        class="block mobileMd:hidden w-full invisible rounded-2xl"
+        class="block mobile-lg:hidden w-full invisible rounded-2xl"
       />
 
       {/* ===== DISPLAY IMAGES ===== */}
@@ -66,7 +66,7 @@ function PartnerCard({ name, largeImage, smallImage, url }: Partner) {
         src={largeImage}
         alt={`${name} banner`}
         loading="lazy"
-        class={`hidden mobileMd:block absolute inset-0 w-full cursor-pointer ${transitionAll} rounded-2xl ${
+        class={`hidden mobile-lg:block absolute inset-0 w-full cursor-pointer ${transitionAll} rounded-2xl ${
           isHovered ? "grayscale-0" : "grayscale"
         }`}
       />
@@ -74,7 +74,7 @@ function PartnerCard({ name, largeImage, smallImage, url }: Partner) {
         src={smallImage}
         alt={`${name} banner`}
         loading="lazy"
-        class={`block mobileMd:hidden absolute inset-0 w-full cursor-pointer ${transitionAll} rounded-2xl ${
+        class={`block mobile-lg:hidden absolute inset-0 w-full cursor-pointer ${transitionAll} rounded-2xl ${
           isHovered ? "grayscale-0" : "grayscale"
         }`}
       />

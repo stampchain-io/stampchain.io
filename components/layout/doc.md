@@ -687,7 +687,7 @@ color-hover            // #E879F9 (DEFAULT, primary-400)
 
 The layout system integrates with the global style system through:
 
-- **Consistent breakpoints**: mobileMd, mobileLg, tablet, desktop. `mobileSm` (360px) is a JavaScript name only.
+- **Consistent breakpoints**: `mobile-sm` through `desktop-xl`. `mobileXs` (360px) is a JavaScript name only. See [documentation/breakpoints.md](../../documentation/breakpoints.md).
 - **Container layer variants**: container0 (overlay), container1 (base), container2 / container2Hover (L2)
 - **Shadow system**: standard, L2, and glow effects
 - **Transition utilities**: colors, transform, and all with consistent durations
@@ -722,7 +722,7 @@ Rendered with compiled CSS
 ```
 
 ### Responsive Breakpoints
-Custom screens in `tailwind.config.ts` (`theme.extend.screens`): `mobileMd` 568, `mobileLg` 768, `tablet` 1024, `desktop` 1440. Widths without a custom screen use `min-[…px]:`. `mobileSm` (360px) lives in JavaScript only. Full scale: [documentation/breakpoints.md](../../documentation/breakpoints.md).
+Screens are set on `theme.screens` in `tailwind.config.ts` (an override, so Tailwind's `sm`/`md`/`lg`/`xl`/`2xl` are not available). Named screens run from `mobile-sm` (420) to `desktop-xl` (1440). `min-[480px]:` and `min-[640px]:` stay arbitrary. `mobileXs` (360px) lives in JavaScript only. Full scale: [documentation/breakpoints.md](../../documentation/breakpoints.md).
 
 ## Performance Considerations
 
@@ -756,7 +756,7 @@ Custom screens in `tailwind.config.ts` (`theme.extend.screens`): `mobileMd` 568,
 
 ### Responsive Design
 - **Mobile-first approach**: Base styles target mobile, enhance for larger screens
-- **Breakpoint usage**: Use `mobileMd:`, `mobileLg:`, `tablet:`, `desktop:` prefixes. See [documentation/breakpoints.md](../../documentation/breakpoints.md)
+- **Breakpoint usage**: Use `mobile-lg:`, `tablet-sm:`, `desktop-sm:`, `desktop-xl:` prefixes. See [documentation/breakpoints.md](../../documentation/breakpoints.md)
 - **Container width**: Use `bodyTool` for narrow layouts, `bodyArticle` for content
 - **Sticky elements**: Combine `containerStickyBottom` with backdrop blur
 

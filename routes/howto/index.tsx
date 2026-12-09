@@ -30,7 +30,7 @@ export default function HowToPage() {
       {/* ===== LEATHER WALLET CREATION GUIDE ===== */}
       <section class={containerBackground}>
         <div
-          class={`grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-3 ${containerGap}`}
+          class={`grid grid-cols-1 desktop-sm:grid-cols-2 desktop-xl:grid-cols-3 ${containerGap}`}
         >
           <img
             src="/img/how-tos/createleatherwallet/00.png"
@@ -38,7 +38,7 @@ export default function HowToPage() {
             alt="Create, setup and install Bitcoin Leather wallet"
             class="rounded-2xl"
           />
-          <div class="flex flex-col desktop:col-span-2">
+          <div class="flex flex-col desktop-xl:col-span-2">
             <h2 class={subtitleNeutral}>Create a Leather wallet</h2>
             <p class={text}>
               New to Bitcoin, Stamps, wallets and all the other fancy
@@ -61,15 +61,15 @@ export default function HowToPage() {
       {/* ===== LEATHER WALLET CONNECTION GUIDE ===== */}
       <section class={containerBackground}>
         <div
-          class={`grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-3 ${containerGap}`}
+          class={`grid grid-cols-1 desktop-sm:grid-cols-2 desktop-xl:grid-cols-3 ${containerGap}`}
         >
           <img
             src="/img/how-tos/connectleatherwallet/00.png"
             width="100%"
             alt="Connect your Bitcoin Leather wallet to the Stampchain website"
-            class="block tablet:order-last rounded-2xl"
+            class="block desktop-sm:order-last rounded-2xl"
           />
-          <div class="flex flex-col desktop:col-span-2">
+          <div class="flex flex-col desktop-xl:col-span-2">
             <h2 class={subtitleNeutral}>
               Connect your Leather wallet
             </h2>
@@ -94,7 +94,7 @@ export default function HowToPage() {
       {/* ===== HOW TO BUY GUIDE ===== */}
       <section class={containerBackground}>
         <div
-          class={`grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-3 ${containerGap}`}
+          class={`grid grid-cols-1 desktop-sm:grid-cols-2 desktop-xl:grid-cols-3 ${containerGap}`}
         >
           <img
             src="/img/how-tos/stamping/00.png"
@@ -102,7 +102,7 @@ export default function HowToPage() {
             alt="How to buy Bitcoin Stamps and SRC-20 tokens such as KEVIN"
             class="rounded-2xl"
           />
-          <div class="flex flex-col desktop:col-span-2">
+          <div class="flex flex-col desktop-xl:col-span-2">
             <h2 class={subtitleNeutral}>How to buy</h2>
             <p class={text}>
               There are two different kinds of Bitcoin Stamps assets, and you
@@ -126,15 +126,15 @@ export default function HowToPage() {
       {/* ===== CREATE A STAMP GUIDE ===== */}
       <section class={containerBackground}>
         <div
-          class={`grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-3 ${containerGap}`}
+          class={`grid grid-cols-1 desktop-sm:grid-cols-2 desktop-xl:grid-cols-3 ${containerGap}`}
         >
           <img
             src="/img/how-tos/stamping/00.png"
             width="100%"
             alt="Guide on how to create NFTs on Bitcoin using the stamps protocol"
-            class="block tablet:order-last rounded-2xl"
+            class="block desktop-sm:order-last rounded-2xl"
           />
-          <div class="flex flex-col desktop:col-span-2">
+          <div class="flex flex-col desktop-xl:col-span-2">
             <h2 class={subtitleNeutral}>Create a stamp</h2>
             <p class={text}>
               Store your art permanently on Bitcoin - the most resilient
@@ -158,7 +158,7 @@ export default function HowToPage() {
       {/* ===== TOKEN DEPLOYMENT GUIDE ===== */}
       <section class={containerBackground}>
         <div
-          class={`grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-3 ${containerGap}`}
+          class={`grid grid-cols-1 desktop-sm:grid-cols-2 desktop-xl:grid-cols-3 ${containerGap}`}
         >
           <img
             src="/img/how-tos/deploy/00.png"
@@ -166,7 +166,7 @@ export default function HowToPage() {
             alt="Deploy a SRC-20 token on Bitcoin"
             class="rounded-2xl"
           />
-          <div class="flex flex-col desktop:col-span-2">
+          <div class="flex flex-col desktop-xl:col-span-2">
             <h2 class={subtitleNeutral}>Deploy your own token</h2>
             <p class={text}>
               To deploy a SRC-20 token, you need to stamp the transaction on
@@ -189,15 +189,15 @@ export default function HowToPage() {
       {/* ===== TOKEN MINTING GUIDE ===== */}
       <section class={containerBackground}>
         <div
-          class={`grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-3 ${containerGap}`}
+          class={`grid grid-cols-1 desktop-sm:grid-cols-2 desktop-xl:grid-cols-3 ${containerGap}`}
         >
           <img
             src="/img/how-tos/mintsrc20/00.png"
             width="100%"
             alt="How to mint a SRC-20 Bitcoin stamps token"
-            class="block tablet:order-last rounded-2xl"
+            class="block desktop-sm:order-last rounded-2xl"
           />
-          <div class="flex flex-col desktop:col-span-2">
+          <div class="flex flex-col desktop-xl:col-span-2">
             <h2 class={subtitleNeutral}>Mint your token</h2>
             <p class={text}>
               After deploying a token, anyone can mint SRC-20 tokens based on

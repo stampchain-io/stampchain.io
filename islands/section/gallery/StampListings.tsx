@@ -19,15 +19,15 @@ export function StampListingsGallery({
     viewAllLink: "/marketplace",
     gridClass: `
       grid w-full gap-4
-      grid-cols-1 min-[520px]:grid-cols-2 mobileLg:grid-cols-3 tablet:grid-cols-4 desktop:grid-cols-5
+      grid-cols-1 mobile-md:grid-cols-2 tablet-sm:grid-cols-3 desktop-sm:grid-cols-4 desktop-xl:grid-cols-5
       auto-rows-fr
     `,
     displayCounts: {
-      mobileSm: 4,
-      mobileMd: 4,
-      mobileLg: 6,
-      tablet: 8,
-      desktop: 10,
+      mobileXs: 4,
+      mobileLg: 4,
+      tabletSm: 6,
+      desktopSm: 8,
+      desktopXl: 10,
     },
   };
 

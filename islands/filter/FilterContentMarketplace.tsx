@@ -913,7 +913,7 @@ export const FilterContentMarketplace = ({
   return (
     <div ref={drawerRef}>
       {/* ===== MARKET SELECTOR ===== */}
-      <div class="pb-5 tablet:pb-4">
+      <div class="pb-5 desktop-sm:pb-4">
         <SelectorButtons
           options={[
             { value: "listings", label: "LISTINGS" },

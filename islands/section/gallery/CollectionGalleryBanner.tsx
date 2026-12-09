@@ -12,11 +12,11 @@ export interface CollectionGalleryBannerProps {
   collections: Collection[];
   gridClass?: string;
   displayCounts?: {
-    desktop?: number;
-    tablet?: number;
+    desktopXl?: number;
+    desktopSm?: number;
+    tabletSm?: number;
     mobileLg?: number;
-    mobileMd?: number;
-    mobileSm?: number;
+    mobileXs?: number;
   };
 }
 
@@ -36,25 +36,25 @@ export default function CollectionGalleryBanner({
   useEffect(() => {
     const updateDisplayCount = () => {
       if (displayCounts) {
-        if (width >= BREAKPOINTS.desktop) {
-          setDisplayCount(displayCounts.desktop || collectionArray.length);
-        } else if (width >= BREAKPOINTS.tablet) {
+        if (width >= BREAKPOINTS.desktopXl) {
+          setDisplayCount(displayCounts.desktopXl || collectionArray.length);
+        } else if (width >= BREAKPOINTS.desktopSm) {
           setDisplayCount(
-            displayCounts.tablet || displayCounts.desktop ||
+            displayCounts.desktopSm || displayCounts.desktopXl ||
               collectionArray.length,
           );
-        } else if (width >= BREAKPOINTS.mobileLg) {
+        } else if (width >= BREAKPOINTS.tabletSm) {
           setDisplayCount(
-            displayCounts.mobileLg || displayCounts.tablet ||
-              displayCounts.desktop || collectionArray.length,
+            displayCounts.tabletSm || displayCounts.desktopSm ||
+              displayCounts.desktopXl || collectionArray.length,
           );
         } else {
           setDisplayCount(
-            displayCounts.mobileSm ||
-              displayCounts.mobileMd ||
+            displayCounts.mobileXs ||
               displayCounts.mobileLg ||
-              displayCounts.tablet ||
-              displayCounts.desktop ||
+              displayCounts.tabletSm ||
+              displayCounts.desktopSm ||
+              displayCounts.desktopXl ||
               collectionArray.length,
           );
         }

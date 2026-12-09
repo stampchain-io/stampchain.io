@@ -181,17 +181,17 @@ function WalletOverview({ walletData }: { walletData: WalletOverviewInfo }) {
         </div>
 
         <h6
-          class={`${text} hidden tablet:block ${transitionColors} peer-hover:text-color-hover`}
+          class={`${text} hidden desktop-sm:block ${transitionColors} peer-hover:text-color-hover`}
         >
           {walletData.address}
         </h6>
         <h6
-          class={`${text} hidden mobileLg:block tablet:hidden ${transitionColors} peer-hover:text-color-hover`}
+          class={`${text} hidden tablet-sm:block desktop-sm:hidden ${transitionColors} peer-hover:text-color-hover`}
         >
           {abbreviateAddress(walletData.address, 13)}
         </h6>
         <h6
-          class={`${text} block mobileLg:hidden ${transitionColors} peer-hover:text-color-hover`}
+          class={`${text} block tablet-sm:hidden ${transitionColors} peer-hover:text-color-hover`}
         >
           {abbreviateAddress(walletData.address, 11)}
         </h6>
@@ -386,14 +386,14 @@ export default function WalletHeader({
 
   /* ===== RENDER ===== */
   return (
-    <div class={`flex flex-col mobileMd:flex-row ${containerGap}`}>
-      <div className="flex flex-col w-full mobileMd:w-2/3 tablet:w-3/4">
+    <div class={`flex flex-col mobile-lg:flex-row ${containerGap}`}>
+      <div className="flex flex-col w-full mobile-lg:w-2/3 desktop-sm:w-3/4">
         <div className={`${containerBackground} flex-1`}>
           <WalletOverview walletData={walletData} />
         </div>
       </div>
       <div
-        class={`flex flex-col w-full mobileMd:w-1/3 tablet:w-1/4 ${containerGap}`}
+        class={`flex flex-col w-full mobile-lg:w-1/3 desktop-sm:w-1/4 ${containerGap}`}
       >
         <div className={`${containerBackground} !py-3`}>
           <WalletStats

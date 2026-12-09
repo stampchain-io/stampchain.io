@@ -25,7 +25,7 @@ export function SRC20MintsTable(
 
   /* ===== RENDER ===== */
   return (
-    <div class="overflow-x-auto overflow-y-clip tablet:overflow-x-clip flow-root scrollbar-hide">
+    <div class="overflow-x-auto overflow-y-clip desktop-sm:overflow-x-clip flow-root scrollbar-hide">
       <table
         class={`w-full -my-2 border-separate border-spacing-y-2 ${textXs}`}
       >
@@ -86,10 +86,10 @@ export function SRC20MintsTable(
                     href={`/wallet/${mint.destination}`}
                     className="link-neutral-200"
                   >
-                    <span class="tablet:hidden">
+                    <span class="desktop-sm:hidden">
                       {abbreviateAddress(mint.destination, 4)}
                     </span>
-                    <span class="hidden tablet:inline">
+                    <span class="hidden desktop-sm:inline">
                       {abbreviateAddress(mint.destination, 6)}
                     </span>
                   </a>
@@ -117,10 +117,10 @@ export function SRC20MintsTable(
                     }}
                     className="link-neutral-200"
                   >
-                    <span class="tablet:hidden">
+                    <span class="desktop-sm:hidden">
                       {abbreviateAddress(mint.tx_hash, 4)}
                     </span>
-                    <span class="hidden tablet:inline">
+                    <span class="hidden desktop-sm:inline">
                       {abbreviateAddress(mint.tx_hash, 6)}
                     </span>
                   </ExplorerLink>

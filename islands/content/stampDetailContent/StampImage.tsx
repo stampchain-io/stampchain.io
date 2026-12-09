@@ -320,14 +320,14 @@ function RightPanel(
   return (
     <div
       className={`flex justify-between !rounded-full
-        ${container2} pt-0.5 pb-[1px] px-0.5 tablet:${container3}
-        tablet:absolute tablet:inset-x-0 tablet:bottom-0 tablet:z-10
-        tablet:opacity-0 tablet:translate-y-3 tablet:pointer-events-none
-        tablet:transition-all tablet:duration-500 tablet:will-change-transform tablet:ease-out
-        tablet:group-hover/panel:opacity-100 tablet:group-hover/panel:translate-y-0
-        tablet:group-hover/panel:pointer-events-auto`}
+        ${container2} pt-0.5 pb-[1px] px-0.5 desktop-sm:${container3}
+        desktop-sm:absolute desktop-sm:inset-x-0 desktop-sm:bottom-0 desktop-sm:z-10
+        desktop-sm:opacity-0 desktop-sm:translate-y-3 desktop-sm:pointer-events-none
+        desktop-sm:transition-all desktop-sm:duration-500 desktop-sm:will-change-transform desktop-sm:ease-out
+        desktop-sm:group-hover/panel:opacity-100 desktop-sm:group-hover/panel:translate-y-0
+        desktop-sm:group-hover/panel:pointer-events-auto`}
     >
-      <div className="flex gap-2 tablet:gap-1">
+      <div className="flex gap-2 desktop-sm:gap-1">
         <div
           ref={copyButtonRef}
           class="relative"
@@ -403,7 +403,7 @@ function RightPanel(
         </div>
       </div>
 
-      <div className="flex gap-2 tablet:gap-1">
+      <div className="flex gap-2 desktop-sm:gap-1">
         {showCodeButton && (
           <div
             ref={codeButtonRef}
@@ -804,7 +804,7 @@ export function StampImage(
 
       {src && isHtml && (
         <div
-          className={`${className} ${body} ${containerGap} group/panel tablet:relative`}
+          className={`${className} ${body} ${containerGap} group/panel desktop-sm:relative`}
         >
           <div
             className={`relative ${
@@ -898,7 +898,7 @@ export function StampImage(
       )}
 
       {src && isPlainText && (
-        <div class={`${body} ${containerGap} group/panel tablet:relative`}>
+        <div class={`${body} ${containerGap} group/panel desktop-sm:relative`}>
           <div
             className={`${containerDetailImage} ${containerClassName || ""}`}
           >
@@ -921,7 +921,7 @@ export function StampImage(
 
       {src && isAudio && (
         <div
-          className={`${className} ${body} ${containerGap} group/panel tablet:relative`}
+          className={`${className} ${body} ${containerGap} group/panel desktop-sm:relative`}
         >
           <div
             className={`${containerDetailImage} ${containerClassName || ""}`}
@@ -967,7 +967,7 @@ export function StampImage(
 
       {src && isLibraryFile && (
         <div
-          className={`${className} ${body} ${containerGap} group/panel tablet:relative`}
+          className={`${className} ${body} ${containerGap} group/panel desktop-sm:relative`}
         >
           <div
             className={`${containerDetailImage} ${containerClassName || ""}`}
@@ -992,7 +992,7 @@ export function StampImage(
           flag
             ? (
               <div
-                class={`${body} ${containerGap} group/panel tablet:relative`}
+                class={`${body} ${containerGap} group/panel desktop-sm:relative`}
               >
                 <div
                   className={`${containerDetailImage} ${

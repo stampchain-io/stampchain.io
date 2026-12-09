@@ -47,7 +47,7 @@ export function StampListingsOpenTable({
   return (
     <div class="relative w-full">
       <ScrollContainer class="min-h-[72px] max-h-[220px] scrollbar-background-layer1">
-        <div class="overflow-x-auto overflow-y-clip tablet:overflow-x-clip flow-root scrollbar-hide">
+        <div class="overflow-x-auto overflow-y-clip desktop-sm:overflow-x-clip flow-root scrollbar-hide">
           <table
             class={`w-full -my-2 border-separate border-spacing-y-2 ${textXs}`}
           >

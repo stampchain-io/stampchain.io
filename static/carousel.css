@@ -84,6 +84,7 @@
   width: 48px;
 }
 
+/* Below desktop-xl (1440). */
 @media (max-width: 1439px) {
   .carousel-slider .swiper-pagination-bullet {
     width: 36px;
@@ -97,6 +98,7 @@
     margin-top: 0px;
   }
 }
+/* Below desktop-sm (1024). */
 @media (max-width: 1023px) {
   .carousel-slider .swiper-pagination-bullet {
     width: 30px;
@@ -110,6 +112,7 @@
   margin-top: 0px;
   }
 }
+/* Below tablet-sm (768). */
 @media (max-width: 767px) {
   .carousel-slider .swiper-pagination-bullet {
     width: 24px;
@@ -123,6 +126,7 @@
     margin-top: 0px;
   }
 }
+/* Below mobile-lg (568). */
 @media (max-width: 567px) {
   .carousel-slider .swiper-pagination {
     gap: 9px;
@@ -135,18 +139,21 @@
   display: none;
 }
 
+/* Through mobileXs (360). JS only, not a Tailwind screen. */
 @media (max-width: 360px) {
   .carousel-slider .swiper-slide {
     max-width: 45%;
   }
 }
 
+/* Just above mobileXs through tablet-sm (768). */
 @media (min-width: 361px) and (max-width: 768px) {
   .carousel-slider .swiper-slide {
     max-width: 40%;
   }
 }
 
+/* Above tablet-sm (768). */
 @media (min-width: 769px) {
   .carousel-slider .swiper-slide {
     max-width: 35%;

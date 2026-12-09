@@ -710,8 +710,8 @@ export const RangeSliderDual = ({
 
   return (
     <div class={`w-full ${variant === "price" ? "mt-0 mb-2" : ""}`}>
-      <div class="flex w-full justify-center pb-3 tablet:pb-1.5">
-        <div class="flex items-center font-regular text-[0.625rem] tablet:text-[0.5625rem]">
+      <div class="flex w-full justify-center pb-3 desktop-sm:pb-1.5">
+        <div class="flex items-center font-regular text-[0.625rem] desktop-sm:text-[0.5625rem]">
           {/* Min Value - Clickable/Editable */}
           {editingMin
             ? (
@@ -783,10 +783,10 @@ export const RangeSliderDual = ({
                 tabIndex={1}
                 class={`${
                   variant === "price"
-                    ? "w-[84px] tablet:w-[72px]"
-                    : "w-[72px] tablet:w-16"
+                    ? "w-[84px] desktop-sm:w-[72px]"
+                    : "w-[72px] desktop-sm:w-16"
                 } text-right bg-color-neutral-800 rounded-full -my-0.5 px-1.5 py-0.5 text-color-neutral-400 placeholder:text-color-neutral-400
-                text-[0.625rem] tablet:text-[0.5625rem] focus-visible:outline-none`}
+                text-[0.625rem] desktop-sm:text-[0.5625rem] focus-visible:outline-none`}
                 autoFocus
               />
             )
@@ -794,8 +794,8 @@ export const RangeSliderDual = ({
               <div
                 class={`${
                   variant === "price"
-                    ? "w-[84px] tablet:w-[72px]"
-                    : "w-[72px] tablet:w-16"
+                    ? "w-[84px] desktop-sm:w-[72px]"
+                    : "w-[72px] desktop-sm:w-16"
                 } text-right cursor-pointer select-none ${
                   hoveredHandle === "min" || isHovered
                     ? "text-color-hover"
@@ -878,14 +878,14 @@ export const RangeSliderDual = ({
                 }}
                 placeholder="NO LIMIT"
                 tabIndex={2}
-                class="w-[72px] tablet:w-16 text-left bg-color-neutral-800 rounded-full -my-0.5 px-1.5 py-0.5 text-color-neutral-400 placeholder:text-color-neutral-400
-                text-[0.625rem] tablet:text-[0.5625rem] focus-visible:outline-none"
+                class="w-[72px] desktop-sm:w-16 text-left bg-color-neutral-800 rounded-full -my-0.5 px-1.5 py-0.5 text-color-neutral-400 placeholder:text-color-neutral-400
+                text-[0.625rem] desktop-sm:text-[0.5625rem] focus-visible:outline-none"
                 autoFocus
               />
             )
             : (
               <div
-                class={`w-[72px] tablet:w-16 text-left cursor-pointer select-none ${
+                class={`w-[72px] desktop-sm:w-16 text-left cursor-pointer select-none ${
                   hoveredHandle === "max" || isHovered
                     ? "text-color-hover"
                     : "text-color-neutral-400"
@@ -948,7 +948,7 @@ export const RangeSliderDual = ({
       </div>
 
       {/* Tick marks for the segment boundaries */}
-      <div class="relative w-full h-6 pt-1.5 tablet:pt-1 text-xs tablet:text-[10px] font-regular text-color-neutral-500 cursor-default select-none">
+      <div class="relative w-full h-6 pt-1.5 desktop-sm:pt-1 text-xs desktop-sm:text-[10px] font-regular text-color-neutral-500 cursor-default select-none">
         {config.tickMarks.map((mark, index) => {
           const position = config.tickMarkPositions[index];
           const isFirst = index === 0;

@@ -18,7 +18,7 @@ export default function Error404Page() {
           <div class={subtitleNeutral}>SOMETHING WENT WRONG</div>
         </div>
         <img
-          class="w-[240px] mobileMd:w-[300px] mobileLg:w-[280px] tablet:w-[260px] mt-3 mb-5"
+          class="w-[240px] mobile-lg:w-[300px] tablet-sm:w-[280px] desktop-sm:w-[260px] mt-3 mb-5"
           src="/img/placeholder/broken.png"
           alt={brandText("Bitcoin Stamps", getChainId())}
         />

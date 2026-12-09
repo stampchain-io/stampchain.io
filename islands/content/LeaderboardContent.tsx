@@ -27,19 +27,19 @@ const MEDALS: Record<
     name: "firstPlace",
     stroke: "stroke-color-secondary-400",
     step:
-      "relative z-[2] -mx-px min-h-[170px] mobileLg:min-h-[200px] border-color-secondary-400 bg-gradient-to-b from-color-secondary-400/30 to-color-neutral-900",
+      "relative z-[2] -mx-px min-h-[170px] tablet-sm:min-h-[200px] border-color-secondary-400 bg-gradient-to-b from-color-secondary-400/30 to-color-neutral-900",
   },
   2: {
     name: "secondPlace",
     stroke: "stroke-color-neutral-400",
     step:
-      "relative z-[1] -mr-1 min-h-[130px] mobileLg:min-h-[150px] border-color-neutral-400 bg-gradient-to-b from-color-neutral-700/60 to-color-neutral-900",
+      "relative z-[1] -mr-1 min-h-[130px] tablet-sm:min-h-[150px] border-color-neutral-400 bg-gradient-to-b from-color-neutral-700/60 to-color-neutral-900",
   },
   3: {
     name: "thirdPlace",
     stroke: "stroke-color-secondary-800",
     step:
-      "relative z-0 -ml-1 min-h-[90px] mobileLg:min-h-[100px] border-color-secondary-800 bg-gradient-to-b from-color-secondary-800/30 to-color-neutral-900",
+      "relative z-0 -ml-1 min-h-[90px] tablet-sm:min-h-[100px] border-color-secondary-800 bg-gradient-to-b from-color-secondary-800/30 to-color-neutral-900",
   },
 };
 
@@ -56,20 +56,20 @@ function PodiumStep(
   const value = formatBTC(entry.floorValueBtc, { includeSymbol: true });
   const stampsFirst = metric !== "valuation" || !showValuation;
   const stampClass = stampsFirst
-    ? "font-bold text-sm mobileLg:text-base text-color-neutral-100"
+    ? "font-bold text-sm tablet-sm:text-base text-color-neutral-100"
     : "text-xs text-color-neutral-400";
   const valueClass = stampsFirst
     ? "text-xs text-color-neutral-400"
-    : "font-bold text-sm mobileLg:text-base text-color-neutral-100";
+    : "font-bold text-sm tablet-sm:text-base text-color-neutral-100";
   return (
     <a
       href={`/wallet/${entry.address}`}
       class="flex flex-col items-center justify-end gap-1 w-full min-w-0"
     >
       <UserProfileIcon
-        className={`w-6 h-6 mobileLg:w-8 mobileLg:h-8 [stroke-width:1.5] ${medal.stroke}`}
+        className={`w-6 h-6 tablet-sm:w-8 tablet-sm:h-8 [stroke-width:1.5] ${medal.stroke}`}
       />
-      <h6 class="max-w-full px-2 font-bold text-xs mobileLg:text-sm text-color-neutral-200 text-center truncate">
+      <h6 class="max-w-full px-2 font-bold text-xs tablet-sm:text-sm text-color-neutral-200 text-center truncate">
         {name}
       </h6>
       <div
@@ -83,7 +83,7 @@ function PodiumStep(
           weight="bold"
           size="custom"
           color="custom"
-          className={`-mt-[3px] ${medal.stroke} w-8 h-8 mobileLg:w-10 mobileLg:h-10`}
+          className={`-mt-[3px] ${medal.stroke} w-8 h-8 tablet-sm:w-10 tablet-sm:h-10`}
         />
         <div class="flex flex-col items-center max-w-full">
           <h6 class={`max-w-full truncate ${stampClass}`}>{stamps}</h6>
@@ -116,7 +116,7 @@ export function LeaderboardContent(
         <h2 class={`${subtitlePrimary} self-start`}>TOP WHALES</h2>
         {hasPodium
           ? (
-            <div class="grid w-full max-w-[360px] mobileMd:max-w-[420px] mobileLg:max-w-[480px] tablet:max-w-[520px] grid-cols-3 items-end">
+            <div class="grid w-full max-w-[360px] mobile-lg:max-w-[420px] tablet-sm:max-w-[480px] desktop-sm:max-w-[520px] grid-cols-3 items-end">
               {slots.map((entry, index) =>
                 entry
                   ? (

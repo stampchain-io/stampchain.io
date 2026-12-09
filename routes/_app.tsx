@@ -305,7 +305,7 @@ export default function App({ Component, state, url }: PageProps<unknown>) {
                 )}
                 {clientChain ? <Header chain={clientChain} /> : <Header />}
                 <main
-                  class="flex flex-col flex-grow w-full max-w-desktop mx-auto px-shell-mobile mobileLg:px-shell-tablet tablet:px-shell-desktop"
+                  class="flex flex-col flex-grow w-full max-w-desktop mx-auto px-shell-mobile tablet-sm:px-shell-tablet desktop-sm:px-shell-desktop"
                   f-client-nav
                 >
                   <Partial name="body">

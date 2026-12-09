@@ -106,9 +106,9 @@ export default function PreviewCodeModal({ src }: PreviewCodeModalProps) {
       title=""
       hideHeader
       className={`!w-[calc(100vw-12px)] h-[calc(100vh-12px)]
-        mobileLg:!w-[calc(100vw-20px)] mobileLg:h-[calc(100vh-20px)]
-        tablet:!w-[calc(100vw-32px)] tablet:h-[calc(100vh-32px)]
-        !max-w-[calc(100vw-12px)] mobileLg:!max-w-[800px]`}
+        tablet-sm:!w-[calc(100vw-20px)] tablet-sm:h-[calc(100vh-20px)]
+        desktop-sm:!w-[calc(100vw-32px)] desktop-sm:h-[calc(100vh-32px)]
+        !max-w-[calc(100vw-12px)] tablet-sm:!max-w-[800px]`}
       contentClassName="h-full bg-color-neutral-900 rounded-2xl"
     >
       {/* ===== VIEW TOGGLE ===== */}

@@ -17,7 +17,7 @@
  *       <img
         src="/img/logo/logo-duotone-gradient.svg"
         alt=""
-        class="w-9 h-9 tablet:w-8 tablet:h-8"
+        class="w-9 h-9 desktop-sm:w-8 desktop-sm:h-8"
       />
 
  */
