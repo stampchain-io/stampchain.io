@@ -146,7 +146,7 @@ export default function BlockTransactions({
 
               <div class="bg-[#1B1D2B] py-2 tablet:py-4 px-3 tablet:px-6 w-full">
                 <div class="grid grid-cols-2 tablet:grid-cols-4 gap-y-5">
-                  <div class="md:mr-5">
+                  <div class="mobileLg:mr-5">
                     <p class="bg-[#587206] min-w-[120px] py-1 text-center mb-5">
                       No Priority
                     </p>
