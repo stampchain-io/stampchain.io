@@ -2,33 +2,29 @@
 
 Viewport breakpoints for stampchain.io. Tailwind CSS **3.4** (`npm:tailwindcss@3.4.17`).
 
-Custom screens live in `theme.extend.screens` in [`tailwind.config.ts`](../tailwind.config.ts), so Tailwind’s default screens stay active and the custom names are added beside them. Prefixes are **min-width** (mobile-first): `tablet:` applies at 1024px and up.
+Custom screens live in `theme.extend.screens` in [`tailwind.config.ts`](../tailwind.config.ts). Prefixes are **min-width** (mobile-first): `tablet:` applies at 1024px and up. Widths without a custom screen use `min-[…px]:`.
 
 The same pixel values are mirrored in [`lib/constants/constants.ts`](../lib/constants/constants.ts) as `BREAKPOINTS` for JS (`useBreakpoints`, galleries, pagination).
 
 ## Scale
 
-Sorted by the width where the style starts. Two names on one row are the same pixel value.
+Sorted by the width where the style starts.
 
-| Min-width | App name | Default Tailwind name | Source |
-| --- | --- | --- | --- |
-| 360px | | | JavaScript only (`BREAKPOINTS.mobileSm`, display counts, Swiper). Not a Tailwind screen. |
-| 420px | | | Arbitrary `min-[420px]:` |
-| 480px | | | Arbitrary `min-[480px]:` |
-| 520px | | | Arbitrary `min-[520px]:` |
-| 568px | `mobileMd` | | Custom screen |
-| 640px | | | Arbitrary `min-[640px]:`. Default `sm:` is unused. |
-| 768px | `mobileLg` | `md` | Custom screen and Tailwind default |
-| 880px | | | Arbitrary `min-[880px]:` |
-| 940px | | | Arbitrary `min-[940px]:` |
-| 1024px | `tablet` | `lg` | Custom screen and Tailwind default |
-| 1080px | | | Arbitrary `min-[1080px]:` |
-| 1090px | | | Arbitrary `min-[1090px]:` |
-| 1280px | | `xl` | Tailwind default |
-| 1440px | `desktop` | | Custom screen |
-| 1536px | | `2xl` | Tailwind default, unused in classes |
-
-`desktop` is 1440px. Tailwind’s default `xl` is **1280px**. The comment on `desktop` in `tailwind.config.ts` calls that value Tailwind’s `xl`; the default `xl` step is the row above, and `desktop` sits between `xl` and `2xl`.
+| Min-width | App name | Source |
+| --- | --- | --- |
+| 360px | | JavaScript only (`BREAKPOINTS.mobileSm`, display counts, Swiper). Not a Tailwind screen. |
+| 420px | | Arbitrary `min-[420px]:` |
+| 480px | | Arbitrary `min-[480px]:` |
+| 520px | | Arbitrary `min-[520px]:` |
+| 568px | `mobileMd` | Custom screen |
+| 640px | | Arbitrary `min-[640px]:` |
+| 768px | `mobileLg` | Custom screen |
+| 880px | | Arbitrary `min-[880px]:` |
+| 940px | | Arbitrary `min-[940px]:` |
+| 1024px | `tablet` | Custom screen |
+| 1080px | | Arbitrary `min-[1080px]:` |
+| 1280px | | Arbitrary `min-[1280px]:` |
+| 1440px | `desktop` | Custom screen |
 
 `max-w-desktop` is a separate token: `theme.extend.maxWidth.desktop` is **1920px** (page content cap), and it is a width utility.
 
@@ -36,30 +32,16 @@ Sorted by the width where the style starts. Two names on one row are the same pi
 
 Defined under `theme.extend.screens`:
 
-| Prefix | Min-width | Matches | Class uses |
-| --- | --- | --- | --- |
-| `mobileMd:` | 568px | | ~160 utilities across ~40 files. Phone layouts, gallery columns, form rows. |
-| `mobileLg:` | 768px | Tailwind `md` | ~230 utilities across ~55 files. Shell padding switches here (`px-shell-mobile` → `mobileLg:px-shell-tablet`). |
-| `tablet:` | 1024px | Tailwind `lg` | ~400 utilities across ~90 files. Most common prefix. Header treats this width as the desktop nav (`innerWidth >= 1024`). Shell padding switches to `tablet:px-shell-desktop`. |
-| `desktop:` | 1440px | | ~100 utilities across ~20 files. Wide grids and stamp-detail columns. |
+| Prefix | Min-width | Class uses |
+| --- | --- | --- |
+| `mobileMd:` | 568px | ~160 utilities across ~40 files. Phone layouts, gallery columns, form rows. |
+| `mobileLg:` | 768px | ~230 utilities across ~55 files. Shell padding switches here (`px-shell-mobile` → `mobileLg:px-shell-tablet`). |
+| `tablet:` | 1024px | ~400 utilities across ~90 files. Most common prefix. Header treats this width as the desktop nav (`innerWidth >= 1024`). Shell padding switches to `tablet:px-shell-desktop`. |
+| `desktop:` | 1440px | ~100 utilities across ~20 files. Wide grids and stamp-detail columns. |
 
 No `max-*` screen variants appear in class names. Narrow layouts are written as the base style, with a min-width prefix for the wider layout. `mobileSm` is not a screen here. The name still exists in JavaScript at 360px.
 
-## Default Tailwind names
-
-These are Tailwind’s built-in screens. They were kept because custom screens are under `extend`.
-
-| Prefix | Min-width | Viewport classes in the app |
-| --- | --- | --- |
-| `sm:` | 640px | Unused as a viewport prefix. The same width is `min-[640px]:` in [`ProgressiveEstimationIndicator`](../components/indicators/ProgressiveEstimationIndicator.tsx) and the SRC-20 detail header. [`BlockSelector`](../islands/content/blockContent/BlockSelector.tsx) uses `innerWidth >= 640`. |
-| `md:` | 768px | [`StampGalleryWallet`](../islands/section/gallery/StampGalleryWallet.tsx) (`md:grid-cols-2`) and [`BlockTransactions`](../islands/content/blockContent/BlockTransactions.tsx) (`md:mr-5`). Same pixel as `mobileLg:`. |
-| `lg:` | 1024px | `StampGalleryWallet` only (`lg:grid-cols-3`). Same pixel as `tablet:`. |
-| `xl:` | 1280px | `StampGalleryWallet` only (`xl:grid-cols-4`). Also `min-[1280px]:` on the press kit and the SRC-20 minting table. |
-| `2xl:` | 1536px | Available. No viewport class uses it. |
-
-`sm` / `md` / `lg` / `xl` also name **component sizes** (button, icon, sorting, badges, BTC value). Those keys pick a fixed control size. They do not read the viewport. Example: `buttonSize` maps in [`components/button/styles.ts`](../components/button/styles.ts).
-
-Prefer the app names (`mobileLg`, `tablet`, `desktop`) when the pixel matches, so a layout reads as one scale. `xl` and the arbitrary widths below are the steps that have no app name. `sm:` is unused; 640px is written as `min-[640px]:`.
+Button, icon, sorting, badge, and BTC-value maps use `sm`, `md`, `lg`, and `xl` as fixed control sizes. Those keys do not follow the viewport. Example: `buttonSize` in [`components/button/styles.ts`](../components/button/styles.ts).
 
 ## Arbitrary widths
 
@@ -73,9 +55,8 @@ One-off `min-[…px]:` utilities. They are real breakpoints; they are just missi
 | 640px | ~7 | SRC-20 detail header bar width. `ProgressiveEstimationIndicator` swaps the short and long status text. `BlockSelector` abbreviates the hash at `innerWidth >= 640`. |
 | 880px | ~6 | Extra grid column on collection and leaderboard cards, between `mobileLg` and `tablet`. SRC-20 header bar. |
 | 940px | ~20 | Stamp detail page splits into two columns (`routes/stamp/[id].tsx`, `StampInfo`) before `tablet`. Wallet settings form goes back to a row. Media page splits 50/50. |
-| 1080px | ~6 | Create-stamp canvas height. Press-kit icon size. |
-| 1090px | ~7 | SRC-20 overview and minting tables restore column mins just above `tablet`. |
-| 1280px | ~6 | Press-kit icons and SRC-20 minting compact columns. Same pixel as `xl`. |
+| 1080px | ~13 | Create-stamp canvas height. Press-kit icon size. SRC-20 overview and minting tables restore column mins just above `tablet`. |
+| 1280px | ~7 | Press-kit icons, SRC-20 minting compact columns, and the wallet stamp gallery (`min-[1280px]:grid-cols-4`). |
 
 ## CSS `@media`
 
@@ -87,11 +68,11 @@ Hand-written queries in static CSS. `max-width` here is the last pixel **include
 | `max-width: 360px` | Through 360px | `static/carousel.css` (slide width) |
 | `min-width: 361px` and `max-width: 768px` | From 361px through `mobileLg` | `static/carousel.css` |
 | `max-width: 567px` | Below `mobileMd` (568) | `static/estamps.css`, `static/carousel.css` |
-| `max-width: 767px` | Below `mobileLg` / `md` | `static/carousel.css` |
-| `max-width: 768px` | Through `mobileLg` / `md` | `static/styles.css` (scrollbar). Also a dashboard script. |
-| `min-width: 768px` | `mobileLg` / `md` and up | `static/estamps.css` |
+| `max-width: 767px` | Below `mobileLg` | `static/carousel.css` |
+| `max-width: 768px` | Through `mobileLg` | `static/styles.css` (scrollbar). Also a dashboard script. |
+| `min-width: 768px` | `mobileLg` and up | `static/estamps.css` |
 | `min-width: 769px` | Above `mobileLg` | `static/carousel.css` |
-| `max-width: 1023px` | Below `tablet` / `lg` | `static/carousel.css` |
+| `max-width: 1023px` | Below `tablet` | `static/carousel.css` |
 | `max-width: 1439px` | Below `desktop` | `static/carousel.css` |
 
 ## JavaScript
@@ -115,9 +96,9 @@ Other readers of the same numbers:
 | `StampGallery` Swiper defaults | 360, 568, 768, 1024, 1440 | Slides per view. Comments name `mobileSm` through `desktop`. |
 | `CollectionGallery`, `CollectionGalleryBanner` | `BREAKPOINTS` | Display counts. |
 | `PaginationButtons` | &lt;568, &lt;768, &lt;1024, else | Labels `mobileSm`, `mobileMd`, `mobileLg`, `tablet`. Widths at 1024 and above stay `tablet` (no `desktop` bucket). |
-| `Header`, `WalletButton`, `ToolsButton`, `ScrollContainer` | 1024 | `tablet` / `lg`. |
-| `Carousel`, `StampCard` abbreviation, carousel slider `MOBILE_LG` | 768 | `mobileLg` / `md`. |
-| `BlockSelector` | 640 | Tailwind `sm`. |
+| `Header`, `WalletButton`, `ToolsButton`, `ScrollContainer` | 1024 | `tablet`. |
+| `Carousel`, `StampCard` abbreviation, carousel slider `MOBILE_LG` | 768 | `mobileLg`. |
+| `BlockSelector` | 640 | Same width as `min-[640px]:`. |
 | Recent sales Swiper (`StampSales`) | 480, 568, **820**, 1024, 1440 | 820px is only this carousel (5 slides). |
 
 ## Spacing that follows the scale

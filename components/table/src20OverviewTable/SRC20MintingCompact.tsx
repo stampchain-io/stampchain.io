@@ -45,7 +45,7 @@ export function SRC20MintingCompact({
           {colGroup([
             {
               width:
-                "min-w-[130px] max-w-[130px] w-auto sticky left-0 mobileLg:static tablet:min-w-[130px] min-[1090px]:min-w-[140px]",
+                "min-w-[130px] max-w-[130px] w-auto sticky left-0 mobileLg:static tablet:min-w-[130px] min-[1080px]:min-w-[140px]",
             }, // TOKEN
             {
               width:
@@ -53,15 +53,15 @@ export function SRC20MintingCompact({
             }, // MINTS
             {
               width:
-                "min-w-[150px] w-auto tablet:min-w-[110px] min-[1090px]:min-w-[120px]",
+                "min-w-[150px] w-auto tablet:min-w-[110px] min-[1080px]:min-w-[120px]",
             }, // PROGRESS
             {
               width:
-                "min-w-[100px] w-auto tablet:min-w-[80px] min-[1090px]:min-w-[100px]",
+                "min-w-[100px] w-auto tablet:min-w-[80px] min-[1080px]:min-w-[100px]",
             }, // HOLDERS
             {
               width:
-                "min-w-[80px] w-auto tablet:min-w-[70px] min-[1090px]:min-w-[80px]",
+                "min-w-[80px] w-auto tablet:min-w-[70px] min-[1080px]:min-w-[80px]",
             }, // MINT button
           ]).map((col) => <col key={col.key} class={col.className} />)}
         </colgroup>

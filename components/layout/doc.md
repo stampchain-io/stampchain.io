@@ -722,7 +722,7 @@ Rendered with compiled CSS
 ```
 
 ### Responsive Breakpoints
-Custom screens in `tailwind.config.ts` (`theme.extend.screens`): `mobileMd` 568, `mobileLg` 768, `tablet` 1024, `desktop` 1440. Tailwind’s default `sm` / `md` / `lg` / `xl` / `2xl` stay in effect. `mobileSm` (360px) lives in JavaScript only. Full scale, arbitrary widths, and CSS/JS mirrors: [documentation/breakpoints.md](../../documentation/breakpoints.md).
+Custom screens in `tailwind.config.ts` (`theme.extend.screens`): `mobileMd` 568, `mobileLg` 768, `tablet` 1024, `desktop` 1440. Widths without a custom screen use `min-[…px]:`. `mobileSm` (360px) lives in JavaScript only. Full scale: [documentation/breakpoints.md](../../documentation/breakpoints.md).
 
 ## Performance Considerations
 

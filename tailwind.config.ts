@@ -12,8 +12,8 @@ export default {
       screens: {
         "mobileMd": "568px", // Custom
         "mobileLg": "768px", // Custom
-        "tablet": "1024px", // Same as Tailwind's 'lg' (1024px)
-        "desktop": "1440px", // Same as Tailwind's 'xl' (1440px)
+        "tablet": "1024px", // Custom
+        "desktop": "1440px", // Custom
       },
       fontFamily: {
         sans: ['"Montserrat"', "sans-serif"],
