@@ -86,6 +86,7 @@ import {
 import { logger } from "$lib/utils/logger.ts";
 import {
   MAX_STAMP_FILE_BYTES,
+  STAMP_FILE_TOO_LARGE_MESSAGE,
   textToBase64,
   utf8ByteLength,
 } from "$lib/utils/stamps/mintHelpers.ts";
@@ -1749,7 +1750,7 @@ export function CreateStampRecursiveContent(
   const payloadTooLargeMessage = stampPayload
     ? `Generated HTML is ${
       (stampPayload.fileSize / 1024).toFixed(1)
-    } KB. File size must be less than ${MAX_STAMP_FILE_BYTES / 1024}KB.`
+    } KB. ${STAMP_FILE_TOO_LARGE_MESSAGE}`
     : "";
 
   const mint = useStampMint({

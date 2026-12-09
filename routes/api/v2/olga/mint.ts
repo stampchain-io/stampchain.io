@@ -4,6 +4,8 @@ import { FreshContext, Handlers } from "$fresh/server.ts";
 // MintStampInputData import removed as RawRequestBody is now explicitly defined
 import { ApiResponseUtil } from "$lib/utils/api/responses/apiResponseUtil.ts";
 import { logger } from "$lib/utils/logger.ts"; // Import logger
+import { base64ToBytes } from "$lib/utils/data/binary/baseUtils.ts";
+import { FILE_SIZE_LIMITS } from "$lib/constants/mediaConstants.ts";
 import { serverConfig } from "$server/config/config.ts";
 import {
   InsufficientXcpError,
@@ -56,6 +58,18 @@ const composeHandler: Handlers<NormalizedMintResponse | { error: string }> = {
     ) {
       return ApiResponseUtil.badRequest(
         "Missing required fields: sourceWallet, filename, file, qty, locked, or divisible.",
+      );
+    }
+
+    let fileBytes: number;
+    try {
+      fileBytes = base64ToBytes(body.file).length;
+    } catch {
+      return ApiResponseUtil.badRequest("file must be base64-encoded.");
+    }
+    if (fileBytes > FILE_SIZE_LIMITS.MAX_STAMP_SIZE) {
+      return ApiResponseUtil.badRequest(
+        `file is ${fileBytes} bytes; the most a stamp can hold is ${FILE_SIZE_LIMITS.MAX_STAMP_SIZE} bytes.`,
       );
     }
 

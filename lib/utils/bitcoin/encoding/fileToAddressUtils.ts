@@ -1,4 +1,5 @@
 import { Bech32Utils } from "$lib/utils/bitcoin/address/bech32Utils.ts";
+import { FILE_SIZE_LIMITS } from "$lib/constants/mediaConstants.ts";
 
 /**
  * Utilities for encoding files as Bitcoin addresses and decoding them back
@@ -12,8 +13,16 @@ export class FileToAddressUtils {
    * @returns Array of P2WSH addresses
    */
   static fileToAddresses(file_hex: string, network = "bitcoin"): string[] {
-    let file_size: string | number = file_hex.length / 2;
-    file_size = file_size.toString(16).padStart(4, "0");
+    const byteLength = file_hex.length / 2;
+    // The length is written as 2 bytes; anything larger would write a 5-digit
+    // field, shift every following byte by half a byte, and the indexer would
+    // store a few KB of scrambled data as the stamp.
+    if (byteLength > FILE_SIZE_LIMITS.MAX_STAMP_SIZE) {
+      throw new RangeError(
+        `File is ${byteLength} bytes; the most a stamp can hold is ${FILE_SIZE_LIMITS.MAX_STAMP_SIZE} bytes.`,
+      );
+    }
+    const file_size = byteLength.toString(16).padStart(4, "0");
     const hex = file_size + file_hex;
 
     // Break hex into 32 byte chunks (64 chars)

@@ -1,8 +1,17 @@
 /* ===== SHARED STAMP MINTING HELPERS ===== */
 import { logger } from "$lib/utils/logger.ts";
+import { FILE_SIZE_LIMITS } from "$lib/constants/mediaConstants.ts";
 
-/** Maximum stamp file size accepted by the stamping tools (64KB). */
-export const MAX_STAMP_FILE_BYTES = 64 * 1024;
+/** Largest stamp file the stamping tools accept: 65,535 bytes (2-byte length field). */
+export const MAX_STAMP_FILE_BYTES: number = FILE_SIZE_LIMITS.MAX_STAMP_SIZE;
+
+/** How the limit is shown to people. */
+export const MAX_STAMP_FILE_LABEL = "64KB";
+
+/** Error text for a file over the limit. */
+export const STAMP_FILE_TOO_LARGE_MESSAGE = `File size must be at most ${
+  MAX_STAMP_FILE_BYTES.toLocaleString("en-US")
+} bytes (just under ${MAX_STAMP_FILE_LABEL}).`;
 
 const BASE64_CHUNK_SIZE = 0x8000;
 
@@ -98,7 +107,7 @@ export function validateStampFile(
   if (file.size > MAX_STAMP_FILE_BYTES) {
     return {
       isValid: false,
-      error: `File size must be less than ${MAX_STAMP_FILE_BYTES / 1024}KB.`,
+      error: STAMP_FILE_TOO_LARGE_MESSAGE,
     };
   }
   return {
