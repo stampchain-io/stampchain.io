@@ -118,15 +118,15 @@ export function SRC20OverviewCompact({
               : [
                 {
                   width:
-                    "min-w-[140px] max-w-[160px] w-auto sticky left-0 mobileLg:static tablet:min-w-[125px] min-[1090px]:min-w-[140px]",
+                    "min-w-[140px] max-w-[160px] w-auto sticky left-0 mobileLg:static tablet:min-w-[125px] min-[1080px]:min-w-[140px]",
                 }, // TOKEN
                 {
                   width:
-                    "min-w-[120px] w-auto tablet:min-w-[110px] min-[1090px]:min-w-[120px]",
+                    "min-w-[120px] w-auto tablet:min-w-[110px] min-[1080px]:min-w-[120px]",
                 }, // PRICE
                 {
                   width:
-                    "min-w-[100px] w-auto tablet:min-w-[60px] min-[1090px]:min-w-[100px]",
+                    "min-w-[100px] w-auto tablet:min-w-[60px] min-[1080px]:min-w-[100px]",
                 }, // CHANGE
                 {
                   width: "min-w-[110px]",
