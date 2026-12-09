@@ -19,11 +19,11 @@ export interface CollectionGalleryProps {
   collections: Collection[];
   gridClass?: string;
   displayCounts?: {
-    desktop?: number;
-    tablet?: number;
+    desktopXl?: number;
+    desktopSm?: number;
+    tabletSm?: number;
     mobileLg?: number;
-    mobileMd?: number;
-    mobileSm?: number;
+    mobileXs?: number;
   };
   pagination?: {
     page: number;
@@ -75,25 +75,25 @@ export default function CollectionGallery({
   useEffect(() => {
     const updateDisplayCount = () => {
       if (displayCounts) {
-        if (width >= BREAKPOINTS.desktop) {
-          setDisplayCount(displayCounts.desktop || collectionArray.length);
-        } else if (width >= BREAKPOINTS.tablet) {
+        if (width >= BREAKPOINTS.desktopXl) {
+          setDisplayCount(displayCounts.desktopXl || collectionArray.length);
+        } else if (width >= BREAKPOINTS.desktopSm) {
           setDisplayCount(
-            displayCounts.tablet || displayCounts.desktop ||
+            displayCounts.desktopSm || displayCounts.desktopXl ||
               collectionArray.length,
           );
-        } else if (width >= BREAKPOINTS.mobileLg) {
+        } else if (width >= BREAKPOINTS.tabletSm) {
           setDisplayCount(
-            displayCounts.mobileLg || displayCounts.tablet ||
-              displayCounts.desktop || collectionArray.length,
+            displayCounts.tabletSm || displayCounts.desktopSm ||
+              displayCounts.desktopXl || collectionArray.length,
           );
         } else {
           setDisplayCount(
-            displayCounts.mobileSm ||
-              displayCounts.mobileMd ||
+            displayCounts.mobileXs ||
               displayCounts.mobileLg ||
-              displayCounts.tablet ||
-              displayCounts.desktop ||
+              displayCounts.tabletSm ||
+              displayCounts.desktopSm ||
+              displayCounts.desktopXl ||
               collectionArray.length,
           );
         }
@@ -110,7 +110,7 @@ export default function CollectionGallery({
       ? gridCardSm
       : viewMode === "cardVertical"
       ? gridCardMd
-      : "grid grid-cols-1 tablet:grid-cols-2 gap-3");
+      : "grid grid-cols-1 desktop-sm:grid-cols-2 gap-3");
   const CardComponent = viewMode === "cardSquare"
     ? CollectionCardSquare
     : viewMode === "cardVertical"
@@ -122,7 +122,7 @@ export default function CollectionGallery({
       {subTitle && (
         <h4
           class={subtitleNeutral +
-            " mb-3 mobileMd:mb-6"}
+            " mb-3 mobile-lg:mb-6"}
         >
           {subTitle}
         </h4>

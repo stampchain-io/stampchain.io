@@ -126,10 +126,10 @@ function ColorSwatch(
       <div
         class={`w-10 h-10
           min-[480px]:w-12 min-[480px]:h-12
-          mobileMd:w-14 mobileMd:h-14
-          mobileLg:w-9.5 mobileLg:h-9.5
-          min-[1080px]:w-10 min-[1080px]:h-10
-          min-[1280px]:w-12 min-[1280px]:h-12
+          mobile-lg:w-14 mobile-lg:h-14
+          tablet-sm:w-9.5 tablet-sm:h-9.5
+          desktop-md:w-10 desktop-md:h-10
+          desktop-lg:w-12 desktop-lg:h-12
           rounded-lg border border-color-border/50`}
         style={{ backgroundColor: hex }}
       />
@@ -202,9 +202,9 @@ export default function PressKit() {
         <h4 class={subtitleNeutral}>PROTOCOL BRANDING</h4>
 
         {/* Split row */}
-        <div class="flex flex-col mobileLg:flex-row gap-5 mobileLg:gap-7.5 mt-2">
+        <div class="flex flex-col tablet-sm:flex-row gap-5 tablet-sm:gap-7.5 mt-2">
           {/* Description */}
-          <div class="flex flex-col gap-3 mobileLg:w-1/2 tablet:w-2/3">
+          <div class="flex flex-col gap-3 tablet-sm:w-1/2 desktop-sm:w-2/3">
             <p class={text}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
               eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -217,7 +217,7 @@ export default function PressKit() {
 
           {/* Typeface + palette */}
           <div
-            class={`flex flex-col gap-4 mobileLg:w-1/2 tablet:w-1/3 ${container2} p-5`}
+            class={`flex flex-col gap-4 tablet-sm:w-1/2 desktop-sm:w-1/3 ${container2} p-5`}
           >
             <div>
               <h3 class={labelSm}>TYPEFACE</h3>
@@ -277,25 +277,25 @@ export default function PressKit() {
 
         {/* Bitcoin Stamps Asset grid */}
         <div
-          class={`grid grid-cols-2 mobileLg:grid-cols-4 gap-5 mt-5`}
+          class={`grid grid-cols-2 tablet-sm:grid-cols-4 gap-5 mt-5`}
         >
           <ImagePlaceholder
-            height="h-28 mobileMd:h-36"
+            height="h-28 mobile-lg:h-36"
             title="Logo Light"
             showButtons
           />
           <ImagePlaceholder
-            height="h-28 mobileMd:h-36"
+            height="h-28 mobile-lg:h-36"
             title="Logo Dark"
             showButtons
           />
           <ImagePlaceholder
-            height="h-28 mobileMd:h-36"
+            height="h-28 mobile-lg:h-36"
             title="Logo Horizontal"
             showButtons
           />
           <ImagePlaceholder
-            height="h-28 mobileMd:h-36"
+            height="h-28 mobile-lg:h-36"
             title="Logo Icon"
             showButtons
           />
@@ -308,9 +308,9 @@ export default function PressKit() {
         <h4 class={subtitleNeutral}>WEBSITE BRANDING</h4>
 
         {/* Split row */}
-        <div class="flex flex-col mobileLg:flex-row gap-5 mobileLg:gap-7.5 mt-2">
+        <div class="flex flex-col tablet-sm:flex-row gap-5 tablet-sm:gap-7.5 mt-2">
           {/* Description */}
-          <div class="flex flex-col gap-3 mobileLg:w-1/2 tablet:w-2/3">
+          <div class="flex flex-col gap-3 tablet-sm:w-1/2 desktop-sm:w-2/3">
             <p class={text}>
               Stampchain uses a Montserrat typeface, with heavy italic uppercase
               lettering, and a two-tone primary and neutral palette for logo
@@ -327,7 +327,7 @@ export default function PressKit() {
 
           {/* Typeface + palette */}
           <div
-            class={`flex flex-col gap-4 mobileLg:w-1/2 tablet:w-1/3 ${container2} p-5`}
+            class={`flex flex-col gap-4 tablet-sm:w-1/2 desktop-sm:w-1/3 ${container2} p-5`}
           >
             <div>
               <h3 class={labelSm}>TYPEFACE</h3>
@@ -384,7 +384,7 @@ export default function PressKit() {
 
         {/* Stampchain Logo assets */}
         <div
-          class={`grid grid-cols-1 mobileLg:grid-cols-2 gap-5 mt-5`}
+          class={`grid grid-cols-1 tablet-sm:grid-cols-2 gap-5 mt-5`}
         >
           <ImagePlaceholder
             img={[
@@ -399,8 +399,8 @@ export default function PressKit() {
               "/img/mediakit/stampchain/stampchain-fill-monotone-dark.svg",
               "/img/mediakit/stampchain/stampchain-fill-monotone-light.svg",
             ]}
-            imgWrapper="grid grid-cols-5 gap-2.5 mobileMd:gap-4 w-full place-items-center"
-            imgSize="w-10 h-10 mobileMd:w-12 mobileMd:h-12 mobileLg:w-10 mobileLg:h-10 tablet:w-12 tablet:h-12"
+            imgWrapper="grid grid-cols-5 gap-2.5 mobile-lg:gap-4 w-full place-items-center"
+            imgSize="w-10 h-10 mobile-lg:w-12 mobile-lg:h-12 tablet-sm:w-10 tablet-sm:h-10 desktop-sm:w-12 desktop-sm:h-12"
             title="LOGO ICON"
             showButtons
           />
@@ -417,7 +417,7 @@ export default function PressKit() {
               "/img/mediakit/stampchain/stampchain-outline-monotone-light-text.svg",
               "/img/mediakit/stampchain/stampchain-fill-monotone-light-text.svg",
             ]}
-            imgWrapper="grid grid-cols-2 tablet:px-2.5 gap-x-4 gap-y-5 w-full"
+            imgWrapper="grid grid-cols-2 desktop-sm:px-2.5 gap-x-4 gap-y-5 w-full"
             imgSize="w-full h-auto"
             title="ICON WITH TEXT"
             showButtons
@@ -469,10 +469,10 @@ export default function PressKit() {
         </div>
       </section>
 
-      {/* ===== SECTIONS 5+6: STAMP ART & MEMES (tablet: half + half) ===== */}
-      <div class={`flex flex-col tablet:flex-row ${containerGap} w-full`}>
+      {/* ===== SECTIONS 5+6: STAMP ART & MEMES (desktop-sm: half + half) ===== */}
+      <div class={`flex flex-col desktop-sm:flex-row ${containerGap} w-full`}>
         <section
-          class={`${containerBackground} tablet:w-1/2 tablet:min-w-0`}
+          class={`${containerBackground} desktop-sm:w-1/2 desktop-sm:min-w-0`}
         >
           <h5 class={titleNeutral}>STAMP ART</h5>
           <h6 class={subtitleNeutral}>SELECTED SPECIALS</h6>
@@ -487,7 +487,7 @@ export default function PressKit() {
 
           {/* Art gallery grid */}
           <div
-            class={`grid grid-cols-4 mobileLg:grid-cols-6 desktop:grid-cols-8 gap-3 mobileMd:gap-5 mt-5`}
+            class={`grid grid-cols-4 tablet-sm:grid-cols-6 desktop-xl:grid-cols-8 gap-3 mobile-lg:gap-5 mt-5`}
           >
             {Array.from({ length: 8 }, (_, i) => (
               <ImagePlaceholder
@@ -503,7 +503,7 @@ export default function PressKit() {
         </section>
 
         <section
-          class={`${containerBackground} tablet:w-1/2 tablet:min-w-0`}
+          class={`${containerBackground} desktop-sm:w-1/2 desktop-sm:min-w-0`}
         >
           <h5 class={titleNeutral}>STAMP MEMES</h5>
           <h6 class={subtitleNeutral}>LOREM IPSUM</h6>
@@ -518,13 +518,13 @@ export default function PressKit() {
 
           {/* Meme grid */}
           <div
-            class={`grid grid-cols-4 mobileLg:grid-cols-6 desktop:grid-cols-8 gap-3 mobileMd:gap-5 mt-5`}
+            class={`grid grid-cols-4 tablet-sm:grid-cols-6 desktop-xl:grid-cols-8 gap-3 mobile-lg:gap-5 mt-5`}
           >
             {Array.from({ length: 6 }, (_, i) => (
               <ImagePlaceholder
                 key={i}
                 width="w-full"
-                height="h-36 mobileMd:h-44"
+                height="h-36 mobile-lg:h-44"
                 title={`Meme ${i + 1}`}
               />
             ))}

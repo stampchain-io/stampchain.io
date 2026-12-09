@@ -32,7 +32,7 @@ export default function StampGallery({
   const swiperRef = useRef<Swiper | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [displayCount, setDisplayCount] = useState(
-    displayCounts?.mobileSm || 16,
+    displayCounts?.mobileXs || 16,
   );
 
   /* ===== EVENT HANDLERS ===== */
@@ -46,11 +46,11 @@ export default function StampGallery({
   const containerClass = gridClass ?? "grid grid-cols-2 gap-3";
 
   const resolvedSwiperBreakpoints = swiperBreakpoints || {
-    360: { slidesPerView: 3 }, // mobileSm
-    568: { slidesPerView: 4 }, // mobileMd
-    768: { slidesPerView: 5 }, // mobileLg
-    1024: { slidesPerView: 6 }, // tablet
-    1440: { slidesPerView: 8 }, // desktop
+    360: { slidesPerView: 3 }, // mobileXs
+    568: { slidesPerView: 4 }, // mobileLg
+    768: { slidesPerView: 5 }, // tabletSm
+    1024: { slidesPerView: 6 }, // desktopSm
+    1440: { slidesPerView: 8 }, // desktopXl
   };
   const maxSlidesPerView = Math.max(
     swiperSlidesPerView,
@@ -82,28 +82,28 @@ export default function StampGallery({
     const handleResize = () => {
       const width = globalThis.innerWidth;
       if (displayCounts) {
-        if (width >= BREAKPOINTS.desktop) {
+        if (width >= BREAKPOINTS.desktopXl) {
           setDisplayCount(
-            displayCounts.desktop || displayCounts.tablet ||
-              displayCounts.mobileLg || displayCounts.mobileMd ||
-              displayCounts.mobileSm || stamps.length,
+            displayCounts.desktopXl || displayCounts.desktopSm ||
+              displayCounts.tabletSm || displayCounts.mobileLg ||
+              displayCounts.mobileXs || stamps.length,
           );
-        } else if (width >= BREAKPOINTS.tablet) {
+        } else if (width >= BREAKPOINTS.desktopSm) {
           setDisplayCount(
-            displayCounts.tablet || displayCounts.mobileLg ||
-              displayCounts.mobileMd || displayCounts.mobileSm || stamps.length,
+            displayCounts.desktopSm || displayCounts.tabletSm ||
+              displayCounts.mobileLg || displayCounts.mobileXs || stamps.length,
+          );
+        } else if (width >= BREAKPOINTS.tabletSm) {
+          setDisplayCount(
+            displayCounts.tabletSm || displayCounts.mobileLg ||
+              displayCounts.mobileXs || stamps.length,
           );
         } else if (width >= BREAKPOINTS.mobileLg) {
           setDisplayCount(
-            displayCounts.mobileLg || displayCounts.mobileMd ||
-              displayCounts.mobileSm || stamps.length,
-          );
-        } else if (width >= BREAKPOINTS.mobileMd) {
-          setDisplayCount(
-            displayCounts.mobileMd || displayCounts.mobileSm || stamps.length,
+            displayCounts.mobileLg || displayCounts.mobileXs || stamps.length,
           );
         } else {
-          setDisplayCount(displayCounts.mobileSm || stamps.length);
+          setDisplayCount(displayCounts.mobileXs || stamps.length);
         }
       } else {
         setDisplayCount(stamps.length);
@@ -153,7 +153,7 @@ export default function StampGallery({
           {title && (
             <div
               class={`flex flex-col items-start ${
-                alignRight && "tablet:items-end"
+                alignRight && "desktop-sm:items-end"
               }`}
             >
               <h1 class={titlePrimary}>
@@ -164,7 +164,7 @@ export default function StampGallery({
           {subTitle && (
             <div
               class={`flex flex-col items-start pb-1 ${
-                alignRight && "tablet:items-end"
+                alignRight && "desktop-sm:items-end"
               }`}
             >
               <h2 class={subtitlePrimary}>

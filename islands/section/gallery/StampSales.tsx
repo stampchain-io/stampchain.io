@@ -107,11 +107,11 @@ export function StampSalesGallery({
     // counts (not gridClass) control the columns shown per breakpoint
     swiperSlidesPerView: 2,
     swiperBreakpoints: {
-      480: { slidesPerView: 3 },
-      568: { slidesPerView: 4 },
-      820: { slidesPerView: 5 },
-      1024: { slidesPerView: 6 },
-      1440: { slidesPerView: 8 },
+      480: { slidesPerView: 3 }, // arbitrary; no named screen
+      568: { slidesPerView: 4 }, // mobileLg
+      820: { slidesPerView: 5 }, // arbitrary; no named screen
+      1024: { slidesPerView: 6 }, // desktopSm
+      1440: { slidesPerView: 8 }, // desktopXl
     },
   };
 

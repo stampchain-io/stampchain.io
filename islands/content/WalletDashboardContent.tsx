@@ -50,7 +50,7 @@ const ItemHeader = ({
   return (
     <div class="flex flex-row justify-between items-center gap-3 w-full relative">
       <div class="flex items-end">
-        <p class="text-2xl mobileMd:text-3xl mobileLg:text-4xl desktop:text-5xl font-extralight text-color-primary-300">
+        <p class="text-2xl mobile-lg:text-3xl tablet-sm:text-4xl desktop-xl:text-5xl font-extralight text-color-primary-300">
           {title}
         </p>
       </div>
@@ -100,7 +100,7 @@ function DispenserItem({
   /* ===== EMPTY STATE HANDLING ===== */
   if (!dispensers?.length) {
     return (
-      <div class="inline-block text-xl mobileMd:text-2xl mobileLg:text-3xl desktop:text-4xl font-black bg-gradient-to-r color-primary-gradient">
+      <div class="inline-block text-xl mobile-lg:text-2xl tablet-sm:text-3xl desktop-xl:text-4xl font-black bg-gradient-to-r color-primary-gradient">
         NO LISTINGS FOUND
       </div>
     );
@@ -118,7 +118,7 @@ function DispenserItem({
   if (!openDispensers.length && !closedDispensers.length) {
     return (
       <div>
-        <h3 class="inline-block text-xl mobileMd:text-2xl mobileLg:text-3xl desktop:text-4xl font-black bg-gradient-to-r color-primary-gradient">
+        <h3 class="inline-block text-xl mobile-lg:text-2xl tablet-sm:text-3xl desktop-xl:text-4xl font-black bg-gradient-to-r color-primary-gradient">
           NO LISTINGS FOUND
         </h3>
       </div>
@@ -128,11 +128,11 @@ function DispenserItem({
   /* ===== RENDER DISPENSER ITEM ===== */
   return (
     <div class="relative shadow-md">
-      <div class="hidden mobileLg:flex flex-col gap-6 -mt-6">
+      <div class="hidden tablet-sm:flex flex-col gap-6 -mt-6">
         {/* Open Dispensers Section */}
         {openDispensers.length > 0 && (
           <div id="open-listings-section">
-            <h3 class="inline-block text-xl mobileMd:text-2xl mobileLg:text-3xl desktop:text-4xl font-black bg-gradient-to-r color-primary-gradient mb-6">
+            <h3 class="inline-block text-xl mobile-lg:text-2xl tablet-sm:text-3xl desktop-xl:text-4xl font-black bg-gradient-to-r color-primary-gradient mb-6">
               OPEN LISTINGS
             </h3>
             <div class="flex flex-col gap-6">
@@ -146,7 +146,7 @@ function DispenserItem({
         {/* Closed Dispensers Section */}
         {closedDispensers.length > 0 && (
           <div id="closed-listings-section">
-            <h3 class="inline-block text-xl mobileMd:text-2xl mobileLg:text-3xl desktop:text-4xl font-black bg-gradient-to-r color-primary-gradient mb-6">
+            <h3 class="inline-block text-xl mobile-lg:text-2xl tablet-sm:text-3xl desktop-xl:text-4xl font-black bg-gradient-to-r color-primary-gradient mb-6">
               CLOSED LISTINGS
             </h3>
             <div class="flex flex-col gap-6">
@@ -159,11 +159,11 @@ function DispenserItem({
       </div>
 
       {/* For mobile */}
-      <div class="flex mobileLg:hidden flex-col gap-3">
+      <div class="flex tablet-sm:hidden flex-col gap-3">
         {/* Open Dispensers Section */}
         {openDispensers.length > 0 && (
           <div class="mb-8" id="open-listings-section">
-            <h3 class="inline-block text-xl mobileMd:text-2xl mobileLg:text-3xl desktop:text-4xl font-black bg-gradient-to-r color-primary-gradient mb-6">
+            <h3 class="inline-block text-xl mobile-lg:text-2xl tablet-sm:text-3xl desktop-xl:text-4xl font-black bg-gradient-to-r color-primary-gradient mb-6">
               OPEN LISTINGS
             </h3>
             <div class="flex flex-col gap-6">
@@ -177,7 +177,7 @@ function DispenserItem({
         {/* Closed Dispensers Section */}
         {closedDispensers.length > 0 && (
           <div id="closed-listings-section">
-            <h3 class="inline-block text-xl mobileMd:text-2xl mobileLg:text-3xl desktop:text-4xl font-black bg-gradient-to-r color-primary-gradient mb-6">
+            <h3 class="inline-block text-xl mobile-lg:text-2xl tablet-sm:text-3xl desktop-xl:text-4xl font-black bg-gradient-to-r color-primary-gradient mb-6">
               CLOSED LISTINGS
             </h3>
             <div class="flex flex-col gap-6">
@@ -238,12 +238,12 @@ function DispenserRow(
     <div
       class={`flex justify-between ${container1} rounded-2xl hover:border-color-primary-300 ${shadowGlowPurple} border-2 border-transparent`}
     >
-      <div class="flex p-3 mobileLg:p-6 gap-6 uppercase w-full">
+      <div class="flex p-3 tablet-sm:p-6 gap-6 uppercase w-full">
         <a
           href={`/stamp/${dispenser.stamp.stamp}`}
           class={`${imageSize} relative flex-shrink-0`}
         >
-          <div class="relative p-[6px] mobileMd:p-3 bg-color-background rounded-2xl aspect-square">
+          <div class="relative p-[6px] mobile-lg:p-3 bg-color-background rounded-2xl aspect-square">
             <div class="stamp-container absolute inset-0 flex items-center justify-center">
               <div class="relative z-10 w-full h-full">
                 {loading && !src ? <LoadingIcon /> : src
@@ -272,7 +272,7 @@ function DispenserRow(
             <div class="relative">
               <a
                 href={`/stamp/${dispenser.stamp.stamp}`}
-                class="!inline-block text-2xl mobileLg:text-4xl font-black bg-gradient-to-r color-primary-gradient color-gradient-hover"
+                class="!inline-block text-2xl tablet-sm:text-4xl font-black bg-gradient-to-r color-primary-gradient color-gradient-hover"
               >
                 {`${stampPrefix(dispenser.stamp.stamp)}${
                   stampNumberText(dispenser.stamp.stamp)
@@ -284,24 +284,24 @@ function DispenserRow(
           <div class="flex justify-between flex-row w-full">
             <p
               class={`text-base text-color-primary-400 font-light text-ellipsis overflow-hidden ${
-                view === "mobile" ? "tablet:w-full" : ""
+                view === "mobile" ? "desktop-sm:w-full" : ""
               }`}
             >
-              <span class="font-bold text-color-primary-400 text-base mobileLg:text-xl normal-case">
+              <span class="font-bold text-color-primary-400 text-base tablet-sm:text-xl normal-case">
                 {/* Abbreviate origin address differently depending on screen size */}
-                <span class="mobileMd:hidden">
+                <span class="mobile-lg:hidden">
                   {abbreviateAddress(dispenser.origin, 4)}
                 </span>
-                <span class="hidden mobileMd:inline mobileLg:hidden">
+                <span class="hidden mobile-lg:inline tablet-sm:hidden">
                   {abbreviateAddress(dispenser.origin, 7)}
                 </span>
-                <span class="hidden mobileLg:inline tablet:hidden">
+                <span class="hidden tablet-sm:inline desktop-sm:hidden">
                   {abbreviateAddress(dispenser.origin, 10)}
                 </span>
-                <span class="hidden tablet:inline">{dispenser.origin}</span>
+                <span class="hidden desktop-sm:inline">{dispenser.origin}</span>
               </span>
             </p>
-            <div class="flex flex-row gap-[9px] mobileLg:gap-3">
+            <div class="flex flex-row gap-[9px] tablet-sm:gap-3">
               <Icon
                 type="iconButton"
                 name="copy"
@@ -319,7 +319,7 @@ function DispenserRow(
             </div>
           </div>
           <div class="text-center flex justify-between mt-[6px]">
-            <p class="text-base mobileLg:text-lg text-color-neutral-600 font-light">
+            <p class="text-base tablet-sm:text-lg text-color-neutral-600 font-light">
               GIVE{" "}
               <span class="font-bold text-color-neutral-400">
                 {Number(dispenser.give_quantity).toLocaleString()}
@@ -327,7 +327,7 @@ function DispenserRow(
             </p>
           </div>
           <div class="flex flex-row justify-between w-full">
-            <p class="text-base mobileLg:text-lg text-color-neutral-600 font-light">
+            <p class="text-base tablet-sm:text-lg text-color-neutral-600 font-light">
               QUANTITY{" "}
               <span class="font-bold text-color-neutral-400">
                 {dispenser.give_remaining === 0
@@ -339,14 +339,14 @@ function DispenserRow(
             </p>
             <p
               class={`text-color-neutral-600 text-lg font-light -mt-1 ${
-                view === "mobile" ? "hidden mobileLg:block" : ""
+                view === "mobile" ? "hidden tablet-sm:block" : ""
               }`}
             >
               VALUE
             </p>
           </div>
           <div class="flex flex-row justify-between w-full">
-            <p class="text-base mobileLg:text-lg text-color-neutral-600 font-light">
+            <p class="text-base tablet-sm:text-lg text-color-neutral-600 font-light">
               PRICE{" "}
               <span class="font-bold text-color-neutral-400">
                 {formatBTCAmount(Number(dispenser.btcrate), {
@@ -356,8 +356,8 @@ function DispenserRow(
               <span class="text-color-neutral-400">{coinUnit()}</span>
             </p>
             <p
-              class={`text-xl mobileMd:text-2xl text-color-neutral-400 font-bold -mt-1 ${
-                view === "mobile" ? "hidden mobileLg:block" : ""
+              class={`text-xl mobile-lg:text-2xl text-color-neutral-400 font-bold -mt-1 ${
+                view === "mobile" ? "hidden tablet-sm:block" : ""
               }`}
             >
               {formatBTCAmount(
@@ -471,7 +471,7 @@ const WalletDashboardContent = ({
   return (
     <>
       {/* Stamps Section */}
-      <div class="mt-6 mobileLg:mt-12 desktop:mt-24" id="stamps-section">
+      <div class="mt-6 tablet-sm:mt-12 desktop-xl:mt-24" id="stamps-section">
         <ItemHeader
           title="STAMPS"
           sort
@@ -484,7 +484,7 @@ const WalletDashboardContent = ({
             setOpenSetting(open);
           }}
         />
-        <div class="mt-3 mobileLg:mt-6">
+        <div class="mt-3 tablet-sm:mt-6">
           {stamps.data?.length
             ? (
               <StampGalleryWallet
@@ -523,11 +523,11 @@ const WalletDashboardContent = ({
                 gridClass={`
                   grid w-full
                   gap-3
-                  mobileMd:gap-6
+                  mobile-lg:gap-6
                   grid-cols-4
-                  mobileLg:grid-cols-6
-                  tablet:grid-cols-6
-                  desktop:grid-cols-8
+                  tablet-sm:grid-cols-6
+                  desktop-sm:grid-cols-6
+                  desktop-xl:grid-cols-8
                   auto-rows-fr
                 `}
               />
@@ -537,7 +537,7 @@ const WalletDashboardContent = ({
       </div>
 
       {/* SRC20 (TOKENS) Section */}
-      <div class="mt-12 mobileLg:mt-24 desktop:mt-36" id="src20-section">
+      <div class="mt-12 tablet-sm:mt-24 desktop-xl:mt-36" id="src20-section">
         <ItemHeader
           title="TOKENS"
           sort
@@ -547,7 +547,7 @@ const WalletDashboardContent = ({
           isOpenSetting={false}
           handleOpenSetting={() => {}}
         />
-        <div class="mt-3 mobileLg:mt-6">
+        <div class="mt-3 tablet-sm:mt-6">
           {src20.data?.length
             ? (
               <SRC20GalleryWallet
@@ -582,7 +582,7 @@ const WalletDashboardContent = ({
             isOpenSetting={false}
             handleOpenSetting={() => {}}
           />
-          <div class="mt-3 mobileMd:mt-6">
+          <div class="mt-3 mobile-lg:mt-6">
             <DispenserItem
               dispensers={dispensers.data}
               pagination={{

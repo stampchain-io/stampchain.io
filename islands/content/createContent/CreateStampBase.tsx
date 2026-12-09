@@ -61,10 +61,10 @@ export function CreateStampLayout(
   { title, sidebar, children }: CreateStampLayoutProps,
 ) {
   return (
-    <div class="flex flex-col-reverse mobileLg:flex-row w-full gap-5 pt-3">
+    <div class="flex flex-col-reverse tablet-sm:flex-row w-full gap-5 pt-3">
       <div
-        class={`w-full mobileLg:w-[320px] mobileLg:shrink-0
-          h-[700px] mobileLg:h-[640px] min-[1080px]:h-[690px]
+        class={`w-full tablet-sm:w-[320px] tablet-sm:shrink-0
+          h-[700px] tablet-sm:h-[640px] desktop-md:h-[690px]
           flex flex-col overflow-hidden p-5
           ${container2}`}
       >
@@ -72,9 +72,9 @@ export function CreateStampLayout(
         {sidebar}
       </div>
       <div
-        class={`w-full mobileLg:flex-1 min-w-0
-          h-[340px] min-[480px]:h-[400px] mobileMd:h-[480px]
-          mobileLg:h-[640px] min-[1080px]:h-[690px]
+        class={`w-full tablet-sm:flex-1 min-w-0
+          h-[340px] min-[480px]:h-[400px] mobile-lg:h-[480px]
+          tablet-sm:h-[640px] desktop-md:h-[690px]
           flex flex-col overflow-hidden ${container2}`}
       >
         {children}

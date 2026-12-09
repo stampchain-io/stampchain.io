@@ -29,7 +29,7 @@ export function StampGalleryWallet({
   enablePartialNavigation = true,
   showLoadingSkeleton = true,
   gridClass =
-    "grid grid-cols-1 mobileLg:grid-cols-2 tablet:grid-cols-3 min-[1280px]:grid-cols-4 gap-3",
+    "grid grid-cols-1 tablet-sm:grid-cols-2 desktop-sm:grid-cols-3 desktop-lg:grid-cols-4 gap-3",
   variant = "cardVerticalDetail",
 }: StampGalleryWalletProps) {
   // ===== STATE =====

@@ -104,7 +104,7 @@ export function SRC20Gallery({
       {subTitle && (
         <h2
           class={`${subtitlePrimary} ${
-            viewType === "minting" ? "text-left tablet:text-right" : ""
+            viewType === "minting" ? "text-left desktop-sm:text-right" : ""
           }`}
         >
           {subTitle}

@@ -40,10 +40,10 @@ export const ConnectWalletModal = ({
       title="CONNECT"
       subtitle="YOUR WALLET"
       onClose={handleModalClose}
-      className="w-[340px] min-[420px]:w-[360px] mobileMd:w-[380px] mobileLg:w-[640px]"
+      className="w-[340px] mobile-sm:w-[360px] mobile-lg:w-[380px] tablet-sm:w-[640px]"
     >
       {/* ===== WALLET PROVIDERS GRID ===== */}
-      <div class="grid grid-cols-1 mobileLg:grid-cols-2 gap-3 items-center">
+      <div class="grid grid-cols-1 tablet-sm:grid-cols-2 gap-3 items-center">
         {connectors}
       </div>
     </ModalBase>

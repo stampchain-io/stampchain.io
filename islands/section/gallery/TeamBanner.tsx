@@ -17,7 +17,7 @@ export default function TeamBanner() {
             {/* ===== TEAM MEMBERS GRID ===== */}
             <div
               class={`flex justify-between items-start
-             mx-0 mobileLg:mx-12 desktop:mx-16 mt-4
+             mx-0 tablet-sm:mx-12 desktop-xl:mx-16 mt-4
               ${containerGap}`}
             >
               {/* ===== MIKE IN SPACE CARD ===== */}
@@ -28,7 +28,7 @@ export default function TeamBanner() {
                 </h5>
                 <h6 class={`${valueSm} !text-color-neutral-400`}>
                   CODE{" "}
-                  <span class="mobileMd:hidden">
+                  <span class="mobile-lg:hidden">
                     <br />
                   </span>
                   CONOISSEUR
@@ -43,7 +43,7 @@ export default function TeamBanner() {
                 </h5>
                 <h6 class={`${valueSm} !text-color-neutral-400`}>
                   BACKEND{" "}
-                  <span class="mobileMd:hidden">
+                  <span class="mobile-lg:hidden">
                     <br />
                   </span>
                   BIGBRAINS
@@ -58,7 +58,7 @@ export default function TeamBanner() {
                 </h5>
                 <h6 class={`${valueSm} !text-color-neutral-400`}>
                   MEMETIC{" "}
-                  <span class="mobileMd:hidden">
+                  <span class="mobile-lg:hidden">
                     <br />
                   </span>MASTER
                 </h6>

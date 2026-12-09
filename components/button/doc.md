@@ -529,8 +529,8 @@ export const toggleKnobBackground = "flex justify-center items-center relative w
 export const toggleKnob =
   "w-[14px] h-[14px] rounded-full cursor-pointer group-hover:bg-color-primary-400";
 
-export const sliderBar = `relative w-full h-5 tablet:h-4 !rounded-full ...`;
-export const trackFill = `absolute top-0.5 bottom-0.5 h-[14px] tablet:h-[10px] rounded-full ...`;
+export const sliderBar = `relative w-full h-5 desktop-sm:h-4 !rounded-full ...`;
+export const trackFill = `absolute top-0.5 bottom-0.5 h-[14px] desktop-sm:h-[10px] rounded-full ...`;
 export const sliderKnob = `... [&::-webkit-slider-thumb]:bg-color-neutral-400 group-hover:[&::-webkit-slider-thumb]:bg-color-primary-400 ...`;
 ```
 

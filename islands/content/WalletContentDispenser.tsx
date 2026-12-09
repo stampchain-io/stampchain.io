@@ -127,13 +127,13 @@ function StampStats({
 
   const creatorDisplay = (
     <span>
-      <span className="hidden mobileMd:block mobileLg:hidden desktop:block">
+      <span className="hidden mobile-lg:block tablet-sm:hidden desktop-xl:block">
         {stampData.creator_name || stampData.creator}
       </span>
-      <span className="hidden tablet:block desktop:hidden">
+      <span className="hidden desktop-sm:block desktop-xl:hidden">
         {abbreviateAddress(stampData.creator, 12)}
       </span>
-      <span className="block mobileMd:hidden mobileLg:block tablet:hidden">
+      <span className="block mobile-lg:hidden tablet-sm:block desktop-sm:hidden">
         {abbreviateAddress(stampData.creator, 8)}
       </span>
     </span>
@@ -150,8 +150,8 @@ function StampStats({
 
   /* ===== RENDER ===== */
   return (
-    <div className="flex flex-col gap-1.5 mobileLg:gap-3">
-      <div className="flex pb-1.5 mobileLg:pb-3">
+    <div className="flex flex-col gap-1.5 tablet-sm:gap-3">
+      <div className="flex pb-1.5 tablet-sm:pb-3">
         <StatTitle
           label="STAMP"
           value={
@@ -299,7 +299,7 @@ function DispenserStats({
 
   /* ===== RENDER ===== */
   return (
-    <div className="flex flex-col gap-1.5 mobileLg:gap-3 pt-3 mobileLg:pt-6">
+    <div className="flex flex-col gap-1.5 tablet-sm:gap-3 pt-3 tablet-sm:pt-6">
       {/* Open / close */}
       <div className="flex justify-between">
         <StatItem
@@ -447,23 +447,23 @@ function WalletOverview({ walletData }: { walletData: WalletOverviewInfo }) {
   /* ===== RENDER ===== */
   return (
     <div class="flex flex-col">
-      <div class="flex pb-1.5 mobileLg:pb-3">
+      <div class="flex pb-1.5 tablet-sm:pb-3">
         <p class={titleNeutral}>DISPENSER</p>
       </div>
       <div class="flex gap-6">
         <div class="flex">
           <p
-            class={`${headingNeutralGradient} hidden mobileMd:block mobileLg:hidden desktop:block`}
+            class={`${headingNeutralGradient} hidden mobile-lg:block tablet-sm:hidden desktop-xl:block`}
           >
             {walletData.address}
           </p>
           <p
-            class={`${headingNeutralGradient} hidden tablet:block desktop:hidden`}
+            class={`${headingNeutralGradient} hidden desktop-sm:block desktop-xl:hidden`}
           >
             {abbreviateAddress(walletData.address, 14)}
           </p>
           <p
-            class={`${headingNeutralGradient} block mobileMd:hidden mobileLg:block tablet:hidden`}
+            class={`${headingNeutralGradient} block mobile-lg:hidden tablet-sm:block desktop-sm:hidden`}
           >
             {abbreviateAddress(walletData.address, 10)}
           </p>
@@ -511,8 +511,8 @@ export default function WalletContentDispenser({
 
   /* ===== RENDER ===== */
   return (
-    <div class="flex flex-col mobileLg:flex-row gap-6">
-      <div class="flex flex-col w-full mobileLg:w-1/2 desktop:w-2/3 gap-6">
+    <div class="flex flex-col tablet-sm:flex-row gap-6">
+      <div class="flex flex-col w-full tablet-sm:w-1/2 desktop-xl:w-2/3 gap-6">
         <div className={containerBackground}>
           <WalletOverview walletData={walletData} />
           <DispenserStats
@@ -528,7 +528,7 @@ export default function WalletContentDispenser({
         </div>
       </div>
       {stampData && (
-        <div class="flex flex-col w-full mobileLg:w-1/2 desktop:w-1/3">
+        <div class="flex flex-col w-full tablet-sm:w-1/2 desktop-xl:w-1/3">
           <div className={containerBackground}>
             <StampImage
               stamp={stampData}

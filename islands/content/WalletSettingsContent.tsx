@@ -108,7 +108,7 @@ const SOCIAL_ROWS: SettingsField[][] = [
 ];
 
 const panelClass = `${container2} flex w-full min-w-0 flex-col p-3
-  mobileLg:w-1/2`;
+  tablet-sm:w-1/2`;
 
 function Field(
   { label, children, class: extraClass = "" }: {
@@ -527,7 +527,7 @@ function SocialsPanel({ editing }: { editing: boolean }) {
       <div class="flex flex-col gap-3">
         {SOCIAL_ROWS.map((row) => (
           <div
-            class={`${containerRowForm} flex-col mobileMd:flex-row mobileLg:flex-col min-[940px]:flex-row`}
+            class={`${containerRowForm} flex-col mobile-lg:flex-row tablet-sm:flex-col tablet-lg:flex-row`}
             key={row[0].label}
           >
             {row.map((field) =>
@@ -536,13 +536,13 @@ function SocialsPanel({ editing }: { editing: boolean }) {
                   <SettingsInput
                     key={field.label}
                     field={field}
-                    class="w-full mobileMd:flex-1 mobileLg:flex-none min-[940px]:flex-1"
+                    class="w-full mobile-lg:flex-1 tablet-sm:flex-none tablet-lg:flex-1"
                   />
                 )
                 : (
                   <div
                     key={field.label}
-                    class="min-w-0 w-full mobileMd:flex-1 mobileLg:flex-none min-[940px]:flex-1"
+                    class="min-w-0 w-full mobile-lg:flex-1 tablet-sm:flex-none tablet-lg:flex-1"
                   >
                     <SettingsStat field={field} />
                   </div>
@@ -605,8 +605,8 @@ function ShortFullText(
 ) {
   return (
     <>
-      <span class="min-[420px]:hidden">{short}</span>
-      <span class="hidden min-[420px]:inline">{full}</span>
+      <span class="mobile-sm:hidden">{short}</span>
+      <span class="hidden mobile-sm:inline">{full}</span>
     </>
   );
 }
@@ -894,7 +894,7 @@ function WalletSettingsContent(
 
   return (
     <div class="flex flex-col gap-3 w-full">
-      <div class="flex w-full flex-col gap-3 mobileLg:flex-row">
+      <div class="flex w-full flex-col gap-3 tablet-sm:flex-row">
         <ProfilePanel
           editing={editing}
           creatorName={creatorName}
@@ -909,7 +909,7 @@ function WalletSettingsContent(
         />
         <SocialsPanel editing={editing} />
       </div>
-      <div class="flex w-full flex-col gap-3 mobileLg:flex-row">
+      <div class="flex w-full flex-col gap-3 tablet-sm:flex-row">
         <InterlinkPanel
           editing={editing}
           connectedAddress={wallet.address}

@@ -84,6 +84,7 @@ b, strong {
   border-radius: 14px;
 }
 
+/* Through tablet-sm (768). */
 @media (max-width: 768px) {
   ::-webkit-scrollbar {
     width: 8px;

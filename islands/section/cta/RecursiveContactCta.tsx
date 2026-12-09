@@ -9,15 +9,15 @@ export const RecursiveContactCta = () => {
   return (
     <>
       {/* ===== CONTENT SECTION ===== */}
-      <div class={`${containerBackground} mt-6 mobileLg:mt-12`}>
+      <div class={`${containerBackground} mt-6 tablet-sm:mt-12`}>
         <h4 class={subtitleNeutral}>
           RECURSIVE LAYERING
         </h4>
         <div
-          class={`flex flex-col mobileLg:flex-row gap-6 tablet:gap-9 ${text}`}
+          class={`flex flex-col tablet-sm:flex-row gap-6 desktop-sm:gap-9 ${text}`}
         >
-          <div class={`flex flex-col w-full mobileLg:w-1/2`}>
-            <p class="tablet:mb-0">
+          <div class={`flex flex-col w-full tablet-sm:w-1/2`}>
+            <p class="desktop-sm:mb-0">
               <b>
                 SRC-721r allows for recursive NFT creation
               </b>{" "}
@@ -28,7 +28,7 @@ export const RecursiveContactCta = () => {
               larger, more detailed and animated art collections.
             </p>
           </div>
-          <div class={`flex flex-col w-full mobileLg:w-1/2`}>
+          <div class={`flex flex-col w-full tablet-sm:w-1/2`}>
             <p>
               Get in contact with us if you're planning a large PFP collection
               or dreaming of complex multilayered art compositions.

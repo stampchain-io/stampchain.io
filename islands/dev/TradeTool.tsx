@@ -789,7 +789,7 @@ export function StampTradeTool() {
   /* ===== RENDER ===== */
   return (
     <div class={`${bodyTool} ${containerGap}`}>
-      <h1 class={`${titleNeutral} mx-auto -mb-2 mobileLg:-mb-4`}>
+      <h1 class={`${titleNeutral} mx-auto -mb-2 tablet-sm:-mb-4`}>
         TRADE
       </h1>
 

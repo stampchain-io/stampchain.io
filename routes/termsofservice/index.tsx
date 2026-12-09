@@ -11,11 +11,11 @@ export default function TermsOfServicePage() {
         {/* ===== HEADER SECTION ===== */}
         <section>
           <h1 class={titleNeutral}>TERMS OF SERVICE</h1>
-          <div class="flex flex-col tablet:flex-row tablet:justify-between tablet:items-end">
+          <div class="flex flex-col desktop-sm:flex-row desktop-sm:justify-between desktop-sm:items-end">
             <h2 class={subtitleNeutral}>
               AGREEMENT TO OUR LEGAL TERMS
             </h2>
-            <h5 class="text-lg mobileLg:text-xl font-light text-color-neutral-500 pb-4 mobileLg:pb-2">
+            <h5 class="text-lg tablet-sm:text-xl font-light text-color-neutral-500 pb-4 tablet-sm:pb-2">
               LAST UPDATED
               <span class="pl-3 font-medium text-color-neutral-400">
                 SEPTEMBER 11 2024
@@ -105,7 +105,7 @@ export default function TermsOfServicePage() {
 
         {/* ===== TERMS CONTENT SECTION ===== */}
         <div
-          class={`flex flex-col space-y-9 tablet:space-y-6 ${textSm} font-courier-prime leading-6`}
+          class={`flex flex-col space-y-9 desktop-sm:space-y-6 ${textSm} font-courier-prime leading-6`}
         >
           {/* ===== TERMS DESCRIPTION SECTION ===== */}
           {/* ===== 1. OUR SERVICES ===== */}

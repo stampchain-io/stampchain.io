@@ -140,7 +140,7 @@ export const FilterContentExplorer = ({
   return (
     <div>
       {/* Section Selector */}
-      <div class="pb-5 tablet:pb-4">
+      <div class="pb-5 desktop-sm:pb-4">
         <SelectorButtons
           options={[
             { value: "all", label: "ALL" },
@@ -157,7 +157,7 @@ export const FilterContentExplorer = ({
 
       {/* ALL: Range section */}
       {filters.section === "all" && (
-        <div class="space-y-1.5 tablet:space-y-1">
+        <div class="space-y-1.5 desktop-sm:space-y-1">
           <CollapsibleSection
             title="RANGE"
             section="range"

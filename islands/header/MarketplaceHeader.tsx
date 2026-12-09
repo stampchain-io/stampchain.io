@@ -156,7 +156,7 @@ export const MarketplaceHeader = (
       <div class="relative flex flex-row justify-between items-start w-full">
         {/* ===== TITLE ===== */}
         <h1 class={titlePrimary}>
-          MARKET<span class="hidden min-[420px]:inline">PLACE</span>
+          MARKET<span class="hidden mobile-sm:inline">PLACE</span>
         </h1>
         <PillContentCount value={countPill} />
       </div>
@@ -201,7 +201,7 @@ export const MarketplaceHeader = (
           </div>
 
           <div
-            class={`${containerIcon} gap-1.5 tablet:gap-1`}
+            class={`${containerIcon} gap-1.5 desktop-sm:gap-1`}
           >
             <FilterButton
               count={countActiveMarketplaceFilters(

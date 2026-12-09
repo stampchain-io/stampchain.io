@@ -33,12 +33,12 @@ export default function BlockSelector(props: BlockProps) {
       class={`${
         isSelected ? "bg-blue-100 text-gray-800" : "bg-gray-800 text-blue-100"
       } ${transitionAll} transform hover:shadow-xl
-        rounded-2xl overflow-hidden flex flex-col justify-between p-3 mobileLg:p-4 m-2
+        rounded-2xl overflow-hidden flex flex-col justify-between p-3 tablet-sm:p-4 m-2
         cursor-pointer hover:bg-gray-700 hover:text-blue-200`}
       onClick={handleClick}
     >
       {/* ===== BLOCK HEADER ===== */}
-      <div class="flex items-center justify-between text-sm mobileLg:text-base">
+      <div class="flex items-center justify-between text-sm tablet-sm:text-base">
         <h3 class="font-bold">Block {block.block_index}</h3>
         <span>
           {formatDate(new Date(block.block_time), {
@@ -53,7 +53,7 @@ export default function BlockSelector(props: BlockProps) {
       </div>
 
       {/* ===== BLOCK STATS ===== */}
-      <div class="flex items-center justify-between text-xs mobileLg:text-sm">
+      <div class="flex items-center justify-between text-xs tablet-sm:text-sm">
         <span>Stamps: {block.issuances}</span>
         {/* <span>Sends: {block.sends}</span> */}
       </div>

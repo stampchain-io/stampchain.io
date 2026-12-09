@@ -132,21 +132,21 @@ export default function BlockTransactions({
 
       {isExpanded && (
         <div class="flex flex-col gap-5">
-          <div class="flex flex-col tablet:flex-row justify-between items-stretch gap-5">
+          <div class="flex flex-col desktop-sm:flex-row justify-between items-stretch gap-5">
             <div class="flex flex-col items-center gap-5">
               <div class="flex gap-[10px]">
-                <div class="w-[40px] tablet:w-[80px] h-[40px] tablet:h-[80px] bg-[#986F10]" />
-                <div class="w-[40px] tablet:w-[80px] h-[40px] tablet:h-[80px] bg-[#986F10]" />
-                <div class="w-[40px] tablet:w-[80px] h-[40px] tablet:h-[80px] bg-[#986F10]" />
-                <div class="w-[40px] tablet:w-[80px] h-[40px] tablet:h-[80px] bg-[#986F10]" />
-                <div class="w-[40px] tablet:w-[80px] h-[40px] tablet:h-[80px] bg-[#986F10]" />
-                <div class="w-[40px] tablet:w-[80px] h-[40px] tablet:h-[80px] bg-[#986F10]" />
+                <div class="w-[40px] desktop-sm:w-[80px] h-[40px] desktop-sm:h-[80px] bg-[#986F10]" />
+                <div class="w-[40px] desktop-sm:w-[80px] h-[40px] desktop-sm:h-[80px] bg-[#986F10]" />
+                <div class="w-[40px] desktop-sm:w-[80px] h-[40px] desktop-sm:h-[80px] bg-[#986F10]" />
+                <div class="w-[40px] desktop-sm:w-[80px] h-[40px] desktop-sm:h-[80px] bg-[#986F10]" />
+                <div class="w-[40px] desktop-sm:w-[80px] h-[40px] desktop-sm:h-[80px] bg-[#986F10]" />
+                <div class="w-[40px] desktop-sm:w-[80px] h-[40px] desktop-sm:h-[80px] bg-[#986F10]" />
               </div>
               <p class="text-center text-[#6E6E6E]">Transaction Fees</p>
 
-              <div class="bg-[#1B1D2B] py-2 tablet:py-4 px-3 tablet:px-6 w-full">
-                <div class="grid grid-cols-2 tablet:grid-cols-4 gap-y-5">
-                  <div class="mobileLg:mr-5">
+              <div class="bg-[#1B1D2B] py-2 desktop-sm:py-4 px-3 desktop-sm:px-6 w-full">
+                <div class="grid grid-cols-2 desktop-sm:grid-cols-4 gap-y-5">
+                  <div class="tablet-sm:mr-5">
                     <p class="bg-[#587206] min-w-[120px] py-1 text-center mb-5">
                       No Priority
                     </p>
@@ -217,16 +217,16 @@ export default function BlockTransactions({
 
             <div class="flex flex-col items-center gap-5">
               <div class="flex gap-[10px]">
-                <div class="w-[40px] tablet:w-[80px] h-[40px] tablet:h-[80px] bg-[#8434F0]" />
-                <div class="w-[40px] tablet:w-[80px] h-[40px] tablet:h-[80px] bg-[#8434F0]" />
-                <div class="w-[40px] tablet:w-[80px] h-[40px] tablet:h-[80px] bg-[#8434F0]" />
-                <div class="w-[40px] tablet:w-[80px] h-[40px] tablet:h-[80px] bg-[#8434F0]" />
-                <div class="w-[40px] tablet:w-[80px] h-[40px] tablet:h-[80px] bg-[#8434F0]" />
-                <div class="w-[40px] tablet:w-[80px] h-[40px] tablet:h-[80px] bg-[#8434F0]" />
+                <div class="w-[40px] desktop-sm:w-[80px] h-[40px] desktop-sm:h-[80px] bg-[#8434F0]" />
+                <div class="w-[40px] desktop-sm:w-[80px] h-[40px] desktop-sm:h-[80px] bg-[#8434F0]" />
+                <div class="w-[40px] desktop-sm:w-[80px] h-[40px] desktop-sm:h-[80px] bg-[#8434F0]" />
+                <div class="w-[40px] desktop-sm:w-[80px] h-[40px] desktop-sm:h-[80px] bg-[#8434F0]" />
+                <div class="w-[40px] desktop-sm:w-[80px] h-[40px] desktop-sm:h-[80px] bg-[#8434F0]" />
+                <div class="w-[40px] desktop-sm:w-[80px] h-[40px] desktop-sm:h-[80px] bg-[#8434F0]" />
               </div>
 
-              <div class="flex flex-col tablet:flex-row justify-between items-center w-full">
-                <p class="hidden tablet:block invisible text-xs">
+              <div class="flex flex-col desktop-sm:flex-row justify-between items-center w-full">
+                <p class="hidden desktop-sm:block invisible text-xs">
                   difficulty | <span class="text-[#8434F0]">halving</span>
                 </p>
                 <p class="text-[#6E6E6E]">Difficulty adjustment</p>
@@ -235,7 +235,7 @@ export default function BlockTransactions({
                 </p>
               </div>
 
-              <div class="bg-[#1B1D2B] py-2 tablet:py-4 px-3 tablet:px-6 w-full">
+              <div class="bg-[#1B1D2B] py-2 desktop-sm:py-4 px-3 desktop-sm:px-6 w-full">
                 <div class="flex mb-5">
                   <div class="bg-[#254FB3] w-[200px] h-8">
                   </div>
@@ -247,30 +247,30 @@ export default function BlockTransactions({
 
                 <div class="flex justify-between gap-2">
                   <div>
-                    <p class="text-sm tablet:text-2xl text-center">
+                    <p class="text-sm desktop-sm:text-2xl text-center">
                       {difficultyLabel || "~10 minutes"}
                     </p>
-                    <p class="text-[#6E6E6E] text-xs tablet:text-base text-center">
+                    <p class="text-[#6E6E6E] text-xs desktop-sm:text-base text-center">
                       {difficultyLabel
                         ? "Block difficulty"
                         : "Average block time"}
                     </p>
                   </div>
                   <div>
-                    <p class="text-sm tablet:text-2xl text-center">
+                    <p class="text-sm desktop-sm:text-2xl text-center">
                       <span class="text-[#34C440]">
                         {hasStamps ? stamps.length : 0}
                       </span>
                     </p>
-                    <p class="text-[#6E6E6E] text-xs tablet:text-base text-center">
+                    <p class="text-[#6E6E6E] text-xs desktop-sm:text-base text-center">
                       Stamp issuances
                     </p>
                   </div>
                   <div>
-                    <p class="text-sm tablet:text-2xl text-center">
+                    <p class="text-sm desktop-sm:text-2xl text-center">
                       {hasSrc20 ? src20.length : 0}
                     </p>
-                    <p class="text-[#6E6E6E] text-xs tablet:text-base text-center">
+                    <p class="text-[#6E6E6E] text-xs desktop-sm:text-base text-center">
                       SRC-20 operations
                     </p>
                   </div>

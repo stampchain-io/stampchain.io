@@ -350,8 +350,8 @@ export default function DetailsTableBase({
       {/* ===== TAB CONTENT ===== */}
       {selectedTab === "holders"
         ? (
-          <div class="flex flex-col tablet:flex-row w-full gap-5">
-            <div class="flex justify-center tablet:justify-start">
+          <div class="flex flex-col desktop-sm:flex-row w-full gap-5">
+            <div class="flex justify-center desktop-sm:justify-start">
               <HoldersPieChart holders={holders} />
             </div>
             <div class="relative w-full max-w-full">

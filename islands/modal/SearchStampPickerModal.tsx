@@ -164,7 +164,7 @@ function StampSearchCell(
         )}
       {cell.stamp != null && (
         <div class="absolute bottom-0.5 right-0.5 z-20 pointer-events-none
-          hidden mobileMd:block">
+          hidden mobile-lg:block">
           <div
             class={`${containerPill} font-semibold text-xs
             text-color-neutral-200 !px-1.5 !py-0.5`}
@@ -533,7 +533,7 @@ function SearchStampPickerContent({
               ? "flex min-h-[360px] max-h-[360px] items-center justify-center px-3"
               : showEmptyCollections
               ? "flex min-h-[360px] max-h-[360px] items-center justify-center px-3"
-              : "grid grid-cols-4 min-[420px]:grid-cols-5 gap-3 content-start px-3"}
+              : "grid grid-cols-4 mobile-sm:grid-cols-5 gap-3 content-start px-3"}
           >
             {gridLoading
               ? <div class={loaderSpinSmGrey} />
@@ -570,20 +570,20 @@ function SearchStampPickerContent({
           </div>
           {showPagination && (
             <>
-              <div class="overflow-x-auto px-2 pb-3 mobileMd:hidden">
+              <div class="overflow-x-auto px-2 pb-3 mobile-lg:hidden">
                 <PaginationButtons
                   page={page}
                   totalPages={totalPagesForView}
                   onPageChange={setPage}
-                  size="mobileSm"
+                  size="mobileXs"
                 />
               </div>
-              <div class="hidden overflow-x-auto px-2 pb-3 mobileMd:block">
+              <div class="hidden overflow-x-auto px-2 pb-3 mobile-lg:block">
                 <PaginationButtons
                   page={page}
                   totalPages={totalPagesForView}
                   onPageChange={setPage}
-                  size="mobileMd"
+                  size="mobileLg"
                 />
               </div>
             </>

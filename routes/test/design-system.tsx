@@ -36,7 +36,7 @@ export default function DesignSystem() {
               <h3 class="text-xl text-color-neutral-300 mb-4">
                 Primary
               </h3>
-              <div class="grid grid-cols-1 tablet:grid-cols-4 gap-4">
+              <div class="grid grid-cols-1 desktop-sm:grid-cols-4 gap-4">
                 <ColorSwatch
                   name="Primary 700"
                   bgClass="bg-color-primary-700"
@@ -70,7 +70,7 @@ export default function DesignSystem() {
               <h3 class="text-xl text-color-neutral-300 mb-4">
                 Neutral
               </h3>
-              <div class="grid grid-cols-1 tablet:grid-cols-4 gap-4">
+              <div class="grid grid-cols-1 desktop-sm:grid-cols-4 gap-4">
                 <ColorSwatch
                   name="Neutral 700"
                   bgClass="bg-color-neutral-700"

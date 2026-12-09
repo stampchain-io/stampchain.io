@@ -196,7 +196,7 @@ logoFooter: "font-black italic tracking-wide text-3xl text-color-primary-400 sel
 #### Desktop Navigation
 ```typescript
 // Header nav link
-navLinkDesktop: "mt-0.5 font-normal tablet:font-normal text-sm tablet:text-xs uppercase text-color-neutral-400 group-hover:text-color-hover tracking-[0.01rem] transition-colors duration-200 cursor-pointer select-none whitespace-nowrap"
+navLinkDesktop: "mt-0.5 font-normal desktop-sm:font-normal text-sm desktop-sm:text-xs uppercase text-color-neutral-400 group-hover:text-color-hover tracking-[0.01rem] transition-colors duration-200 cursor-pointer select-none whitespace-nowrap"
 // Default: #A3A3A3 | Hover: #E879F9
 
 // Active state
@@ -221,7 +221,7 @@ navLinkMobile: "font-light text-xl uppercase text-color-neutral-400 hover:text-c
 navLinkActiveMobile: `${navLinkMobile} text-color-hover !cursor-default`
 
 // Mobile submenu link
-navSublinkMobile: "font-semibold text-sm tablet:text-xs uppercase text-color-neutral-500 hover:text-color-hover tracking-wide transition-colors duration-200 cursor-pointer select-none whitespace-nowrap"
+navSublinkMobile: "font-semibold text-sm desktop-sm:text-xs uppercase text-color-neutral-500 hover:text-color-hover tracking-wide transition-colors duration-200 cursor-pointer select-none whitespace-nowrap"
 // Default: #737373 | Hover: #E879F9
 
 // Mobile submenu active
@@ -231,11 +231,11 @@ navSublinkActiveMobile: `${navSublinkMobile} !text-color-hover !cursor-default`
 #### Footer Navigation
 ```typescript
 // Transparent text for overlay use (paired with navLinkFooterOverlay wrapper)
-navLinkFooter: "font-normal text-[0.8125rem] tablet:text-xs uppercase hover:text-color-hover tracking-tight transition-colors duration-200 cursor-pointer select-none whitespace-nowrap"
+navLinkFooter: "font-normal text-[0.8125rem] desktop-sm:text-xs uppercase hover:text-color-hover tracking-tight transition-colors duration-200 cursor-pointer select-none whitespace-nowrap"
 // Hover: #E879F9
 
 // Footer overlay gradient wrapper
-navLinkFooterOverlay: "bg-gradient-to-b tablet:bg-gradient-to-r from-color-neutral-400 via-color-neutral-400 to-color-neutral-500 text-transparent bg-clip-text"
+navLinkFooterOverlay: "bg-gradient-to-b desktop-sm:bg-gradient-to-r from-color-neutral-400 via-color-neutral-400 to-color-neutral-500 text-transparent bg-clip-text"
 // Gradient: #A3A3A3 → #A3A3A3 → #737373
 ```
 
@@ -323,7 +323,7 @@ labelLg: "font-light text-color-neutral-500 tracking-wide text-lg select-none wh
 labelXl: "font-light text-color-neutral-500 tracking-wide text-xl select-none whitespace-nowrap"
 
 // Responsive variant
-labelXsR: "font-light text-color-neutral-500 tracking-wide text-xs tablet:text-[0.625rem] select-none whitespace-nowrap"    // Filter file type labels
+labelXsR: "font-light text-color-neutral-500 tracking-wide text-xs desktop-sm:text-[0.625rem] select-none whitespace-nowrap"    // Filter file type labels
 
 // Primary variant
 labelSmPrimary: "font-light text-sm text-color-primary-400 tracking-wide mb-0.5 select-none whitespace-nowrap"
@@ -393,17 +393,17 @@ valueNeutral: "text-color-neutral-400"   // #A3A3A3 - Neutral state
 
 ```typescript
 // Eyebrow text (descriptive text above icons, links, etc.)
-eyebrowNeutral: "font-bold text-xs tablet:text-[0.625rem] text-color-neutral-700 tracking-wider cursor-default select-none whitespace-nowrap"
+eyebrowNeutral: "font-bold text-xs desktop-sm:text-[0.625rem] text-color-neutral-700 tracking-wider cursor-default select-none whitespace-nowrap"
 // Color: #404040
 
-eyebrowPrimary: "font-bold text-sm tablet:text-[0.625rem] text-color-primary-300 tracking-wider cursor-default select-none whitespace-nowrap"
+eyebrowPrimary: "font-bold text-sm desktop-sm:text-[0.625rem] text-color-primary-300 tracking-wider cursor-default select-none whitespace-nowrap"
 // Color: #F0ABFC
 
-eyebrowSecondary: "font-bold text-sm tablet:text-[0.625rem] text-color-secondary-300 tracking-wider cursor-default select-none whitespace-nowrap"
+eyebrowSecondary: "font-bold text-sm desktop-sm:text-[0.625rem] text-color-secondary-300 tracking-wider cursor-default select-none whitespace-nowrap"
 // Color: #FDBA74
 
 // Positioning helper for the filter file type eyebrow
-eyebrowPositionFilter: "flex justify-end mt-1 tablet:mt-0 -mb-5 tablet:-mb-4"
+eyebrowPositionFilter: "flex justify-end mt-1 desktop-sm:mt-0 -mb-5 desktop-sm:-mb-4"
 
 // Footer tagline
 tagline: "font-regular text-xs text-color-neutral-400 select-none whitespace-nowrap"
@@ -420,7 +420,7 @@ toggleSymbol: "font-bold text-[10px] text-black cursor-default select-none white
 ### Card Text Styles (10 variants)
 
 ```typescript
-cardStampNumber: "font-extrabold text-base min-[420px]:text-lg text-color-neutral-200 group-hover:text-color-hover tracking-wide truncate max-w-[97%] select-none whitespace-nowrap"
+cardStampNumber: "font-extrabold text-base mobile-sm:text-lg text-color-neutral-200 group-hover:text-color-hover tracking-wide truncate max-w-[97%] select-none whitespace-nowrap"
 // Default: #E5E5E5 | Hover: #E879F9
 
 cardRowStampNumber: "font-extrabold text-sm text-color-neutral-200 group-hover:text-color-hover tracking-wide truncate max-w-[97%] select-none whitespace-nowrap"
@@ -445,10 +445,10 @@ cardEyebrowNeutral: "font-bold text-[0.625rem] text-color-neutral-600 tracking-w
 // Color: #525252
 
 // Compact card variant styles
-cardStampNumberCompact: "font-extrabold text-sm min-[420px]:text-base text-color-neutral-200 group-hover:text-color-hover tracking-wide truncate select-none whitespace-nowrap max-w-full"
+cardStampNumberCompact: "font-extrabold text-sm mobile-sm:text-base text-color-neutral-200 group-hover:text-color-hover tracking-wide truncate select-none whitespace-nowrap max-w-full"
 // Default: #E5E5E5 | Hover: #E879F9
 
-cardPriceCompact: "font-medium text-[0.625rem] mobileLg:text-xs text-color-secondary-400 text-nowrap select-none whitespace-nowrap"
+cardPriceCompact: "font-medium text-[0.625rem] tablet-sm:text-xs text-color-secondary-400 text-nowrap select-none whitespace-nowrap"
 // Color: #FB923C
 ```
 
@@ -803,13 +803,13 @@ Rendered with compiled styles
 
 ```typescript
 // Mobile-first approach with breakpoint modifiers
-"text-xs mobileMd:text-sm tablet:text-base desktop:text-lg"
+"text-xs mobile-lg:text-sm desktop-sm:text-base desktop-xl:text-lg"
 
 // Responsive font weights
-"font-semibold tablet:font-normal"
+"font-semibold desktop-sm:font-normal"
 
 // Responsive spacing
-"mt-1 tablet:mt-0 -mb-5 tablet:-mb-4"
+"mt-1 desktop-sm:mt-0 -mb-5 desktop-sm:-mb-4"
 ```
 
 ## SEO and Semantic HTML
@@ -889,7 +889,7 @@ const myStyle: keyof TextStyles = "titleNeutral";
 ### Composition Patterns
 ```tsx
 // Combining with Tailwind utilities
-<h1 class={`${titleNeutral} mb-4 tablet:mb-6`}>Title</h1>
+<h1 class={`${titleNeutral} mb-4 desktop-sm:mb-6`}>Title</h1>
 
 // Dynamic style selection
 const navClass = isActive ? navLinkActiveDesktop : navLinkDesktop;
@@ -951,7 +951,7 @@ const navClass = isActive ? navLinkActiveDesktop : navLinkDesktop;
 ### Step 1: Define the Style
 ```typescript
 // Add to styles.ts
-export const newStyleName = `${textFont} text-lg tablet:text-xl text-color-primary-400 ${transitionColors}`;
+export const newStyleName = `${textFont} text-lg desktop-sm:text-xl text-color-primary-400 ${transitionColors}`;
 ```
 
 ### Step 2: Update Type Definition
@@ -984,7 +984,7 @@ Add to appropriate category in this documentation with:
 **Solution**: Verify `color-gradient-hover` is included alongside the gradient class for gradient text, or that `transitionColors`/`hover:text-color-hover` is present for solid-color text. Ensure `cursor-pointer` is present.
 
 ### Issue: Text not responsive
-**Solution**: Use responsive size variants or add breakpoint modifiers. Check mobile-first order (base size → tablet: → desktop:).
+**Solution**: Use responsive size variants or add breakpoint modifiers. Check mobile-first order (base size, then `desktop-sm:`, then `desktop-xl:`).
 
 ### Issue: Text truncation not working
 **Solution**: Ensure parent container has defined width. Add `max-w-full` or `w-full` to parent. Verify the `truncate` class (or the exported `truncate` constant, `truncate max-w-[97%]`) is present.

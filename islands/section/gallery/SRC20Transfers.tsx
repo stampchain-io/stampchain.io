@@ -55,21 +55,21 @@ export default function SRC20TransfersGallery(): JSX.Element {
 
   /* ===== RENDER ===== */
   return (
-    <div class={`${containerBackground} items-start tablet:items-end`}>
+    <div class={`${containerBackground} items-start desktop-sm:items-end`}>
       {/* ===== TITLE SECTION ===== */}
       <div>
-        <h4 class={`${titleNeutral} tablet:hidden`}>
+        <h4 class={`${titleNeutral} desktop-sm:hidden`}>
           RECENT TRANSFERS
         </h4>
         <h4
-          class={`hidden tablet:block w-full tablet:text-right ${titleNeutral} !bg-gradient-to-l`}
+          class={`hidden desktop-sm:block w-full desktop-sm:text-right ${titleNeutral} !bg-gradient-to-l`}
         >
           RECENT TRANSFERS
         </h4>
       </div>
 
       {/* Show block title with loading state */}
-      <h3 class={`tablet:text-right ${subtitleNeutral}`}>
+      <h3 class={`desktop-sm:text-right ${subtitleNeutral}`}>
         {isLoading ? <span class="animate-pulse">BLOCK #XXXXXX</span> : (
           transactions.length > 0 && `BLOCK #${transactions[0].block_index}`
         )}
@@ -78,7 +78,7 @@ export default function SRC20TransfersGallery(): JSX.Element {
       {/* ===== LOADING OR CONTENT ===== */}
       {isLoading
         ? (
-          <div class="w-full grid grid-cols-4 mobileMd:grid-cols-4 mobileLg:grid-cols-6 tablet:grid-cols-4 desktop:grid-cols-4 gap-5">
+          <div class="w-full grid grid-cols-4 mobile-lg:grid-cols-4 tablet-sm:grid-cols-6 desktop-sm:grid-cols-4 desktop-xl:grid-cols-4 gap-5">
             {[...Array(5)].map((_, index) => (
               <div
                 key={index}
@@ -101,7 +101,7 @@ export default function SRC20TransfersGallery(): JSX.Element {
         : transactions.length === 0
         ? <EmptyState label="NO RECENT TRANSFERS FOUND" icon="src20Tokens" />
         : (
-          <div class="w-full grid grid-cols-4 mobileMd:grid-cols-4 mobileLg:grid-cols-6 tablet:grid-cols-4 desktop:grid-cols-4 gap-6">
+          <div class="w-full grid grid-cols-4 mobile-lg:grid-cols-4 tablet-sm:grid-cols-6 desktop-sm:grid-cols-4 desktop-xl:grid-cols-4 gap-6">
             {transactions.map((stamp, index) => (
               <StampCard
                 key={index}

@@ -105,7 +105,7 @@ export const ExplorerHeader = (
           <div class={containerIcon}>
             <ViewButton viewMode={viewMode} />
           </div>
-          <div class={`${containerIcon} gap-1.5 tablet:gap-1`}>
+          <div class={`${containerIcon} gap-1.5 desktop-sm:gap-1`}>
             <FilterButton
               count={activeFilterCount}
               open={isOpen}

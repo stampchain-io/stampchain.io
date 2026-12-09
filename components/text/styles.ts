@@ -50,9 +50,9 @@ export const navSublinkActiveMobile =
 
 // Footer - transparent text - used with the navLinkFooterOverlay class
 export const navLinkFooter =
-  `font-normal text-[0.8125rem] tablet:text-xs uppercase hover:text-color-hover tracking-tight ${transitionColors} cursor-pointer ${select}`;
+  `font-normal text-[0.8125rem] desktop-sm:text-xs uppercase hover:text-color-hover tracking-tight ${transitionColors} cursor-pointer ${select}`;
 export const navLinkFooterOverlay =
-  `bg-gradient-to-b tablet:bg-gradient-to-r from-color-neutral-400 via-color-neutral-400 to-color-neutral-500 text-transparent bg-clip-text`;
+  `bg-gradient-to-b desktop-sm:bg-gradient-to-r from-color-neutral-400 via-color-neutral-400 to-color-neutral-500 text-transparent bg-clip-text`;
 
 /* ======================================================================== */
 
@@ -108,7 +108,8 @@ export const labelSm = `${labelFont} text-sm ${select}`;
 export const label = `${labelFont} text-base ${select}`;
 export const labelLg = `${labelFont} text-lg ${select}`;
 export const labelXl = `${labelFont} text-xl ${select}`;
-export const labelXsR = `${labelFont} text-xs tablet:text-[0.625rem] ${select}`; // used for the filter file type labels
+export const labelXsR =
+  `${labelFont} text-xs desktop-sm:text-[0.625rem] ${select}`; // used for the filter file type labels
 export const labelSmPrimary =
   `font-light text-sm text-color-primary-400 tracking-wide mb-0.5 ${select}`;
 
@@ -197,7 +198,7 @@ export const toggleSymbol =
 
 /* ===== CARD TEXT STYLES ===== */
 // Standard card styles
-export const cardStampNumber = `font-extrabold text-base min-[420px]:text-lg
+export const cardStampNumber = `font-extrabold text-base mobile-sm:text-lg
    text-color-neutral-200 group-hover:text-color-hover
    tracking-wide ${truncate} ${select}`;
 export const cardRowStampNumber = `font-extrabold text-sm
@@ -216,10 +217,10 @@ export const cardEyebrowNeutral =
   `font-bold text-[0.625rem] text-color-neutral-600 tracking-wider ${select}`;
 // Compact card variant styles
 export const cardStampNumberCompact =
-  `font-extrabold text-sm min-[420px]:text-base
+  `font-extrabold text-sm mobile-sm:text-base
   text-color-neutral-200 group-hover:text-color-hover
   tracking-wide truncate ${select} max-w-full`;
-export const cardPriceCompact = `font-medium text-[0.625rem] mobileLg:text-xs
+export const cardPriceCompact = `font-medium text-[0.625rem] tablet-sm:text-xs
    text-color-secondary-400 text-nowrap ${select}`;
 
 /* ===== UNCATEGORIZED STYLES ===== */

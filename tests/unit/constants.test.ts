@@ -29,23 +29,28 @@ import {
 import { assert, assertEquals } from "@std/assert";
 
 Deno.test("constants - breakpoints", () => {
-  assertEquals(BREAKPOINTS.desktop, 1440, "Desktop breakpoint");
-  assertEquals(BREAKPOINTS.tablet, 1024, "Tablet breakpoint");
-  assertEquals(BREAKPOINTS.mobileLg, 768, "Mobile large breakpoint");
-  assertEquals(BREAKPOINTS.mobileMd, 568, "Mobile medium breakpoint");
-  assertEquals(BREAKPOINTS.mobileSm, 360, "Mobile small breakpoint");
+  assertEquals(BREAKPOINTS.desktopXl, 1440, "desktop-xl");
+  assertEquals(BREAKPOINTS.desktopLg, 1280, "desktop-lg");
+  assertEquals(BREAKPOINTS.desktopMd, 1080, "desktop-md");
+  assertEquals(BREAKPOINTS.desktopSm, 1024, "desktop-sm");
+  assertEquals(BREAKPOINTS.tabletLg, 940, "tablet-lg");
+  assertEquals(BREAKPOINTS.tabletMd, 880, "tablet-md");
+  assertEquals(BREAKPOINTS.tabletSm, 768, "tablet-sm");
+  assertEquals(BREAKPOINTS.mobileLg, 568, "mobile-lg");
+  assertEquals(BREAKPOINTS.mobileMd, 520, "mobile-md");
+  assertEquals(BREAKPOINTS.mobileSm, 420, "mobile-sm");
+  assertEquals(BREAKPOINTS.mobileXs, 360, "mobile-xs, JS only");
 
-  // Verify breakpoints are in descending order
-  assert(BREAKPOINTS.desktop > BREAKPOINTS.tablet, "Desktop > Tablet");
-  assert(BREAKPOINTS.tablet > BREAKPOINTS.mobileLg, "Tablet > Mobile Large");
-  assert(
-    BREAKPOINTS.mobileLg > BREAKPOINTS.mobileMd,
-    "Mobile Large > Mobile Medium",
-  );
-  assert(
-    BREAKPOINTS.mobileMd > BREAKPOINTS.mobileSm,
-    "Mobile Medium > Mobile Small",
-  );
+  assert(BREAKPOINTS.desktopXl > BREAKPOINTS.desktopLg);
+  assert(BREAKPOINTS.desktopLg > BREAKPOINTS.desktopMd);
+  assert(BREAKPOINTS.desktopMd > BREAKPOINTS.desktopSm);
+  assert(BREAKPOINTS.desktopSm > BREAKPOINTS.tabletLg);
+  assert(BREAKPOINTS.tabletLg > BREAKPOINTS.tabletMd);
+  assert(BREAKPOINTS.tabletMd > BREAKPOINTS.tabletSm);
+  assert(BREAKPOINTS.tabletSm > BREAKPOINTS.mobileLg);
+  assert(BREAKPOINTS.mobileLg > BREAKPOINTS.mobileMd);
+  assert(BREAKPOINTS.mobileMd > BREAKPOINTS.mobileSm);
+  assert(BREAKPOINTS.mobileSm > BREAKPOINTS.mobileXs);
 });
 
 Deno.test("constants - table names", () => {

@@ -875,8 +875,8 @@ export function StampInfo(
                 <span
                   className={`font-normal text-sm text-color-neutral-200 link-neutral-200 group-hover:text-color-hover ${transitionColors}`}
                 >
-                  <span className="min-[420px]:hidden">{creatorDisplaySm}</span>
-                  <span className="hidden min-[420px]:inline">
+                  <span className="mobile-sm:hidden">{creatorDisplaySm}</span>
+                  <span className="hidden mobile-sm:inline">
                     {creatorDisplay}
                   </span>
                 </span>
@@ -1000,15 +1000,15 @@ export function StampInfo(
             )}
           </div>
 
-          <div className="flex flex-col mobileMd:flex-row mobileMd:justify-between mobileMd:items-end gap-3 mt-auto -mb-1.5">
+          <div className="flex flex-col mobile-lg:flex-row mobile-lg:justify-between mobile-lg:items-end gap-3 mt-auto -mb-1.5">
             {(dispensers?.length > 0 || !!lowestPriceDispenser)
               ? (
                 <>
-                  <hr className="w-full mt-12 mb-0.5 border-color-neutral-800 border-t-1 mobileMd:hidden" />
+                  <hr className="w-full mt-12 mb-0.5 border-color-neutral-800 border-t-1 mobile-lg:hidden" />
                   <div
-                    className={`flex flex-col w-full mobileMd:w-[310px] mobileMd:shrink-0 mobileMd:mt-16 tablet:mt-16 gap-1`}
+                    className={`flex flex-col w-full mobile-lg:w-[310px] mobile-lg:shrink-0 mobile-lg:mt-16 desktop-sm:mt-16 gap-1`}
                   >
-                    <div className="flex justify-between mobileMd:flex-wrap w-full gap-5">
+                    <div className="flex justify-between mobile-lg:flex-wrap w-full gap-5">
                       <StatItem
                         label="FILE TYPE"
                         value={fileTypeValue}
@@ -1027,7 +1027,7 @@ export function StampInfo(
                       />
                     </div>
 
-                    <div className="flex justify-between mobileMd:flex-wrap w-full gap-5 mt-2">
+                    <div className="flex justify-between mobile-lg:flex-wrap w-full gap-5 mt-2">
                       <StatItem
                         label="CREATED"
                         value={createdDate}
@@ -1043,9 +1043,9 @@ export function StampInfo(
                 </>
               )
               : (
-                <div className="flex flex-col w-full mt-16 tablet:mt-0 gap-1">
+                <div className="flex flex-col w-full mt-16 desktop-sm:mt-0 gap-1">
                   <hr className="w-full mb-3 border-color-neutral-800 border-t-1" />
-                  <div className="flex flex-col gap-1 mobileMd:hidden min-[940px]:flex min-[940px]:flex-col tablet:hidden">
+                  <div className="flex flex-col gap-1 mobile-lg:hidden tablet-lg:flex tablet-lg:flex-col desktop-sm:hidden">
                     <div className="flex justify-between w-full gap-5">
                       <StatItem
                         label="FILE TYPE"
@@ -1079,7 +1079,7 @@ export function StampInfo(
                     </div>
                   </div>
 
-                  <div className="hidden mobileMd:flex min-[940px]:hidden tablet:flex justify-between w-full gap-5">
+                  <div className="hidden mobile-lg:flex tablet-lg:hidden desktop-sm:flex justify-between w-full gap-5">
                     <StatItem
                       label="FILE TYPE"
                       value={fileTypeValue}
@@ -1113,11 +1113,11 @@ export function StampInfo(
 
             {(dispensers?.length > 0 || !!lowestPriceDispenser)
               ? (
-                <div className="flex flex-col w-full mobileMd:min-w-0 mobileMd:flex-1">
-                  <hr className="w-full mt-0.5 mb-12 border-color-neutral-800 border-t-1 mobileMd:hidden" />
-                  <div className="flex flex-row mobileMd:flex-col justify-between mobileMd:justify-end items-end gap-3 min-w-0">
+                <div className="flex flex-col w-full mobile-lg:min-w-0 mobile-lg:flex-1">
+                  <hr className="w-full mt-0.5 mb-12 border-color-neutral-800 border-t-1 mobile-lg:hidden" />
+                  <div className="flex flex-row mobile-lg:flex-col justify-between mobile-lg:justify-end items-end gap-3 min-w-0">
                     <div
-                      className={`flex flex-col items-start tablet:items-end w-fit px-3 py-2.5 ${container3}`}
+                      className={`flex flex-col items-start desktop-sm:items-end w-fit px-3 py-2.5 ${container3}`}
                     >
                       <StatPrice
                         priceBTC={formatBTCAmount(

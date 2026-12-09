@@ -44,15 +44,15 @@ export function StampGalleryHome({
     viewAllLink: "/explorer?section=stamps",
     gridClass: `
       grid w-full gap-3
-      grid-cols-2 min-[420px]:grid-cols-3 mobileMd:grid-cols-4 mobileLg:grid-cols-5 tablet:grid-cols-6 desktop:grid-cols-7
+      grid-cols-2 mobile-sm:grid-cols-3 mobile-lg:grid-cols-4 tablet-sm:grid-cols-5 desktop-sm:grid-cols-6 desktop-xl:grid-cols-7
       auto-rows-fr
     `,
     displayCounts: {
-      mobileSm: 6,
-      mobileMd: 8,
-      mobileLg: 10,
-      tablet: 12,
-      desktop: 14,
+      mobileXs: 6,
+      mobileLg: 8,
+      tabletSm: 10,
+      desktopSm: 12,
+      desktopXl: 14,
     },
   };
 
@@ -60,7 +60,7 @@ export function StampGalleryHome({
   return (
     <div class="
         flex flex-col max-w-desktop w-full mx-auto
-        gap-12 mobileLg:gap-24 desktop:gap-36
+        gap-12 tablet-sm:gap-24 desktop-xl:gap-36
       ">
       {/* ===== STAMPS SECTION ===== */}
       <div class={`${containerBackground} ${containerGap}`}>

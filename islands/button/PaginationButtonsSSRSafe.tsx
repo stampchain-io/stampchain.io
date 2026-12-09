@@ -29,9 +29,9 @@ export const PaginationButtonsSSRSafe = ({
   ${container2} ${container2Hover}
   !rounded-full !backdrop-blur-md`;
   const navArrow = `${navBase} group
-  w-10 h-10 tablet:w-9 tablet:h-9`;
+  w-10 h-10 desktop-sm:w-9 desktop-sm:h-9`;
   const navContent = `${navBase} group
-  h-10 px-[16px] tablet:h-9 tablet:px-[14px]
+  h-10 px-[16px] desktop-sm:h-9 desktop-sm:px-[14px]
   font-light text-sm text-color-neutral-400 hover:text-color-hover
   leading-[16.5px]`;
 
