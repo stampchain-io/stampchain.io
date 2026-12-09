@@ -47,7 +47,7 @@ export default function StampGallery({
 
   const resolvedSwiperBreakpoints = swiperBreakpoints || {
     360: { slidesPerView: 3 }, // mobileXs
-    568: { slidesPerView: 4 }, // mobileLg
+    580: { slidesPerView: 4 }, // mobileLg
     768: { slidesPerView: 5 }, // tabletSm
     1024: { slidesPerView: 6 }, // desktopSm
     1440: { slidesPerView: 8 }, // desktopXl

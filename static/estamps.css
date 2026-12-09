@@ -288,8 +288,8 @@ html[data-chain="ecx"] .estamps-hero__note {
   }
 }
 
-/* Below mobile-lg (568): each banner fact gets its own line, no separators. */
-@media (max-width: 567px) {
+/* Below mobile-lg (580): each banner fact gets its own line, no separators. */
+@media (max-width: 579px) {
   html[data-chain="ecx"] .estamps-banner__group {
     width: 100%;
   }

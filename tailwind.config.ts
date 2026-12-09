@@ -14,7 +14,7 @@ export default {
     screens: {
       "mobile-sm": "420px",
       "mobile-md": "520px",
-      "mobile-lg": "568px",
+      "mobile-lg": "580px",
       "tablet-sm": "768px",
       "tablet-md": "880px",
       "tablet-lg": "940px",
