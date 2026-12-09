@@ -10,8 +10,6 @@ export default {
   theme: {
     extend: {
       screens: {
-        "mobileSm": "360px", // Custom
-        // "mobile-568": " // UNUSED - USE mobileSm
         "mobileMd": "568px", // Custom
         "mobileLg": "768px", // Custom
         "tablet": "1024px", // Same as Tailwind's 'lg' (1024px)
@@ -189,6 +187,7 @@ export default {
         "9.5": "38px",
         "17": "68px",
         "18": "72px",
+        "30": "120px",
 
         // PAGE SHELL - horizontal gutter and vertical padding from screen edges to header, footer and horisontal gutter for body containers
         "shell-mobile": "12px", // updated breakpoint naming convention
