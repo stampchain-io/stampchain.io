@@ -1,15 +1,6 @@
 /* ===== STAMP INFO COMPONENT ===== */
-import { stampTitle } from "$lib/utils/chain/brand.ts";
-import { ExplorerLink } from "$components/layout/ExplorerLink.tsx";
-import {
-  clientEstampNumber,
-  getClientChain,
-  getClientChainId,
-  stampNumberText,
-  stampPrefix,
-  txExplorerUrl,
-} from "$lib/utils/chain/clientChain.ts";
 import { Button } from "$button";
+import { ExplorerLink } from "$components/layout/ExplorerLink.tsx";
 import { Icon, UserProfileIcon } from "$icon";
 import { openStampBuyTool } from "$islands/modal/tool/StampBuyTool.tsx";
 import {
@@ -24,6 +15,15 @@ import {
 } from "$layout";
 import type { Src101Detail } from "$lib/types/src101.d.ts";
 import type { StampRow } from "$lib/types/stamp.d.ts";
+import { stampTitle } from "$lib/utils/chain/brand.ts";
+import {
+  clientEstampNumber,
+  getClientChain,
+  getClientChainId,
+  stampNumberText,
+  stampPrefix,
+  txExplorerUrl,
+} from "$lib/utils/chain/clientChain.ts";
 import { formatEditionCount } from "$lib/utils/ui/formatting/formatEditionCount.ts";
 import {
   abbreviateAddress,
@@ -1045,7 +1045,7 @@ export function StampInfo(
               : (
                 <div className="flex flex-col w-full mt-16 tablet:mt-0 gap-1">
                   <hr className="w-full mb-3 border-color-neutral-800 border-t-1" />
-                  <div className="flex flex-col gap-1 mobileMd:hidden min-[900px]:flex min-[900px]:flex-col tablet:hidden">
+                  <div className="flex flex-col gap-1 mobileMd:hidden min-[940px]:flex min-[940px]:flex-col tablet:hidden">
                     <div className="flex justify-between w-full gap-5">
                       <StatItem
                         label="FILE TYPE"
@@ -1079,7 +1079,7 @@ export function StampInfo(
                     </div>
                   </div>
 
-                  <div className="hidden mobileMd:flex min-[900px]:hidden tablet:flex justify-between w-full gap-5">
+                  <div className="hidden mobileMd:flex min-[940px]:hidden tablet:flex justify-between w-full gap-5">
                     <StatItem
                       label="FILE TYPE"
                       value={fileTypeValue}

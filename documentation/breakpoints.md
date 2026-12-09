@@ -12,15 +12,14 @@ Sorted by the width where the style starts. Two names on one row are the same pi
 
 | Min-width | App name | Default Tailwind name | Source |
 | --- | --- | --- | --- |
-| 360px | `mobileSm` | | Custom screen |
+| 360px | | | JavaScript only (`BREAKPOINTS.mobileSm`, display counts, Swiper). Not a Tailwind screen. |
 | 420px | | | Arbitrary `min-[420px]:` |
 | 480px | | | Arbitrary `min-[480px]:` |
 | 520px | | | Arbitrary `min-[520px]:` |
 | 568px | `mobileMd` | | Custom screen |
-| 640px | | `sm` | Tailwind default |
+| 640px | | | Arbitrary `min-[640px]:`. Default `sm:` is unused. |
 | 768px | `mobileLg` | `md` | Custom screen and Tailwind default |
 | 880px | | | Arbitrary `min-[880px]:` |
-| 900px | | | Arbitrary `min-[900px]:` |
 | 940px | | | Arbitrary `min-[940px]:` |
 | 1024px | `tablet` | `lg` | Custom screen and Tailwind default |
 | 1080px | | | Arbitrary `min-[1080px]:` |
@@ -39,15 +38,12 @@ Defined under `theme.extend.screens`:
 
 | Prefix | Min-width | Matches | Class uses |
 | --- | --- | --- | --- |
-| `mobileSm:` | 360px | | Stamp detail grid and the stamp-create grid (`mobileSm:grid-cols-3`). Also a display-count key (`StampGalleryHome`, `StampListings`) and the Swiper default at 360. |
 | `mobileMd:` | 568px | | ~160 utilities across ~40 files. Phone layouts, gallery columns, form rows. |
 | `mobileLg:` | 768px | Tailwind `md` | ~230 utilities across ~55 files. Shell padding switches here (`px-shell-mobile` → `mobileLg:px-shell-tablet`). |
 | `tablet:` | 1024px | Tailwind `lg` | ~400 utilities across ~90 files. Most common prefix. Header treats this width as the desktop nav (`innerWidth >= 1024`). Shell padding switches to `tablet:px-shell-desktop`. |
 | `desktop:` | 1440px | | ~100 utilities across ~20 files. Wide grids and stamp-detail columns. |
 
-`mobile-568` is commented out in the config. Use `mobileSm` (360px) or `mobileMd` (568px).
-
-No `max-mobileSm:`, `max-tablet:`, or other `max-*` screen variants appear in class names. Narrow layouts are written as the base style, with a min-width prefix for the wider layout.
+No `max-*` screen variants appear in class names. Narrow layouts are written as the base style, with a min-width prefix for the wider layout. `mobileSm` is not a screen here. The name still exists in JavaScript at 360px.
 
 ## Default Tailwind names
 
@@ -55,7 +51,7 @@ These are Tailwind’s built-in screens. They were kept because custom screens a
 
 | Prefix | Min-width | Viewport classes in the app |
 | --- | --- | --- |
-| `sm:` | 640px | [`components/indicators/ProgressiveEstimationIndicator.tsx`](../components/indicators/ProgressiveEstimationIndicator.tsx) (`hidden sm:inline` / `sm:hidden`). [`BlockSelector`](../islands/content/blockContent/BlockSelector.tsx) uses `innerWidth >= 640` for address length. |
+| `sm:` | 640px | Unused as a viewport prefix. The same width is `min-[640px]:` in [`ProgressiveEstimationIndicator`](../components/indicators/ProgressiveEstimationIndicator.tsx) and the SRC-20 detail header. [`BlockSelector`](../islands/content/blockContent/BlockSelector.tsx) uses `innerWidth >= 640`. |
 | `md:` | 768px | [`StampGalleryWallet`](../islands/section/gallery/StampGalleryWallet.tsx) (`md:grid-cols-2`) and [`BlockTransactions`](../islands/content/blockContent/BlockTransactions.tsx) (`md:mr-5`). Same pixel as `mobileLg:`. |
 | `lg:` | 1024px | `StampGalleryWallet` only (`lg:grid-cols-3`). Same pixel as `tablet:`. |
 | `xl:` | 1280px | `StampGalleryWallet` only (`xl:grid-cols-4`). Also `min-[1280px]:` on the press kit and the SRC-20 minting table. |
@@ -63,7 +59,7 @@ These are Tailwind’s built-in screens. They were kept because custom screens a
 
 `sm` / `md` / `lg` / `xl` also name **component sizes** (button, icon, sorting, badges, BTC value). Those keys pick a fixed control size. They do not read the viewport. Example: `buttonSize` maps in [`components/button/styles.ts`](../components/button/styles.ts).
 
-Prefer the app names (`mobileLg`, `tablet`, `desktop`) when the pixel matches, so a layout reads as one scale. `sm`, `xl`, and the arbitrary widths below are the steps that have no app name.
+Prefer the app names (`mobileLg`, `tablet`, `desktop`) when the pixel matches, so a layout reads as one scale. `xl` and the arbitrary widths below are the steps that have no app name. `sm:` is unused; 640px is written as `min-[640px]:`.
 
 ## Arbitrary widths
 
@@ -74,10 +70,9 @@ One-off `min-[…px]:` utilities. They are real breakpoints; they are just missi
 | 420px | ~63 | Smallest “a bit wider than 360” step. Extra labels, 320px drawers (header, filter), gallery columns (`StampGalleryHome`), card grids (`CollectionCard`, `LeaderboardCard`, `SRC20Card`, `StampCard`). |
 | 480px | ~32 | Collection card image size, send-tool label, press-kit icons, create-stamp preview height. SRC-20 detail header flips to a row. Toast anchors to the left. Recent-sales Swiper adds a slide. |
 | 520px | ~51 | How-to author row and article headers. Contact CTA reveals another word. SRC-20 header bar. |
-| 640px | 1 class | SRC-20 detail header bar width. Same pixel as `sm`. |
+| 640px | ~7 | SRC-20 detail header bar width. `ProgressiveEstimationIndicator` swaps the short and long status text. `BlockSelector` abbreviates the hash at `innerWidth >= 640`. |
 | 880px | ~6 | Extra grid column on collection and leaderboard cards, between `mobileLg` and `tablet`. SRC-20 header bar. |
-| 900px | ~5 | Stamp detail page splits into two columns (`routes/stamp/[id].tsx`, `StampInfo`) before `tablet`. |
-| 940px | ~15 | Wallet settings form goes back to a row. Media page splits 50/50. |
+| 940px | ~20 | Stamp detail page splits into two columns (`routes/stamp/[id].tsx`, `StampInfo`) before `tablet`. Wallet settings form goes back to a row. Media page splits 50/50. |
 | 1080px | ~6 | Create-stamp canvas height. Press-kit icon size. |
 | 1090px | ~7 | SRC-20 overview and minting tables restore column mins just above `tablet`. |
 | 1280px | ~6 | Press-kit icons and SRC-20 minting compact columns. Same pixel as `xl`. |
@@ -88,9 +83,9 @@ Hand-written queries in static CSS. `max-width` here is the last pixel **include
 
 | Query | Aligns with | File |
 | --- | --- | --- |
-| `max-width: 359px` | Below `mobileSm` | `static/estamps.css` |
-| `max-width: 360px` | Through `mobileSm` | `static/carousel.css` (slide width) |
-| `min-width: 361px` and `max-width: 768px` | After `mobileSm`, through `mobileLg` | `static/carousel.css` |
+| `max-width: 359px` | Below 360px | `static/estamps.css` |
+| `max-width: 360px` | Through 360px | `static/carousel.css` (slide width) |
+| `min-width: 361px` and `max-width: 768px` | From 361px through `mobileLg` | `static/carousel.css` |
 | `max-width: 567px` | Below `mobileMd` (568) | `static/estamps.css`, `static/carousel.css` |
 | `max-width: 767px` | Below `mobileLg` / `md` | `static/carousel.css` |
 | `max-width: 768px` | Through `mobileLg` / `md` | `static/styles.css` (scrollbar). Also a dashboard script. |

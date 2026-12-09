@@ -687,7 +687,7 @@ color-hover            // #E879F9 (DEFAULT, primary-400)
 
 The layout system integrates with the global style system through:
 
-- **Consistent breakpoints**: mobileSm, mobileMd, mobileLg, tablet, desktop
+- **Consistent breakpoints**: mobileMd, mobileLg, tablet, desktop. `mobileSm` (360px) is a JavaScript name only.
 - **Container layer variants**: container0 (overlay), container1 (base), container2 / container2Hover (L2)
 - **Shadow system**: standard, L2, and glow effects
 - **Transition utilities**: colors, transform, and all with consistent durations
@@ -722,7 +722,7 @@ Rendered with compiled CSS
 ```
 
 ### Responsive Breakpoints
-Custom screens in `tailwind.config.ts` (`theme.extend.screens`): `mobileSm` 360, `mobileMd` 568, `mobileLg` 768, `tablet` 1024, `desktop` 1440. Tailwind’s default `sm` / `md` / `lg` / `xl` / `2xl` stay in effect. Full scale, arbitrary widths, and CSS/JS mirrors: [documentation/breakpoints.md](../../documentation/breakpoints.md).
+Custom screens in `tailwind.config.ts` (`theme.extend.screens`): `mobileMd` 568, `mobileLg` 768, `tablet` 1024, `desktop` 1440. Tailwind’s default `sm` / `md` / `lg` / `xl` / `2xl` stay in effect. `mobileSm` (360px) lives in JavaScript only. Full scale, arbitrary widths, and CSS/JS mirrors: [documentation/breakpoints.md](../../documentation/breakpoints.md).
 
 ## Performance Considerations
 

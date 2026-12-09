@@ -190,7 +190,7 @@ export function SRC20DetailHeader({
     <div
       class={`flex flex-col-reverse min-[480px]:flex-row items-center gap-1 min-[480px]:gap-3`}
     >
-      <div class="w-24 min-[420px]:w-[160px] min-[480px]:w-[50px] min-[520px]:w-[90px] mobileMd:w-36 min-[640px]:w-40 mobileLg:w-20 min-[880px]:w-40 tablet:w-60 h-2 tablet:h-1.5 rounded-full bg-color-neutral-800 overflow-hidden">
+      <div class="w-24 min-[420px]:w-[160px] min-[480px]:w-[50px] min-[520px]:w-[90px] mobileMd:w-36 min-[640px]:w-40 mobileLg:w-24 min-[880px]:w-40 tablet:w-60 h-2 tablet:h-1.5 rounded-full bg-color-neutral-800 overflow-hidden">
         <div
           class={`h-full rounded-full bg-gradient-to-r from-color-primary-500 via-color-primary-400 to-color-primary-300 ${transitionAll}`}
           style={{ width: `${Math.min(Math.round(progress), 100)}%` }}
