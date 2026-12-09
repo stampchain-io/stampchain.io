@@ -1549,7 +1549,7 @@ export interface Breakpoints {
   mobileXs: string; // 360px+, JS only
   mobileSm: string; // 420px+
   mobileMd: string; // 520px+
-  mobileLg: string; // 568px+
+  mobileLg: string; // 580px+
   tabletSm: string; // 768px+
   tabletMd: string; // 880px+
   tabletLg: string; // 940px+
@@ -1607,7 +1607,7 @@ export interface Theme {
  */
 export interface DisplayCountBreakpoints {
   mobileXs: number; // 360px+
-  mobileLg?: number; // 568px+
+  mobileLg?: number; // 580px+
   tabletSm: number; // 768px+
   desktopSm: number; // 1024px+
   desktopXl: number; // 1440px+

@@ -108,7 +108,7 @@ export function StampSalesGallery({
     swiperSlidesPerView: 2,
     swiperBreakpoints: {
       480: { slidesPerView: 3 }, // arbitrary; no named screen
-      568: { slidesPerView: 4 }, // mobileLg
+      580: { slidesPerView: 4 }, // mobileLg
       820: { slidesPerView: 5 }, // arbitrary; no named screen
       1024: { slidesPerView: 6 }, // desktopSm
       1440: { slidesPerView: 8 }, // desktopXl

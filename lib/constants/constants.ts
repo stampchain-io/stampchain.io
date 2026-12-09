@@ -11,7 +11,7 @@ export const BREAKPOINTS = {
   tabletLg: 940,
   tabletMd: 880,
   tabletSm: 768,
-  mobileLg: 568,
+  mobileLg: 580,
   mobileMd: 520,
   mobileSm: 420,
   mobileXs: 360,
