@@ -1,21 +1,17 @@
 /* ===== STAMP DETAIL PAGE ===== */
 /*@baba-365+390*/
 
-import { stampTitle } from "$lib/utils/chain/brand.ts";
-import { estampPagePath } from "$lib/utils/chain/ecxView.ts";
-import {
-  getChainId,
-  getEcxFirstStamp,
-} from "$server/services/chain/chainProfile.ts";
 import { StampImage, StampInfo } from "$content";
 import { Head } from "$fresh/runtime.ts";
 import { Handlers } from "$fresh/server.ts";
 import { body, containerBackground, containerGap } from "$layout";
+import { WebResponseUtil } from "$lib/utils/api/responses/webResponseUtil.ts";
+import { stampTitle } from "$lib/utils/chain/brand.ts";
+import { estampPagePath } from "$lib/utils/chain/ecxView.ts";
 import {
   DATA_PLACEHOLDER_DEV,
   DATA_PLACEHOLDER_PROD_STAMP_DETAIL_PAGE,
 } from "$lib/utils/dataPlaceholderProd.ts";
-import { WebResponseUtil } from "$lib/utils/api/responses/webResponseUtil.ts";
 import { ErrorHandlingUtils } from "$lib/utils/errorHandling.ts";
 import { generateStampJsonLd } from "$lib/utils/jsonLd.ts";
 import { logger, LogNamespace } from "$lib/utils/logger.ts";
@@ -24,6 +20,10 @@ import { serverConfig } from "$server/config/config.ts";
 import { StampController } from "$server/controller/stampController.ts";
 import { CollectionRepository } from "$server/database/collectionRepository.ts";
 import { getPreviewUrl } from "$server/services/aws/previewStorageService.ts";
+import {
+  getChainId,
+  getEcxFirstStamp,
+} from "$server/services/chain/chainProfile.ts";
 import { CounterpartyDispenserService } from "$server/services/counterpartyApiService.ts";
 import { RouteType } from "$server/services/infrastructure/cacheService.ts";
 import { DetailsTableBase } from "$table";
@@ -346,7 +346,6 @@ export default function StampDetailPage(props: StampDetailPageProps) {
       gap-3
       mobileMd:gap-6
       grid-cols-3
-      mobileSm:grid-cols-3
       mobileMd:grid-cols-4
       mobileLg:grid-cols-5
       tablet:grid-cols-6
@@ -449,9 +448,9 @@ export default function StampDetailPage(props: StampDetailPageProps) {
       <div class={`${body} ${containerGap}`}>
         <div class={containerBackground}>
           <div
-            class={`grid grid-cols-1 min-[900px]:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] tablet:grid-cols-[minmax(0,33fr)_minmax(0,67fr)] desktop:grid-cols-[minmax(0,26fr)_minmax(0,74fr)] gap-x-7.5`}
+            class={`grid grid-cols-1 min-[940px]:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] tablet:grid-cols-[minmax(0,33fr)_minmax(0,67fr)] desktop:grid-cols-[minmax(0,26fr)_minmax(0,74fr)] gap-x-7.5`}
           >
-            <div class="min-w-0 mb-5 min-[900px]:mb-0">
+            <div class="min-w-0 mb-5 min-[940px]:mb-0">
               {stamp &&
                 (
                   <StampImage
