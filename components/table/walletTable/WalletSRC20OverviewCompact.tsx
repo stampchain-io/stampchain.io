@@ -50,7 +50,7 @@ const HEADERS = ["TOKEN", "PRICE", "CHANGE", "BALANCE", "VALUE"];
 // visually "last" column at that breakpoint, so it picks up the rounded
 // right edge/border/alignment VALUE would otherwise own.
 const cellBalanceCompact =
-  `${cellCenterL2Card} tablet:rounded-r-2xl tablet:border-r-[1px] tablet:!pr-3 tablet:text-right`;
+  `${cellCenterL2Card} desktop-sm:rounded-r-2xl desktop-sm:border-r-[1px] desktop-sm:!pr-3 desktop-sm:text-right`;
 
 /* ===== ROW COMPONENT ===== */
 interface WalletSRC20OverviewRowCompactProps {
@@ -187,7 +187,7 @@ export function WalletSRC20OverviewRowCompact(
        * column styling at that breakpoint (see cellBalanceCompact). */
           }
           <td
-            class={`${cellRightL2Card} text-color-neutral-200 pr-3 tablet:hidden`}
+            class={`${cellRightL2Card} text-color-neutral-200 pr-3 desktop-sm:hidden`}
           >
             {value > 0
               ? formatValueBtc(value)
@@ -209,7 +209,7 @@ export function WalletSRC20OverviewTableCompact(
 ) {
   const headers = withoutMarketColumns(HEADERS, HEADERS);
   return (
-    <div class="overflow-x-auto tablet:overflow-x-visible scrollbar-hide -my-3">
+    <div class="overflow-x-auto desktop-sm:overflow-x-visible scrollbar-hide -my-3">
       <table
         class={`w-full border-separate border-spacing-y-3 ${textXs}`}
       >
@@ -217,12 +217,12 @@ export function WalletSRC20OverviewTableCompact(
           {colGroup(withoutMarketColumns([
             {
               width:
-                "min-w-[140px] max-w-[150px] w-auto sticky left-0 mobileLg:static",
+                "min-w-[140px] max-w-[150px] w-auto sticky left-0 tablet-sm:static",
             }, // TOKEN (image + ticker)
             { width: "min-w-[90px] w-auto" }, // PRICE
             { width: "min-w-[90px] w-auto" }, // CHANGE
             { width: "min-w-[90px] w-auto" }, // BALANCE
-            { width: "min-w-[90px] w-auto tablet:hidden" }, // VALUE
+            { width: "min-w-[90px] w-auto desktop-sm:hidden" }, // VALUE
           ], HEADERS)).map((col) => (
             <col
               key={col.key}
@@ -237,7 +237,7 @@ export function WalletSRC20OverviewTableCompact(
               const isLast = i === headers.length - 1;
               const isBalance = header === "BALANCE";
               const rowClass = header === "VALUE"
-                ? `${cellRightL2Card} tablet:hidden`
+                ? `${cellRightL2Card} desktop-sm:hidden`
                 : isBalance
                 ? (isLast ? cellRightL2Card : cellBalanceCompact)
                 : isFirst

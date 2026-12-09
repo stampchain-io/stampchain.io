@@ -65,14 +65,14 @@ export function ProgressiveEstimationIndicator({
             </div>
 
             {/* Current phase text */}
-            <span className="hidden min-[420px]:inline mt-[1px] ml-2 font-norma1 text-[8px] text-color-primary-500 tracking-wider">
+            <span className="hidden mobile-sm:inline mt-[1px] ml-2 font-norma1 text-[8px] text-color-primary-500 tracking-wider">
               {currentPhase === "instant" && "ROUGH"}
               {currentPhase === "smart" && "SMART"}
               {currentPhase === "exact" && "EXACT"}
             </span>
 
             {/* Mobile-only emoji */}
-            <span className="inline min-[420px]:hidden">
+            <span className="inline mobile-sm:hidden">
               {currentPhase === "instant" && ""}
               {currentPhase === "smart" && ""}
               {currentPhase === "exact" && ""}

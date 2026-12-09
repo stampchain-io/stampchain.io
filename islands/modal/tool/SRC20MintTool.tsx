@@ -77,10 +77,10 @@ const MintProgress = (
       </div>
       {/* Progress bar */}
       <div
-        class={`relative w-full h-2 tablet:h-1.5 rounded-full bg-color-neutral-800`}
+        class={`relative w-full h-2 desktop-sm:h-1.5 rounded-full bg-color-neutral-800`}
       >
         <div
-          class="absolute top-[0px] left-[0px] right-[0px] h-2 tablet:h-1.5 bg-gradient-to-r from-color-primary-500 via-color-primary-400 to-color-primary-300 rounded-full"
+          class="absolute top-[0px] left-[0px] right-[0px] h-2 desktop-sm:h-1.5 bg-gradient-to-r from-color-primary-500 via-color-primary-400 to-color-primary-300 rounded-full"
           style={{ width: progressWidth }}
         />
       </div>

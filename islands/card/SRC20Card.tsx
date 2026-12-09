@@ -164,14 +164,14 @@ export function SRC20Card(
         <>
           {/* Price */}
           <div
-            class={`hidden min-[420px]:flex ${cardFileType} text-right shrink-0`}
+            class={`hidden mobile-sm:flex ${cardFileType} text-right shrink-0`}
           >
             {formatPriceSats(priceBtc)}
           </div>
 
           {/* Change (24H) */}
           <div
-            class={`hidden mobileMd:flex tablet:hidden ${cardFileType} text-right shrink-0 ${
+            class={`hidden mobile-lg:flex desktop-sm:hidden ${cardFileType} text-right shrink-0 ${
               change24h == null
                 ? valueNeutral
                 : change24h > 0
@@ -196,7 +196,7 @@ export function SRC20Card(
       {showMarketData() && (
         <>
           {/* Value */}
-          <div class={`hidden mobileMd:flex ${cardPrice} text-right shrink-0`}>
+          <div class={`hidden mobile-lg:flex ${cardPrice} text-right shrink-0`}>
             {formatValueBtc(valueBtc)}
           </div>
         </>
@@ -228,7 +228,7 @@ export function SRC20Card(
         <div
           class={`${cardCreator} !font-bold uppercase`}
         >
-          <span class="hidden min-[420px]:inline-block font-light pr-0.5">
+          <span class="hidden mobile-sm:inline-block font-light pr-0.5">
             $
           </span>
           {tick}
@@ -293,13 +293,13 @@ export function SRC20Card(
           </span>
         </UserProfileIcon>
         <div
-          class={`hidden min-[420px]:flex ${cardEyebrowNeutral} py-0`}
+          class={`hidden mobile-sm:flex ${cardEyebrowNeutral} py-0`}
         >
           TO
         </div>
         <UserProfileIcon
           className="w-3.5 h-3.5 stroke-[2] stroke-color-neutral-400 shrink-0"
-          wrapperClassName="hidden min-[420px]:flex"
+          wrapperClassName="hidden mobile-sm:flex"
         >
           <span class={cardFileSize}>
             {src20.destination_name ??
@@ -401,7 +401,7 @@ export function SRC20Card(
 
           {/* Mint progress */}
           {progress !== null && (
-            <div class="hidden min-[420px]:flex flex-col w-full">
+            <div class="hidden mobile-sm:flex flex-col w-full">
               <div class="w-full h-1 rounded-full bg-color-neutral-800 overflow-hidden">
                 <div
                   class={`h-full rounded-full bg-gradient-to-r from-color-primary-500 via-color-primary-400 to-color-primary-300 ${transitionAll}`}
@@ -466,7 +466,7 @@ export function SRC20Card(
             <div
               class={`${cardCreator} !font-bold uppercase`}
             >
-              <span class="hidden min-[420px]:inline-block font-light pr-0.5">
+              <span class="hidden mobile-sm:inline-block font-light pr-0.5">
                 $
               </span>
               {tick}
@@ -552,7 +552,7 @@ export function SRC20Card(
           <div
             class={`${cardCreator} !font-bold uppercase`}
           >
-            <span class="hidden min-[420px]:inline-block font-light pr-0.5">
+            <span class="hidden mobile-sm:inline-block font-light pr-0.5">
               $
             </span>
             {tick}
@@ -634,7 +634,7 @@ export function SRC20Card(
         <div
           class={`${cardCreator} !font-bold uppercase`}
         >
-          <span class="hidden min-[420px]:inline-block font-light pr-0.5">
+          <span class="hidden mobile-sm:inline-block font-light pr-0.5">
             $
           </span>
           {tick}

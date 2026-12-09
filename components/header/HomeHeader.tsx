@@ -15,7 +15,7 @@ function TitleText({
       class={`
         font-montserrat
         bg-clip-text text-transparent
-        whitespace-normal mobileLg:whitespace-nowrap inline-block
+        whitespace-normal tablet-sm:whitespace-nowrap inline-block
         ${className}
       `}
       style="filter: drop-shadow(0.05em 0.05em 0.05em rgba(0, 0, 0, 0.75));"
@@ -72,8 +72,8 @@ export function HomeHeader(
       class={`
         relative overflow-hidden
         flex flex-col items-center justify-center
-        ${containerBackground} h-[420px] tablet:h-[520px]
-        gap-1.5 mobileMd:gap-3 mobileLg:gap-[18px]
+        ${containerBackground} h-[420px] desktop-sm:h-[520px]
+        gap-1.5 mobile-lg:gap-3 tablet-sm:gap-[18px]
       `}
     >
       {/* ===== BACKGROUND IMAGE with dark overlay gradient (top -> bottom) ===== */}

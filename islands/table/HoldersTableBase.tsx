@@ -94,7 +94,7 @@ const HoldersTableBase = (
         class="min-h-[72px] max-h-[296px] w-full scrollbar-background-layer1"
         onScroll={handleScroll}
       >
-        <div class="overflow-x-auto overflow-y-clip tablet:overflow-x-clip flow-root scrollbar-hide">
+        <div class="overflow-x-auto overflow-y-clip desktop-sm:overflow-x-clip flow-root scrollbar-hide">
           <table
             class={`w-full -my-2 border-separate border-spacing-y-2 ${textXs}`}
           >
@@ -184,10 +184,10 @@ const HoldersTableBase = (
                         href={`/wallet/${holder.address}`}
                         className="link-neutral-200"
                       >
-                        <span class="mobileLg:hidden">
+                        <span class="tablet-sm:hidden">
                           {abbreviateAddress(holder.address, 8)}
                         </span>
-                        <span class="hidden mobileLg:inline">
+                        <span class="hidden tablet-sm:inline">
                           {holder.address}
                         </span>
                       </a>

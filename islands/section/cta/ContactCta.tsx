@@ -46,9 +46,9 @@ const ContactCta = () => {
           </h5>
         </div>
         {/* ===== CONTENT SECTION ===== */}
-        <div class={`flex flex-col mobileLg:flex-row ${containerGap}`}>
+        <div class={`flex flex-col tablet-sm:flex-row ${containerGap}`}>
           {/* ===== DESCRIPTION TEXT ===== */}
-          <div class="w-full mobileLg:w-full">
+          <div class="w-full tablet-sm:w-full">
             <p class={textLg}>
               Reach out if you have any questions about stamps, our tooling and
               services.
@@ -73,7 +73,7 @@ const ContactCta = () => {
           </div>
 
           {/* ===== CONTACT FORM ===== */}
-          <div class="hidden w-full mobileLg:w-1/2 pt-3 mobileLg:pt-0">
+          <div class="hidden w-full tablet-sm:w-1/2 pt-3 tablet-sm:pt-0">
             <form
               class="flex flex-col gap-6"
               onSubmit={handleSubmit}
@@ -109,7 +109,7 @@ const ContactCta = () => {
                 <textarea
                   value={message}
                   onChange={(e) => setMessage(e.currentTarget.value)}
-                  class="h-[108px] mobileMd:h-[120px] p-3 rounded-2xl bg-color-neutral-800 text-color-neutral-500 placeholder:text-color-neutral-500 placeholder:uppercase placeholder:font-light text-sm mobileLg:text-base font-medium w-full outline-none focus:bg-color-neutral-200"
+                  class="h-[108px] mobile-lg:h-[120px] p-3 rounded-2xl bg-color-neutral-800 text-color-neutral-500 placeholder:text-color-neutral-500 placeholder:uppercase placeholder:font-light text-sm tablet-sm:text-base font-medium w-full outline-none focus:bg-color-neutral-200"
                   placeholder="Message"
                 />
               </div>

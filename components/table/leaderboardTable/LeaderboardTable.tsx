@@ -31,10 +31,10 @@ function WalletName({ entry }: { entry: LeaderboardEntry }) {
   if (entry.creatorName) return <span>{entry.creatorName}</span>;
   return (
     <>
-      <span class="mobileMd:hidden">
+      <span class="mobile-lg:hidden">
         {abbreviateAddress(entry.address, 8)}
       </span>
-      <span class="hidden mobileMd:inline">{entry.address}</span>
+      <span class="hidden mobile-lg:inline">{entry.address}</span>
     </>
   );
 }
@@ -106,7 +106,7 @@ export function LeaderboardTable(
   const columns = showValuation ? COLUMNS : COLUMNS.slice(0, 3);
 
   return (
-    <div class="overflow-x-auto tablet:overflow-x-visible scrollbar-hide -my-3">
+    <div class="overflow-x-auto desktop-sm:overflow-x-visible scrollbar-hide -my-3">
       <table class={`w-full border-separate border-spacing-y-3 ${textXs}`}>
         <colgroup>
           {colGroup(columns).map((col) => (

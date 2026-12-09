@@ -151,19 +151,19 @@ export const toggleKnob =
   "w-[14px] h-[14px] rounded-full cursor-pointer group-hover:bg-color-primary-400";
 /* ===== SLIDER BUTTON STYLES ===== */
 export const sliderBar =
-  `relative w-full h-3.5 tablet:h-3 !rounded-full ${container2Hover} ${shadowGlowPurpleSm} group cursor-pointer`;
+  `relative w-full h-3.5 desktop-sm:h-3 !rounded-full ${container2Hover} ${shadowGlowPurpleSm} group cursor-pointer`;
 export const trackFill = `
-  absolute top-0.5 bottom-0.5 h-2 tablet:h-1.5 rounded-full ${transitionColors} pointer-events-none
+  absolute top-0.5 bottom-0.5 h-2 desktop-sm:h-1.5 rounded-full ${transitionColors} pointer-events-none
   `;
 export const sliderKnob = `
-  absolute top-0.5 bottom-0.5 w-full h-2 tablet:h-1.5 rounded-full appearance-none bg-transparent pointer-events-none focus:outline-none focus-visible:outline-none
+  absolute top-0.5 bottom-0.5 w-full h-2 desktop-sm:h-1.5 rounded-full appearance-none bg-transparent pointer-events-none focus:outline-none focus-visible:outline-none
   [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:pointer-events-auto
-  [&::-webkit-slider-thumb]:size-2 [&::-webkit-slider-thumb]:tablet:size-1.5
+  [&::-webkit-slider-thumb]:size-2 [&::-webkit-slider-thumb]:desktop-sm:size-1.5
   [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-color-neutral-400
   group-hover:[&::-webkit-slider-thumb]:bg-color-primary-400 [&::-webkit-slider-thumb]:cursor-grab
   [&::-webkit-slider-thumb]:active:cursor-grabbing
   [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:pointer-events-auto
-  [&::-moz-range-thumb]:size-2[&::-moz-range-thumb]:tablet:size-1.5
+  [&::-moz-range-thumb]:size-2[&::-moz-range-thumb]:desktop-sm:size-1.5
   [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-color-neutral-400
   group-hover:[&::-moz-range-thumb]:bg-color-primary-400 [&::-moz-range-thumb]:cursor-grab
   [&::-moz-range-thumb]:active:cursor-grabbing [&::-moz-range-thumb]:border-0

@@ -1546,11 +1546,17 @@ export interface SpacingScale {
  * Responsive breakpoints
  */
 export interface Breakpoints {
-  mobileSm: string; // 360px+
-  mobileMd: string; // 568px+
-  mobileLg: string; // 768px+
-  tablet: string; // 1024px+
-  desktop: string; // 1440px+
+  mobileXs: string; // 360px+, JS only
+  mobileSm: string; // 420px+
+  mobileMd: string; // 520px+
+  mobileLg: string; // 568px+
+  tabletSm: string; // 768px+
+  tabletMd: string; // 880px+
+  tabletLg: string; // 940px+
+  desktopSm: string; // 1024px+
+  desktopMd: string; // 1080px+
+  desktopLg: string; // 1280px+
+  desktopXl: string; // 1440px+
 }
 
 /**
@@ -1600,11 +1606,11 @@ export interface Theme {
  * Display count breakpoints for responsive components
  */
 export interface DisplayCountBreakpoints {
-  mobileSm: number; // 360px+
-  mobileMd?: number; // 568px+
-  mobileLg: number; // 768px+
-  tablet: number; // 1024px+
-  desktop: number; // 1440px+
+  mobileXs: number; // 360px+
+  mobileLg?: number; // 568px+
+  tabletSm: number; // 768px+
+  desktopSm: number; // 1024px+
+  desktopXl: number; // 1440px+
 }
 
 // =============================================================================
@@ -1793,11 +1799,17 @@ export interface AriaAttributes {
  * Responsive prop value type
  */
 export type ResponsiveValue<T> = T | {
+  mobileXs?: T;
   mobileSm?: T;
   mobileMd?: T;
   mobileLg?: T;
-  tablet?: T;
-  desktop?: T;
+  tabletSm?: T;
+  tabletMd?: T;
+  tabletLg?: T;
+  desktopSm?: T;
+  desktopMd?: T;
+  desktopLg?: T;
+  desktopXl?: T;
 };
 
 /**

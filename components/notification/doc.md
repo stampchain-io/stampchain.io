@@ -33,7 +33,7 @@ The Toast notification system follows the app's dark-themed glassmorphism design
 - **Shadow**: `$layout` `shadow` token
 - **Padding**: `px-4 pt-3 pb-4` with a 1px border
 - **Position**: `fixed top-5 inset-x-5 z-notification`; from `min-[480px]` left-aligned (`left-5 right-auto`)
-- **Width**: Defined on `ToastComponent` (not the style tokens). Below 420px the toast spans `inset-x-5` (`!w-auto`). From `min-[420px]` up it caps at `max-w-[420px]` (while still spanning `inset-x-5` until 480px, at which point `left-5 right-auto` take over). Inner `notificationContainer` is `w-full` of that wrapper.
+- **Width**: Defined on `ToastComponent` (not the style tokens). Below 420px the toast spans `inset-x-5` (`!w-auto`). From `mobile-sm` up it caps at `max-w-[420px]` (while still spanning `inset-x-5` until the arbitrary `min-[480px]:` step, at which point `left-5 right-auto` take over). Inner `notificationContainer` is `w-full` of that wrapper.
 - **Colors**: Type-specific palettes (`neutral`, `green`, `orange`, `red`) with gradient backgrounds from the [Tailwind color system](mdc:components/layout/doc.md#tailwind-color-system)
 
 Shared container classes (`notificationContainer` in `styles.ts`):

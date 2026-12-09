@@ -8,13 +8,22 @@ export default {
   ],
 
   theme: {
+    // Override, not extend: drops Tailwind's sm/md/lg/xl/2xl screens.
+    // 480px and 640px stay arbitrary (min-[480px]: / min-[640px]:).
+    // 360px is JS-only (BREAKPOINTS.mobileXs), not a screen.
+    screens: {
+      "mobile-sm": "420px",
+      "mobile-md": "520px",
+      "mobile-lg": "568px",
+      "tablet-sm": "768px",
+      "tablet-md": "880px",
+      "tablet-lg": "940px",
+      "desktop-sm": "1024px",
+      "desktop-md": "1080px",
+      "desktop-lg": "1280px",
+      "desktop-xl": "1440px",
+    },
     extend: {
-      screens: {
-        "mobileMd": "568px", // Custom
-        "mobileLg": "768px", // Custom
-        "tablet": "1024px", // Custom
-        "desktop": "1440px", // Custom
-      },
       fontFamily: {
         sans: ['"Montserrat"', "sans-serif"],
         montserrat: ['"Montserrat"', "sans-serif"],

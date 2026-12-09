@@ -55,19 +55,19 @@ export default function SRC20MintsGallery() {
 
   /* ===== RENDER ===== */
   return (
-    <div class={`${containerBackground} items-start tablet:items-end`}>
+    <div class={`${containerBackground} items-start desktop-sm:items-end`}>
       {/* ===== TITLE SECTION ===== */}
       <div>
-        <h4 class={`${titleNeutral} tablet:hidden`}>
+        <h4 class={`${titleNeutral} desktop-sm:hidden`}>
           TRENDING
         </h4>
         <h4
-          class={`hidden tablet:block w-full tablet:text-right ${titleNeutral} !bg-gradient-to-l`}
+          class={`hidden desktop-sm:block w-full desktop-sm:text-right ${titleNeutral} !bg-gradient-to-l`}
         >
           TRENDING
         </h4>
       </div>
-      <h3 class={`${subtitleNeutral} tablet:text-right mb-2`}>
+      <h3 class={`${subtitleNeutral} desktop-sm:text-right mb-2`}>
         {isLoading ? <span class="animate-pulse">POPULAR TOKENS</span> : (
           "POPULAR TOKENS"
         )}

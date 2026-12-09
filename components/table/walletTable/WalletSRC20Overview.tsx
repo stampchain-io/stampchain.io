@@ -273,7 +273,7 @@ export function WalletSRC20OverviewTable(
 ) {
   const headers = withoutMarketColumns(HEADERS, HEADERS);
   return (
-    <div class="overflow-x-auto tablet:overflow-x-visible scrollbar-hide -my-3">
+    <div class="overflow-x-auto desktop-sm:overflow-x-visible scrollbar-hide -my-3">
       <table
         class={`w-full border-separate border-spacing-y-3 ${textXs}`}
       >
@@ -281,7 +281,7 @@ export function WalletSRC20OverviewTable(
           {colGroup(withoutMarketColumns([
             {
               width:
-                "min-w-[140px] max-w-[160px] w-auto sticky left-0 mobileLg:static",
+                "min-w-[140px] max-w-[160px] w-auto sticky left-0 tablet-sm:static",
             }, // TOKEN (image + ticker)
             { width: "min-w-[120px] w-auto" }, // CREATOR
             { width: "min-w-[100px] w-auto" }, // SUPPLY

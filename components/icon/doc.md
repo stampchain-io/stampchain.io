@@ -485,7 +485,7 @@ import { LogoIcon } from "$icon";
 export function HeaderLogo() {
   return (
     <LogoIcon href="/home" ariaLabel="Stampchain home">
-      <span class="hidden tablet:inline">Stampchain</span>
+      <span class="hidden desktop-sm:inline">Stampchain</span>
     </LogoIcon>
   );
 }

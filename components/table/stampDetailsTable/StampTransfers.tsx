@@ -35,7 +35,7 @@ export function StampTransfersTable(
 
   /* ===== RENDER ===== */
   return (
-    <div class="overflow-x-auto overflow-y-clip tablet:overflow-x-clip flow-root scrollbar-hide">
+    <div class="overflow-x-auto overflow-y-clip desktop-sm:overflow-x-clip flow-root scrollbar-hide">
       <table
         class={`w-full -my-2 border-separate border-spacing-y-2 ${textXs}`}
       >
@@ -92,10 +92,10 @@ export function StampTransfersTable(
                         href={`/wallet/${send.source}`}
                         className="link-neutral-200"
                       >
-                        <span class="tablet:hidden">
+                        <span class="desktop-sm:hidden">
                           {abbreviateAddress(send.source, 4)}
                         </span>
-                        <span class="hidden tablet:inline">
+                        <span class="hidden desktop-sm:inline">
                           {abbreviateAddress(send.source, 6)}
                         </span>
                       </a>
@@ -112,10 +112,10 @@ export function StampTransfersTable(
                         href={`/wallet/${send.destination}`}
                         className="link-neutral-200"
                       >
-                        <span class="tablet:hidden">
+                        <span class="desktop-sm:hidden">
                           {abbreviateAddress(send.destination, 4)}
                         </span>
-                        <span class="hidden tablet:inline">
+                        <span class="hidden desktop-sm:inline">
                           {abbreviateAddress(send.destination, 6)}
                         </span>
                       </a>
@@ -141,10 +141,10 @@ export function StampTransfersTable(
                     }}
                     className="link-neutral-200"
                   >
-                    <span class="tablet:hidden">
+                    <span class="desktop-sm:hidden">
                       {abbreviateAddress(send.tx_hash, 4)}
                     </span>
-                    <span class="hidden tablet:inline">
+                    <span class="hidden desktop-sm:inline">
                       {abbreviateAddress(send.tx_hash, 6)}
                     </span>
                   </ExplorerLink>

@@ -16,9 +16,9 @@ export default function GetStampingCta() {
 
       {/* ===== CONTENT SECTION ===== */}
       <div
-        class={`flex flex-col tablet:flex-row ${containerGap} ${text}`}
+        class={`flex flex-col desktop-sm:flex-row ${containerGap} ${text}`}
       >
-        <div class="flex flex-col tablet:w-[47%]">
+        <div class="flex flex-col desktop-sm:w-[47%]">
           <p>
             <b>
               The Stampchain stamping machine lets you create and stamp art in
@@ -41,7 +41,7 @@ export default function GetStampingCta() {
             enough XCP to register it.
           </p>
         </div>
-        <div class="flex flex-col tablet:w-[53%] tablet:text-right">
+        <div class="flex flex-col desktop-sm:w-[53%] desktop-sm:text-right">
           <p>
             <b>Recursive stamps</b>
             <br />

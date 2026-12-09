@@ -391,11 +391,11 @@ const FilterDrawer = (
       ref={drawerRef}
       class={`fixed top-0 z-40 h-[100dvh] left-0 right-auto w-full
         ${container0} ${transitionTransform}
-        min-[420px]:w-[320px] min-[420px]:rounded-r-3xl min-[420px]:border-r-[1px] min-[420px]:border-r-color-border
-        min-[420px]:shadow-[12px_0_12px_-6px_rgba(8,7,8,0.75)]
-        tablet:right-0 tablet:left-auto tablet:w-[300px] tablet:rounded-l-3xl tablet:border-l-[1px] tablet:border-l-color-border tablet:shadow-[-12px_0_12px_-6px_rgba(8,7,8,0.75)]
+        mobile-sm:w-[320px] mobile-sm:rounded-r-3xl mobile-sm:border-r-[1px] mobile-sm:border-r-color-border
+        mobile-sm:shadow-[12px_0_12px_-6px_rgba(8,7,8,0.75)]
+        desktop-sm:right-0 desktop-sm:left-auto desktop-sm:w-[300px] desktop-sm:rounded-l-3xl desktop-sm:border-l-[1px] desktop-sm:border-l-color-border desktop-sm:shadow-[-12px_0_12px_-6px_rgba(8,7,8,0.75)]
         ${
-        open ? "translate-x-0" : "-translate-x-full tablet:translate-x-full"
+        open ? "translate-x-0" : "-translate-x-full desktop-sm:translate-x-full"
       }`}
       style="transition-timing-function: cubic-bezier(0.46,0.03,0.52,0.96);"
       aria-labelledby="drawer-form-label"
@@ -404,9 +404,9 @@ const FilterDrawer = (
       <div class="flex flex-col h-full pt-1">
         {/* Scrollable content area - overflow only on this section */}
         <div class="flex-1 overflow-y-auto scrollbar-background-overlay">
-          <div class="pl-5 pr-1 tablet:pl-1 tablet:pr-5 relative w-full">
+          <div class="pl-5 pr-1 desktop-sm:pl-1 desktop-sm:pr-5 relative w-full">
             {/* Close icon + heading - order flips between mobile and tablet+ via flex-row-reverse */}
-            <div class="flex flex-row-reverse tablet:flex-row justify-between items-center w-full">
+            <div class="flex flex-row-reverse desktop-sm:flex-row justify-between items-center w-full">
               <div class="relative">
                 <Tooltip
                   visible={isCloseTooltipVisible}
@@ -424,7 +424,7 @@ const FilterDrawer = (
                   onMouseLeave={handleCloseMouseLeave}
                 />
               </div>
-              <h6 class="font-black text-lg text-color-neutral-800 tracking-wide tablet:tracking-normal select-none">
+              <h6 class="font-black text-lg text-color-neutral-800 tracking-wide desktop-sm:tracking-normal select-none">
                 FILTERS
               </h6>
             </div>

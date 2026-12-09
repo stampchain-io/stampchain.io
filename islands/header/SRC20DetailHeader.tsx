@@ -190,7 +190,7 @@ export function SRC20DetailHeader({
     <div
       class={`flex flex-col-reverse min-[480px]:flex-row items-center gap-1 min-[480px]:gap-3`}
     >
-      <div class="w-24 min-[420px]:w-[160px] min-[480px]:w-[50px] min-[520px]:w-[90px] mobileMd:w-36 min-[640px]:w-40 mobileLg:w-24 min-[880px]:w-40 tablet:w-60 h-2 tablet:h-1.5 rounded-full bg-color-neutral-800 overflow-hidden">
+      <div class="w-24 mobile-sm:w-[160px] min-[480px]:w-[50px] mobile-md:w-[90px] mobile-lg:w-36 min-[640px]:w-40 tablet-sm:w-24 tablet-md:w-40 desktop-sm:w-60 h-2 desktop-sm:h-1.5 rounded-full bg-color-neutral-800 overflow-hidden">
         <div
           class={`h-full rounded-full bg-gradient-to-r from-color-primary-500 via-color-primary-400 to-color-primary-300 ${transitionAll}`}
           style={{ width: `${Math.min(Math.round(progress), 100)}%` }}
@@ -227,8 +227,8 @@ export function SRC20DetailHeader({
       <div class={`${body} ${containerGap}`}>
         {/* ===== TOKEN INFO CARD ===== */}
         <div class={`relative ${container1} p-0.5 flex-wrap`}>
-          {/* ===== MOBILE LAYOUT (base, below mobileLg) ===== */}
-          <div class="flex flex-col gap-3 mobileLg:hidden">
+          {/* ===== MOBILE LAYOUT (base, below tablet-sm) ===== */}
+          <div class="flex flex-col gap-3 tablet-sm:hidden">
             {/* Row 1: image + ticker ... price pill / progress pill */}
             <div class="flex items-center justify-between gap-5">
               {tokenImageAndName}
@@ -322,8 +322,8 @@ export function SRC20DetailHeader({
             </div>
           </div>
 
-          {/* ===== DESKTOP LAYOUT (mobileLg and up) ===== */}
-          <div class="hidden mobileLg:flex flex-col gap-3">
+          {/* ===== DESKTOP LAYOUT (tablet-sm and up) ===== */}
+          <div class="hidden tablet-sm:flex flex-col gap-3">
             <div class="flex flex-row w-full items-center justify-between">
               {tokenImageAndName}
 
@@ -412,7 +412,7 @@ export function SRC20DetailInfo({ deployment }: SRC20DetailInfoProps) {
   const deployDateValue = (
     <>
       {deployDatePart.toUpperCase()}
-      <span class="hidden min-[420px]:inline">
+      <span class="hidden mobile-sm:inline">
         {" - "}
         {deployTimePart.toUpperCase()}
       </span>
@@ -453,7 +453,7 @@ export function SRC20DetailInfo({ deployment }: SRC20DetailInfoProps) {
   );
 
   const socialLinks = (
-    <div class="float-right -mt-1.5 -mr-2 ml-4 flex shrink-0 justify-end items-start gap-2 tablet:gap-1 w-fit">
+    <div class="float-right -mt-1.5 -mr-2 ml-4 flex shrink-0 justify-end items-start gap-2 desktop-sm:gap-1 w-fit">
       {deployment.x && (
         <Icon
           type="iconButton"

@@ -479,14 +479,14 @@ export default function Home({ data }: PageProps<HomePageData>) {
 
         {/* ===== BELOW FOLD CONTENT - LAZY LOAD ===== */}
         <div style="content-visibility: auto; contain-intrinsic-size: 0 360px;">
-          <div class="mb-5 mobileLg:mb-7.5">
+          <div class="mb-5 tablet-sm:mb-7.5">
             <GetStampingCta />
           </div>
 
           <div
-            class={`flex flex-col tablet:flex-row ${containerBackground} ${containerGap}`}
+            class={`flex flex-col desktop-sm:flex-row ${containerBackground} ${containerGap}`}
           >
-            <div class="w-full tablet:w-1/2">
+            <div class="w-full desktop-sm:w-1/2">
               <SRC20Gallery
                 title="SRC-20 TOKENS"
                 subTitle="TOP TICKERS"
@@ -496,7 +496,7 @@ export default function Home({ data }: PageProps<HomePageData>) {
                 timeframe="24H"
               />
             </div>
-            <div class="w-full tablet:w-1/2">
+            <div class="w-full desktop-sm:w-1/2">
               <SRC20Gallery
                 title="SRC-20 TOKENS"
                 subTitle="TRENDING MINTS"
