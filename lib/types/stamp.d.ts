@@ -783,7 +783,7 @@ export interface StampFilters {
  */
 export interface DisplayCountBreakpoints {
   "mobileXs": number; // 360px+
-  "mobileLg"?: number; // 568px+
+  "mobileLg"?: number; // 580px+
   "tabletSm": number; // 768px+
   "desktopSm": number; // 1024px+
   "desktopXl": number; // 1440px+

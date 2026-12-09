@@ -71,7 +71,7 @@ export const CollectionDetailHeader = (
     : null;
 
   // Full (unabbreviated) address only fits comfortably at mobile-lg
-  // (568). Abbreviate at base and from desktop-sm up, where the row is tighter.
+  // (580). Abbreviate at base and from desktop-sm up, where the row is tighter.
   const creatorDisplayFull = creatorName ?? creatorAddress ?? "ANONYMOUS";
   const creatorDisplayAbbreviated = creatorName ??
     (creatorAddress ? abbreviateAddress(creatorAddress, 6) : "ANONYMOUS");

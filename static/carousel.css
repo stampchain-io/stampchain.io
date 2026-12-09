@@ -126,8 +126,8 @@
     margin-top: 0px;
   }
 }
-/* Below mobile-lg (568). */
-@media (max-width: 567px) {
+/* Below mobile-lg (580). */
+@media (max-width: 579px) {
   .carousel-slider .swiper-pagination {
     gap: 9px;
     margin-top: -12px;

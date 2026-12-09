@@ -36,7 +36,7 @@ Deno.test("constants - breakpoints", () => {
   assertEquals(BREAKPOINTS.tabletLg, 940, "tablet-lg");
   assertEquals(BREAKPOINTS.tabletMd, 880, "tablet-md");
   assertEquals(BREAKPOINTS.tabletSm, 768, "tablet-sm");
-  assertEquals(BREAKPOINTS.mobileLg, 568, "mobile-lg");
+  assertEquals(BREAKPOINTS.mobileLg, 580, "mobile-lg");
   assertEquals(BREAKPOINTS.mobileMd, 520, "mobile-md");
   assertEquals(BREAKPOINTS.mobileSm, 420, "mobile-sm");
   assertEquals(BREAKPOINTS.mobileXs, 360, "mobile-xs, JS only");
