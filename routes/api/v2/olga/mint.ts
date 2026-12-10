@@ -69,7 +69,7 @@ const composeHandler: Handlers<NormalizedMintResponse | { error: string }> = {
     }
     if (fileBytes > FILE_SIZE_LIMITS.MAX_STAMP_SIZE) {
       return ApiResponseUtil.badRequest(
-        `file is ${fileBytes} bytes; the most a stamp can hold is ${FILE_SIZE_LIMITS.MAX_STAMP_SIZE} bytes.`,
+        `file is ${fileBytes} bytes; the most a standard Bitcoin transaction can carry is ${FILE_SIZE_LIMITS.MAX_STAMP_SIZE} bytes.`,
       );
     }
 
@@ -308,7 +308,8 @@ const composeHandler: Handlers<NormalizedMintResponse | { error: string }> = {
         error: errorMessage,
         stack: userFunds || !(error instanceof Error) ? undefined : error.stack,
       });
-      if (userFunds) {
+      // RangeError: the file or the built transaction is too large.
+      if (userFunds || error instanceof RangeError) {
         return ApiResponseUtil.badRequest(errorMessage);
       }
       return ApiResponseUtil.internalError(error, errorMessage);

@@ -4,6 +4,7 @@ import { ApiResponseUtil } from "$lib/utils/api/responses/apiResponseUtil.ts";
 import { logger } from "$lib/utils/logger.ts";
 import { base64ToHex } from "$lib/utils/data/binary/baseUtils.ts";
 import { FileToAddressUtils } from "$lib/utils/bitcoin/encoding/fileToAddressUtils.ts";
+import { FILE_SIZE_LIMITS } from "$lib/constants/mediaConstants.ts";
 import { estimateMintingTransactionSize } from "$lib/utils/bitcoin/minting/transactionSizes.ts";
 import { normalizeFeeRate } from "$server/services/counterpartyApiService.ts";
 import type { EstimateRequest, EstimateResponse } from "$types/api.d.ts";
@@ -82,7 +83,11 @@ export const handler: Handlers = {
       // Parse file and calculate CIP33 addresses
       const fileSize = Math.ceil((body.file.length * 3) / 4);
       const hex_file = base64ToHex(body.file);
-      const cip33Addresses = FileToAddressUtils.fileToAddresses(hex_file);
+      const cip33Addresses = FileToAddressUtils.fileToAddresses(
+        hex_file,
+        "bitcoin",
+        FILE_SIZE_LIMITS.MAX_STAMP_SIZE,
+      );
 
       logger.debug("stamps", {
         message: "File analysis for estimation",
