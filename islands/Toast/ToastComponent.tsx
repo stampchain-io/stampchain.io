@@ -155,7 +155,7 @@ export const ToastComponent = (
     <div
       id={`toast-${id}`}
       class={`fixed top-5 inset-x-5 z-notification !w-auto
-        min-[480px]:left-5 min-[480px]:right-auto mobile-sm:max-w-[420px] ${
+        mobile-sm:left-5 mobile-sm:right-auto mobile-sm:max-w-[420px] ${
         shouldAnimateOut ? "notification-exit" : "notification-enter"
       } ${getContainerStyle(type)}`}
       role="alert"
