@@ -3,6 +3,8 @@ import { isUserFundsError } from "$server/services/src20/userFundsError.ts";
 
 import { base64ToHex } from "$lib/utils/data/binary/baseUtils.ts";
 import { FileToAddressUtils } from "$lib/utils/bitcoin/encoding/fileToAddressUtils.ts";
+import { FILE_SIZE_LIMITS } from "$lib/constants/mediaConstants.ts";
+import { assertStandardTxSize } from "$lib/utils/bitcoin/minting/olga/olgaSizeLimits.ts";
 import { estimateMintingTransactionSize } from "$lib/utils/bitcoin/minting/transactionSizes.ts";
 import { extractOutputs } from "$lib/utils/bitcoin/minting/transactionUtils.ts";
 import { applyReplayProtection } from "$server/services/chain/chainProfile.ts";
@@ -113,7 +115,11 @@ export class StampCreationService {
       const qtyNumber = typeof qty === 'string' ? parseInt(qty, 10) : qty;
 
       const hex_file = base64ToHex(file);
-      const cip33Addresses = FileToAddressUtils.fileToAddresses(hex_file) as string[];
+      const cip33Addresses = FileToAddressUtils.fileToAddresses(
+        hex_file,
+        "bitcoin",
+        FILE_SIZE_LIMITS.MAX_STAMP_SIZE,
+      ) as string[];
       const fileSize = Math.ceil((file.length * 3) / 4);
       logger.debug("stamp-create", { message: "File and CIP33 details", fileSize, cip33AddressCount: cip33Addresses.length, hex_length: hex_file.length });
 
@@ -528,6 +534,10 @@ export class StampCreationService {
         changeOutputType: "P2WPKH" as ScriptType
       });
 
+      // The real limit on a Counterparty stamp: nodes won't relay a
+      // transaction over 100,000 vB.
+      assertStandardTxSize(actualEstimatedSize);
+
       actualExactFeeNeeded = Math.ceil(actualEstimatedSize * satsPerVB);
 
       logger.debug("stamp-create", { message: "Recalculated size and fee with actual inputs",
@@ -834,7 +844,11 @@ export class StampCreationService {
       // together: we select precisely in order to compose against that set.
       const issuanceDustValue = TX_CONSTANTS.DUST_SIZE;
       const issuanceCip33Addresses = cip33Addresses ??
-        (FileToAddressUtils.fileToAddresses(base64ToHex(file)) as string[]);
+        (FileToAddressUtils.fileToAddresses(
+          base64ToHex(file),
+          "bitcoin",
+          FILE_SIZE_LIMITS.MAX_STAMP_SIZE,
+        ) as string[]);
       const selected = await this.selectIssuanceInputs(
         sourceWallet,
         issuanceCip33Addresses,
