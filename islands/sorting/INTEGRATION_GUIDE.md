@@ -370,7 +370,7 @@ function ResponsiveSortingInterface() {
   return (
     <div className="responsive-sorting">
       {/* Mobile: Dropdown */}
-      <div className="block md:hidden">
+      <div className="block tablet-sm:hidden">
         <StyledSortingDropdown
           sortBy={sortBy}
           onSortChange={setSortBy}
@@ -378,7 +378,7 @@ function ResponsiveSortingInterface() {
       </div>
 
       {/* Desktop: Buttons */}
-      <div className="hidden md:block">
+      <div className="hidden tablet-sm:block">
         <StyledSortingButtons
           variant="primary"
           size="md"
