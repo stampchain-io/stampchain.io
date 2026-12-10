@@ -687,7 +687,7 @@ color-hover            // #E879F9 (DEFAULT, primary-400)
 
 The layout system integrates with the global style system through:
 
-- **Consistent breakpoints**: `mobile-sm` through `desktop-xl`. `mobileXs` (360px) is a JavaScript name only. See [docs/breakpoints-overview.md](../../docs/breakpoints-overview.md).
+- **Consistent breakpoints**: `mobile-sm` through `desktop-xl`. `mobileXs` (360px) is a JavaScript name only. See [documentation/breakpoints.md](../../documentation/breakpoints.md).
 - **Container layer variants**: container0 (overlay), container1 (base), container2 / container2Hover (L2)
 - **Shadow system**: standard, L2, and glow effects
 - **Transition utilities**: colors, transform, and all with consistent durations
@@ -722,7 +722,7 @@ Rendered with compiled CSS
 ```
 
 ### Responsive Breakpoints
-Screens are set on `theme.screens` in `tailwind.config.ts` (an override, so Tailwind's `sm`/`md`/`lg`/`xl`/`2xl` are not available). Named screens run from `mobile-sm` (420) to `desktop-xl` (1440). `min-[480px]:` and `min-[640px]:` stay arbitrary. `mobileXs` (360px) lives in JavaScript only. Full scale: [docs/breakpoints-overview.md](../../docs/breakpoints-overview.md).
+Screens are set on `theme.screens` in `tailwind.config.ts` (an override, so Tailwind's `sm`/`md`/`lg`/`xl`/`2xl` are not available). Named screens run from `mobile-sm` (420) to `desktop-xl` (1440). `min-[480px]:` and `min-[640px]:` stay arbitrary. `mobileXs` (360px) lives in JavaScript only. Full scale: [documentation/breakpoints.md](../../documentation/breakpoints.md).
 
 ## Performance Considerations
 
@@ -756,7 +756,7 @@ Screens are set on `theme.screens` in `tailwind.config.ts` (an override, so Tail
 
 ### Responsive Design
 - **Mobile-first approach**: Base styles target mobile, enhance for larger screens
-- **Breakpoint usage**: Use `mobile-lg:`, `tablet-sm:`, `desktop-sm:`, `desktop-xl:` prefixes. See [docs/breakpoints-overview.md](../../docs/breakpoints-overview.md)
+- **Breakpoint usage**: Use `mobile-lg:`, `tablet-sm:`, `desktop-sm:`, `desktop-xl:` prefixes. See [documentation/breakpoints.md](../../documentation/breakpoints.md)
 - **Container width**: Use `bodyTool` for narrow layouts, `bodyArticle` for content
 - **Sticky elements**: Combine `containerStickyBottom` with backdrop blur
 

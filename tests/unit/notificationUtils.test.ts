@@ -93,12 +93,12 @@ Deno.test("notificationUtils - mockShowNotification button styling", () => {
 
   // Check that button class contains expected styling keywords
   assert(
-    buttonClass.includes("border-color-primary-500"),
-    "Should have color-primary-500 border",
+    buttonClass.includes("border-color-primary-400"),
+    "Should have color-primary-400 border",
   );
   assert(
-    buttonClass.includes("text-color-primary-500"),
-    "Should have color-primary-500 text",
+    buttonClass.includes("text-color-primary-400"),
+    "Should have color-primary-400 text",
   );
   assert(buttonClass.includes("hover:"), "Should have hover states");
   assert(
