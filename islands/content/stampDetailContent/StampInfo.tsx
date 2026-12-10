@@ -4,6 +4,7 @@ import { ExplorerLink } from "$components/layout/ExplorerLink.tsx";
 import { Icon, UserProfileIcon } from "$icon";
 import { openStampBuyTool } from "$islands/modal/tool/StampBuyTool.tsx";
 import {
+  container2,
   container3,
   containerIcon,
   containerPill,
@@ -749,7 +750,7 @@ export function StampInfo(
             <div className="min-w-0 flex-1">
               <h2
                 ref={titleRef}
-                className={`${titlePrimary} overflow-hidden`}
+                className={`${titlePrimary} -mt-2.5 overflow-hidden`}
                 style={{
                   transform: `scale(${scale})`,
                   transformOrigin: "left",
@@ -868,7 +869,6 @@ export function StampInfo(
                 size="lg"
                 weight="bold"
                 className="stroke-color-neutral-200 translate-y-0.5"
-                wrapperClassName="mt-1"
                 link
                 href={creatorHref}
               >
@@ -1000,13 +1000,12 @@ export function StampInfo(
             )}
           </div>
 
-          <div className="flex flex-col mobile-lg:flex-row mobile-lg:justify-between mobile-lg:items-end gap-3 mt-auto -mb-1.5">
+          <div className="flex flex-col mobile-lg:flex-row mobile-lg:justify-between mobile-lg:items-end gap-3 mt-auto">
             {(dispensers?.length > 0 || !!lowestPriceDispenser)
               ? (
                 <>
-                  <hr className="w-full mt-12 mb-0.5 border-color-neutral-800 border-t-1 mobile-lg:hidden" />
                   <div
-                    className={`flex flex-col w-full mobile-lg:w-[310px] mobile-lg:shrink-0 mobile-lg:mt-16 desktop-sm:mt-16 gap-1`}
+                    className={`flex flex-col w-full mobile-lg:w-[320px] mobile-lg:shrink-0 mt-12 gap-1 px-5 py-2.5 ${container2}`}
                   >
                     <div className="flex justify-between mobile-lg:flex-wrap w-full gap-5">
                       <StatItem
@@ -1044,8 +1043,9 @@ export function StampInfo(
               )
               : (
                 <div className="flex flex-col w-full mt-16 desktop-sm:mt-0 gap-1">
-                  <hr className="w-full mb-3 border-color-neutral-800 border-t-1" />
-                  <div className="flex flex-col gap-1 mobile-lg:hidden tablet-lg:flex tablet-lg:flex-col desktop-sm:hidden">
+                  <div
+                    className={`flex flex-col gap-1 mobile-lg:hidden tablet-lg:flex tablet-lg:flex-col desktop-sm:hidden px-5 py-2.5 ${container2} `}
+                  >
                     <div className="flex justify-between w-full gap-5">
                       <StatItem
                         label="FILE TYPE"
@@ -1079,7 +1079,9 @@ export function StampInfo(
                     </div>
                   </div>
 
-                  <div className="hidden mobile-lg:flex tablet-lg:hidden desktop-sm:flex justify-between w-full gap-5">
+                  <div
+                    className={`hidden mobile-lg:flex tablet-lg:hidden desktop-sm:flex justify-between w-full gap-5 px-5 py-2.5 ${container2}`}
+                  >
                     <StatItem
                       label="FILE TYPE"
                       value={fileTypeValue}
@@ -1114,7 +1116,6 @@ export function StampInfo(
             {(dispensers?.length > 0 || !!lowestPriceDispenser)
               ? (
                 <div className="flex flex-col w-full mobile-lg:min-w-0 mobile-lg:flex-1">
-                  <hr className="w-full mt-0.5 mb-12 border-color-neutral-800 border-t-1 mobile-lg:hidden" />
                   <div className="flex flex-row mobile-lg:flex-col justify-between mobile-lg:justify-end items-end gap-3 min-w-0">
                     <div
                       className={`flex flex-col items-start desktop-sm:items-end w-fit px-3 py-2.5 ${container3}`}
