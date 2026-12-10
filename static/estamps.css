@@ -281,14 +281,15 @@ html[data-chain="ecx"] .estamps-hero__note {
   line-height: 1.45;
 }
 
+/* tablet-sm (768) and up. */
 @media (min-width: 768px) {
   html[data-chain="ecx"] .estamps-hero {
     height: 420px;
   }
 }
 
-/* Narrow screens: each banner fact gets its own line, no separators. */
-@media (max-width: 567px) {
+/* Below mobile-lg (580): each banner fact gets its own line, no separators. */
+@media (max-width: 579px) {
   html[data-chain="ecx"] .estamps-banner__group {
     width: 100%;
   }
@@ -298,6 +299,7 @@ html[data-chain="ecx"] .estamps-hero__note {
   }
 }
 
+/* Below mobileXs (360). JS only, not a Tailwind screen. */
 @media (max-width: 359px) {
   html[data-chain="ecx"] .estamps-view__option {
     padding: 0 0.625rem;

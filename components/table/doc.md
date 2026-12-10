@@ -188,7 +188,7 @@ The Table system provides a comprehensive, scalable solution for displaying tabu
 - **SRC20MintingCompact.tsx**: Compact minting grid
   - **Purpose**: Space-constrained variant of `SRC20Minting` for narrower containers
   - **Props** (`SRC20MintingCompactProps`): `data: SRC20Row[]`, `onImageClick?`
-  - **Columns**: TOKEN, MINTS, PROGRESS, HOLDERS, MINT (button); MINTS column hides between `tablet` and `1280px`
+  - **Columns**: TOKEN, MINTS, PROGRESS, HOLDERS, MINT (button); MINTS column hides between `desktop-sm` and `desktop-lg`
   - **Features**:
     - Clicking MINT while already on the mint tool page updates the tool's selected tick in place instead of navigating
   - **Location**: `components/table/src20OverviewTable/SRC20MintingCompact.tsx`
@@ -206,7 +206,7 @@ The Table system provides a comprehensive, scalable solution for displaying tabu
 - **SRC20OverviewCompact.tsx**: Compact market overview grid
   - **Purpose**: Space-constrained market overview, with an optional wallet balance column
   - **Props**: `data: EnrichedSRC20Row[]`, `fromPage: "src20" | "wallet" | "stamping/src20" | "home"`, `onImageClick`
-  - **Columns**: TOKEN, (BALANCE — wallet only), PRICE, CHANGE, VOLUME, MARKETCAP; MARKETCAP hides between `tablet` and `desktop`
+  - **Columns**: TOKEN, (BALANCE — wallet only), PRICE, CHANGE, VOLUME, MARKETCAP; MARKETCAP hides between `desktop-sm` and `desktop-xl`
   - **Location**: `components/table/src20OverviewTable/SRC20OverviewCompact.tsx`
 
 #### `stampDetailsTable/` — Per-stamp dispenser & transfer history
@@ -656,11 +656,11 @@ Every table cancels this edge overflow with a matching negative vertical margin 
 
 ```tsx
 // Card-style tables (border-spacing-y-3 → -my-3)
-<div class="overflow-x-auto tablet:overflow-x-visible scrollbar-hide -my-3">
+<div class="overflow-x-auto desktop-sm:overflow-x-visible scrollbar-hide -my-3">
   <table class={`w-full border-separate border-spacing-y-3 ${textXs}`}>
 
 // Detail-style tables (border-spacing-y-2 → -my-2)
-<div class="overflow-x-auto overflow-y-clip tablet:overflow-x-clip flow-root scrollbar-hide">
+<div class="overflow-x-auto overflow-y-clip desktop-sm:overflow-x-clip flow-root scrollbar-hide">
   <table class={`w-full -my-2 border-separate border-spacing-y-2 ${textXs}`}>
 ```
 
@@ -735,7 +735,7 @@ import { ScrollContainer } from "$layout";
   class="min-h-[80px] max-h-[290px] scrollbar-background-layer1"
   onScroll={handleScroll}
 >
-  <div class="overflow-x-auto overflow-y-clip tablet:overflow-x-clip flow-root scrollbar-hide">
+  <div class="overflow-x-auto overflow-y-clip desktop-sm:overflow-x-clip flow-root scrollbar-hide">
     <table class={`w-full -my-2 border-separate border-spacing-y-2 ${textSm}`}>
       {/* Table content */}
     </table>
@@ -878,10 +878,10 @@ const handleHeaderClick = (headerName: string) => {
 import { abbreviateAddress } from "$lib/utils/ui/formatting/formatUtils.ts";
 
 // Mobile: 4 characters
-<span class="tablet:hidden">{abbreviateAddress(address, 4)}</span>
+<span class="desktop-sm:hidden">{abbreviateAddress(address, 4)}</span>
 
 // Tablet+: 6 characters (detail tables) or 5/8 characters (card/listing tables)
-<span class="hidden tablet:inline">
+<span class="hidden desktop-sm:inline">
   {abbreviateAddress(address, 6)}
 </span>
 ```
@@ -1035,8 +1035,8 @@ if (!response.ok) {
   href={`/wallet/${address}`}
   class="link-neutral-200"
 >
-  <span class="tablet:hidden">{abbreviateAddress(address, 4)}</span>
-  <span class="hidden tablet:inline">
+  <span class="desktop-sm:hidden">{abbreviateAddress(address, 4)}</span>
+  <span class="hidden desktop-sm:inline">
     {abbreviateAddress(address, 6)}
   </span>
 </a>
@@ -1092,7 +1092,7 @@ export function NewTable({ data, isLoading = false }: NewTableProps) {
     // -my-2 cancels border-spacing-y-2's edge overflow (see "Border-Spacing
     // Edge Compensation" above) — keep the magnitude matched if you change
     // the spacing value.
-    <div class="overflow-x-auto tablet:overflow-x-visible scrollbar-hide -my-2">
+    <div class="overflow-x-auto desktop-sm:overflow-x-visible scrollbar-hide -my-2">
       <table class={`w-full border-separate border-spacing-y-2 ${textXs}`}>
         <colgroup>
           {colGroup([
@@ -1167,7 +1167,7 @@ Otherwise, import it directly by file path — this is how `explorerTable/`, `ma
 **Solution**: Verify data prop is populated and not `undefined`. Check `isLoading` state isn't stuck on `true`. Console log data to debug.
 
 ### Issue: Addresses not abbreviating on mobile
-**Solution**: Ensure you're using `abbreviateAddress()` utility and have proper responsive classes (`tablet:hidden`, `hidden tablet:inline`).
+**Solution**: Ensure you're using `abbreviateAddress()` utility and have proper responsive classes (`desktop-sm:hidden`, `hidden desktop-sm:inline`).
 
 ### Issue: Tab counts not updating
 **Solution**: Pass `initialCounts` prop to `DetailsTableBase`. When omitted, counts are fetched automatically from the corresponding count endpoints for `stamps`/`src20`.

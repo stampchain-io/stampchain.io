@@ -42,7 +42,7 @@ export const container3 =
  border border-color-neutral-800 rounded-xl cursor-default select-none`;
 // Icon container styles - used for icon buttons
 export const containerIcon =
-  `relative flex items-center justify-between ${container2} rounded-full p-0.5 gap-2 tablet:gap-1`;
+  `relative flex items-center justify-between ${container2} rounded-full p-0.5 gap-2 desktop-sm:gap-1`;
 // Pill styles
 export const containerPill = `flex items-center
  px-2.5 py-1 rounded-full
@@ -60,17 +60,17 @@ ${shadowGlowPurple} ${transitionColors}`;
 // Main body styles
 export const body = "flex flex-col w-full";
 export const bodyTool = `
-  ${body} mobileMd:max-w-[420px] mobileMd:mx-auto
+  ${body} mobile-lg:max-w-[420px] mobile-lg:mx-auto
 `;
 export const bodyArticle = `
-  ${body} ${container1} tablet:max-w-[922px] tablet:mx-auto p-5
+  ${body} ${container1} desktop-sm:max-w-[922px] desktop-sm:mx-auto p-5
 `;
 
 /* ===== CONTAINER STYLES ===== */
 // Base styles
 export const containerBackground = `${body} ${container1} p-5`;
 export const containerGap =
-  "gap-section-mobile mobileLg:gap-section-tablet tablet:gap-section-desktop";
+  "gap-section-mobile tablet-sm:gap-section-tablet desktop-sm:gap-section-desktop";
 export const containerDetailImage = `relative ${container2} p-0.5`;
 export const containerStickyBottom = `sticky bottom-0 mt-auto pb-5`;
 
@@ -90,22 +90,22 @@ export const containerRowForm = "flex w-full gap-3";
 // fewest (largest cards). Shared by WalletContent, ExplorerContent,
 // MarketplaceContent — keeps column counts/gap consistent across pages.
 export const gridCardSm =
-  "grid grid-cols-3 mobileMd:grid-cols-4 mobileLg:grid-cols-5 tablet:grid-cols-6 desktop:grid-cols-8 gap-3 w-full auto-rows-fr";
+  "grid grid-cols-3 mobile-lg:grid-cols-4 tablet-sm:grid-cols-5 desktop-sm:grid-cols-6 desktop-xl:grid-cols-8 gap-3 w-full auto-rows-fr";
 export const gridCardMd =
-  "grid grid-cols-2 mobileMd:grid-cols-3 mobileLg:grid-cols-4 tablet:grid-cols-5 desktop:grid-cols-6 gap-3 w-full auto-rows-fr";
+  "grid grid-cols-2 mobile-lg:grid-cols-3 tablet-sm:grid-cols-4 desktop-sm:grid-cols-5 desktop-xl:grid-cols-6 gap-3 w-full auto-rows-fr";
 // Not in use yet — reserved for a future, even larger card tier.
 export const gridCardLg =
-  "grid grid-cols-1 mobileMd:grid-cols-2 mobileLg:grid-cols-3 tablet:grid-cols-4 desktop:grid-cols-5 gap-3 w-full auto-rows-fr";
+  "grid grid-cols-1 mobile-lg:grid-cols-2 tablet-sm:grid-cols-3 desktop-sm:grid-cols-4 desktop-xl:grid-cols-5 gap-3 w-full auto-rows-fr";
 
 // Md-tier variants sized for the wallet page's split-panel layout — the
-// stamps panel is desktop:w-2/3 (more columns), the tokens panel is
-// desktop:w-1/3 (fewer columns).
+// stamps panel is desktop-xl:w-2/3 (more columns), the tokens panel is
+// desktop-xl:w-1/3 (fewer columns).
 export const gridCardMdSplitSm =
-  "grid grid-cols-2 mobileMd:grid-cols-3 mobileLg:grid-cols-4 tablet:grid-cols-3 desktop:grid-cols-5 gap-5 w-full auto-rows-fr";
+  "grid grid-cols-2 mobile-lg:grid-cols-3 tablet-sm:grid-cols-4 desktop-sm:grid-cols-3 desktop-xl:grid-cols-5 gap-5 w-full auto-rows-fr";
 export const gridCardMdSplitMd =
-  "grid grid-cols-2 mobileMd:grid-cols-3 mobileLg:grid-cols-4 tablet:grid-cols-3 desktop:grid-cols-4 gap-5 w-full auto-rows-fr";
+  "grid grid-cols-2 mobile-lg:grid-cols-3 tablet-sm:grid-cols-4 desktop-sm:grid-cols-3 desktop-xl:grid-cols-4 gap-5 w-full auto-rows-fr";
 export const gridCardMdSplitLg =
-  "grid grid-cols-2 mobileMd:grid-cols-3 mobileLg:grid-cols-4 tablet:grid-cols-3 desktop:grid-cols-3 gap-5 w-full auto-rows-fr";
+  "grid grid-cols-2 mobile-lg:grid-cols-3 tablet-sm:grid-cols-4 desktop-sm:grid-cols-3 desktop-xl:grid-cols-3 gap-5 w-full auto-rows-fr";
 
 export function gridCard(
   viewMode: "cardVertical" | "cardSquare" | "cardRow" | "cardHorizontal",
@@ -123,8 +123,8 @@ export function gridCard(
 
 // Wallet-specific grid picker: the split "all" section renders stamps and
 // tokens side by side in narrower panels, so each panel gets a
-// size-appropriate Md-split variant. The tokens panel (desktop:w-1/3)
-// always uses the sparsest split tier. The stamps panel (desktop:w-2/3)
+// size-appropriate Md-split variant. The tokens panel (desktop-xl:w-1/3)
+// always uses the sparsest split tier. The stamps panel (desktop-xl:w-2/3)
 // packs in an extra column only for cardSquare (small, uniform cells
 // tolerate the denser grid) — cardVertical keeps the medium split tier.
 // Dedicated full-width stamps/tokens pages use the standard
@@ -145,7 +145,7 @@ export function gridCardWallet(
 // Form styles
 export const rowForm = "flex w-full";
 export const rowResponsiveForm =
-  "flex flex-col min-[420px]:flex-row w-full gap-3 min-[420px]:[&>*]:flex-1";
+  "flex flex-col mobile-sm:flex-row w-full gap-3 mobile-sm:[&>*]:flex-1";
 // Row container styles - used for all gallery (no content) containers
 export const rowContainerBackground =
   `flex items-center justify-center w-full h-[42px] ${container2} px-2`; // update all tables to use this instead of custom code

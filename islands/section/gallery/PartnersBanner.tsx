@@ -43,8 +43,8 @@ function PartnerCard({ name, largeImage, smallImage, url }: Partner) {
     <div
       class={`relative w-full border ${
         isHovered
-          ? `border-color-grey ${shadowGlowGrey}`
-          : "border-color-grey-semidark"
+          ? `border-color-border ${shadowGlowGrey}`
+          : "border-color-neutral-400"
       } rounded-2xl`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -53,12 +53,12 @@ function PartnerCard({ name, largeImage, smallImage, url }: Partner) {
       <img
         src={largeImage}
         alt=""
-        class="hidden mobileMd:block w-full invisible rounded-2xl"
+        class="hidden mobile-lg:block w-full invisible rounded-2xl"
       />
       <img
         src={smallImage}
         alt=""
-        class="block mobileMd:hidden w-full invisible rounded-2xl"
+        class="block mobile-lg:hidden w-full invisible rounded-2xl"
       />
 
       {/* ===== DISPLAY IMAGES ===== */}
@@ -66,7 +66,7 @@ function PartnerCard({ name, largeImage, smallImage, url }: Partner) {
         src={largeImage}
         alt={`${name} banner`}
         loading="lazy"
-        class={`hidden mobileMd:block absolute inset-0 w-full cursor-pointer ${transitionAll} rounded-2xl ${
+        class={`hidden mobile-lg:block absolute inset-0 w-full cursor-pointer ${transitionAll} rounded-2xl ${
           isHovered ? "grayscale-0" : "grayscale"
         }`}
       />
@@ -74,14 +74,14 @@ function PartnerCard({ name, largeImage, smallImage, url }: Partner) {
         src={smallImage}
         alt={`${name} banner`}
         loading="lazy"
-        class={`block mobileMd:hidden absolute inset-0 w-full cursor-pointer ${transitionAll} rounded-2xl ${
+        class={`block mobile-lg:hidden absolute inset-0 w-full cursor-pointer ${transitionAll} rounded-2xl ${
           isHovered ? "grayscale-0" : "grayscale"
         }`}
       />
 
       {/* ===== GRADIENT OVERLAY ===== */}
       <div
-        class={`w-full h-full bg-gradient-to-tr from-color-grey-semidark/100 via-color-grey/50 to-color-grey-semilight/0 absolute left-0 top-0 transition-opacity duration-50 rounded-2xl ${
+        class={`w-full h-full bg-gradient-to-tr from-color-neutral-600/100 via-color-neutral-500/50 to-color-neutral-400/0 absolute left-0 top-0 transition-opacity duration-50 rounded-2xl ${
           isHovered ? "!hidden" : ""
         }`}
       />

@@ -73,12 +73,12 @@ function StyledSortingDropdown({
           sorting-dropdown--styled
           ${sizeClasses[size]}
           rounded-2xl
-          bg-color-grey focus:bg-color-grey-light
+          bg-color-secondary-400 focus:bg-color-neutral-800
           border-2 border-transparent
-          hover:border-color-purple-light
-          focus-within:border-color-purple-light
-          font-medium text-color-grey-dark
-          placeholder:font-light placeholder:text-color-grey-dark
+          hover:border-color-hover
+          focus-within:border-color-hover
+          font-medium text-color-neutral-500
+          placeholder:font-light placeholder:text-color-neutral-500
           outline-none focus:outline-none
           ${transitionColors}
           ${className}
@@ -116,20 +116,20 @@ function StyledSortingButtons({
       case "primary":
         return `${baseClasses} ${
           isActive
-            ? "bg-color-purple-light border-color-purple-light text-white"
-            : "bg-color-purple-semilight border-color-purple-semilight text-white hover:bg-color-purple-light hover:border-color-purple-light"
+            ? "bg-color-primary-400 border-color-primary-400 text-white"
+            : "bg-color-primary-400 border-color-primary-400 text-white hover:bg-color-primary-300 hover:border-color-primary-300"
         }`;
       case "secondary":
         return `${baseClasses} ${
           isActive
-            ? "bg-color-grey-light border-color-purple-light text-color-grey-dark"
-            : "bg-color-grey border-color-grey text-color-grey-dark hover:bg-color-grey-light hover:border-color-purple-light"
+            ? "bg-color-neutral-800 border-color-primary-400 text-color-neutral-500"
+            : "bg-color-neutral-800 border-color-primary-400 text-color-neutral-500 hover:bg-color-neutral-200 hover:border-color-primary-300"
         }`;
       case "ghost":
         return `${baseClasses} ${
           isActive
-            ? "bg-transparent border-color-purple-light text-color-purple-light"
-            : "bg-transparent border-transparent text-color-grey-light hover:border-color-purple-light hover:text-color-purple-light"
+            ? "bg-transparent border-color-primary-400 text-color-primary-400"
+            : "bg-transparent border-transparent text-color-neutral-200 hover:border-color-primary-300 hover:text-color-primary-300"
         }`;
       default:
         return baseClasses;
@@ -199,17 +199,17 @@ function StyledSortingLabel({
       case "compact":
         return `
           ${cardPriceCompact}
-          text-color-grey-light
+          text-color-neutral-200
         `;
       case "inline":
         return `
-          font-medium text-color-grey-dark
-          text-sm mobileLg:text-base
+          font-medium text-color-neutral-500
+          text-sm tablet-sm:text-base
         `;
       default:
         return `
-          font-normal text-color-grey-light
-          text-xs mobileLg:text-sm
+          font-normal text-color-neutral-200
+          text-xs tablet-sm:text-sm
         `;
     }
   };
@@ -247,9 +247,9 @@ function StyledSortingError({
         showRetry={showRetry}
         className={`
           sorting-error--styled
-          bg-red-900/20 border border-red-500/30
+          bg-color-error-400/20 border border-color-error-400/30
           rounded-2xl p-4
-          text-red-400
+          text-color-error-400
           flex items-center gap-3
           ${className}
         `}
@@ -309,7 +309,7 @@ function CompleteSortingInterface({
 
           {/* Current Sort Label */}
           {showLabel && (
-            <div className="hidden tablet:block">
+            <div className="hidden desktop-sm:block">
               <StyledSortingLabel variant="compact" />
             </div>
           )}

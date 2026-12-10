@@ -136,13 +136,13 @@ export function SRC20Minting({
   };
 
   return (
-    <div class="overflow-x-auto tablet:overflow-x-visible scrollbar-hide -my-3">
+    <div class="overflow-x-auto desktop-sm:overflow-x-visible scrollbar-hide -my-3">
       <table class={`w-full border-separate border-spacing-y-3 ${textXs}`}>
         <colgroup>
           {colGroup([
             {
               width:
-                "min-w-[130px] max-w-[150px] w-auto sticky left-0 tablet:static",
+                "min-w-[130px] max-w-[150px] w-auto sticky left-0 desktop-sm:static",
             }, // TOKEN
             { width: "min-w-[100px] w-auto" }, // MINTS
             { width: "min-w-[130px] w-auto" }, // PROGRESS
@@ -279,7 +279,7 @@ export function SRC20Minting({
                     {/* PROGRESS */}
                     <td class={cellCenterL2Card}>
                       <div class="flex items-center justify-center w-full">
-                        <div class="flex flex-row items-center w-[100px] min-[420px]:w-[120px] mobileLg:w-[140px] gap-1.5">
+                        <div class="flex flex-row items-center w-[100px] mobile-sm:w-[120px] tablet-sm:w-[140px] gap-1.5">
                           <div class="relative flex-1 h-1.5 bg-color-neutral-800 rounded-full">
                             <div
                               class="absolute left-0 top-0 h-1.5 bg-gradient-to-r from-color-primary-500 via-color-primary-400 to-color-primary-300 rounded-full"

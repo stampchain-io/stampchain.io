@@ -8,15 +8,22 @@ export default {
   ],
 
   theme: {
+    // Override, not extend: drops Tailwind's sm/md/lg/xl/2xl screens.
+    // 480px and 640px stay arbitrary (min-[480px]: / min-[640px]:).
+    // 360px is JS-only (BREAKPOINTS.mobileXs), not a screen.
+    screens: {
+      "mobile-sm": "420px",
+      "mobile-md": "520px",
+      "mobile-lg": "580px",
+      "tablet-sm": "768px",
+      "tablet-md": "880px",
+      "tablet-lg": "940px",
+      "desktop-sm": "1024px",
+      "desktop-md": "1080px",
+      "desktop-lg": "1280px",
+      "desktop-xl": "1440px",
+    },
     extend: {
-      screens: {
-        "mobileSm": "360px", // Custom
-        // "mobile-568": " // UNUSED - USE mobileSm
-        "mobileMd": "568px", // Custom
-        "mobileLg": "768px", // Custom
-        "tablet": "1024px", // Same as Tailwind's 'lg' (1024px)
-        "desktop": "1440px", // Same as Tailwind's 'xl' (1440px)
-      },
       fontFamily: {
         sans: ['"Montserrat"', "sans-serif"],
         montserrat: ['"Montserrat"', "sans-serif"],
@@ -67,20 +74,6 @@ export default {
           },
           hover: {
             DEFAULT: "#E879F9", /* primary-400 */
-          },
-          purple: {
-            dark: "#A21CAF", /* "#43005c", 700 */
-            semidark: "#C026D3", /* "#610085", 600 */
-            DEFAULT: "#D946EF", /* "#7f00ad", 500 */
-            semilight: "#E879F9", /* "#9d00d6", 400 */
-            light: "#F0ABFC", /* "#BB00FF", 300*/
-          },
-          grey: {
-            dark: "#404040", /* "#585552", */
-            semidark: "#525252", /* "#817e78", */
-            DEFAULT: "#737373", /* "#a8a39d", */
-            semilight: "#A3A3A3", /* "#d1cbc3", */
-            light: "#D4D4D4", /* "#f9f2e9", */
           },
           red: {
             50: "#FEF2F2",
@@ -203,6 +196,7 @@ export default {
         "9.5": "38px",
         "17": "68px",
         "18": "72px",
+        "30": "120px",
 
         // PAGE SHELL - horizontal gutter and vertical padding from screen edges to header, footer and horisontal gutter for body containers
         "shell-mobile": "12px", // updated breakpoint naming convention
@@ -257,20 +251,6 @@ export default {
         /* ===== CSS VARIABLES ===== */
         /* Duplicates of the color scheme defined above, but in CSS variables format */
         ":root": {
-          /* Purple: refactor and delete. */
-          // Purple color palette
-          "--color-purple-dark": "#A21CAF", // was #43005c
-          "--color-purple-semidark": "#C026D3", // was #610085
-          "--color-purple": "#D946EF", // was #7f00ad
-          "--color-purple-semilight": "#E879F9", // was #9d00d6
-          "--color-purple-light": "#F0ABFC", // was #BB00FF
-          /* Grey: Refactor and delete. */
-          // Grey color palette
-          "--color-grey-dark": "#404040", // was #585552
-          "--color-grey-semidark": "#525252", // was #817e78
-          "--color-grey": "#737373", // was #a8a39d
-          "--color-grey-semilight": "#A3A3A3", // was #d1cbc3
-          "--color-grey-light": "#D4D4D4", // was #f9f2e9
           // Red color palette
           "--color-red-50": "#FEF2F2",
           "--color-red-100": "#FEE2E2",

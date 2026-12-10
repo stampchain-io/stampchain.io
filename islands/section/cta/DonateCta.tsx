@@ -289,7 +289,7 @@ export default function DonateCta() {
   /* ===== SUBCOMPONENTS ===== */
   const DonateStampCard = ({ onClick }: { onClick: () => void }) => (
     <div class="flex flex-col gap-5 items-center">
-      <div class="w-[134px] mobileLg:w-[174px] tablet:w-[204px]">
+      <div class="w-[134px] tablet-sm:w-[174px] desktop-sm:w-[204px]">
         <StampCard
           stamp={DONATE_STAMP as unknown as StampRow}
           variant="cardSquare"
@@ -315,14 +315,14 @@ export default function DonateCta() {
           <h4 class={subtitlePrimary}>TO THE DEV FUND</h4>
         </div>
         {/* ===== MAIN CONTENT SECTION ===== */}
-        <p class={`${textLg} tablet:hidden block mb-0`}>
+        <p class={`${textLg} desktop-sm:hidden block mb-0`}>
           Support the ongoing development of Bitcoin Stamps and contribute to
           the monthly running costs of the backend infrastructure, to help
           ensure the stamping machine keeps running.
         </p>
         <div class="grid grid-cols-12">
-          <div class="col-span-12 mobileMd:col-span-8">
-            <p class={`${textLg} tablet:block hidden`}>
+          <div class="col-span-12 mobile-lg:col-span-8">
+            <p class={`${textLg} desktop-sm:block hidden`}>
               Support the ongoing development of Bitcoin Stamps and contribute
               to the monthly running costs of the backend infrastructure, to
               help ensure the stamping machine keeps running.
@@ -338,7 +338,7 @@ export default function DonateCta() {
               </div>
               <div class="col-span-6 flex flex-col justify-center items-center">
                 <h6 class={labelXs}>
-                  <span class="hidden min-[420px]:inline">
+                  <span class="hidden mobile-sm:inline">
                     {currentMonth}
                   </span>{" "}
                   DONATIONS
@@ -354,7 +354,7 @@ export default function DonateCta() {
             </p>
 
             {/* ===== MOBILE STAMP CARD SECTION ===== */}
-            <div class="my-6 mobileMd:hidden">
+            <div class="my-6 mobile-lg:hidden">
               <DonateStampCard onClick={handleOpen} />
             </div>
             <p class={text}>
@@ -365,7 +365,7 @@ export default function DonateCta() {
             <div class="flex justify-start gap-3 items-center mt-3">
               <div
                 ref={receiveButtonRef}
-                class="relative group order-1 tablet:order-2 peer translate-y-[6px]"
+                class="relative group order-1 desktop-sm:order-2 peer translate-y-[6px]"
                 onMouseEnter={handleReceiveMouseEnter}
                 onMouseLeave={handleReceiveMouseLeave}
               >
@@ -392,13 +392,13 @@ export default function DonateCta() {
               {/* Address Text - second on mobile, first on tablet+ */}
               <a
                 href={`/wallet/${DONATE_ADDRESS}`}
-                class={`font-medium text-base text-color-neutral-400 hover:text-color-hover link-neutral-400 ${transitionColors} order-2 tablet:order-1 peer-hover:text-color-hover peer-hover:[background-size:0%_0.8px]`}
+                class={`font-medium text-base text-color-neutral-400 hover:text-color-hover link-neutral-400 ${transitionColors} order-2 desktop-sm:order-1 peer-hover:text-color-hover peer-hover:[background-size:0%_0.8px]`}
               >
-                <span class="hidden tablet:block">{DONATE_ADDRESS}</span>
-                <span class="hidden mobileMd:block tablet:hidden">
+                <span class="hidden desktop-sm:block">{DONATE_ADDRESS}</span>
+                <span class="hidden mobile-lg:block desktop-sm:hidden">
                   {abbreviateAddress(DONATE_ADDRESS, 8)}
                 </span>
-                <span class="block mobileMd:hidden">
+                <span class="block mobile-lg:hidden">
                   {abbreviateAddress(DONATE_ADDRESS, 11)}
                 </span>
               </a>
@@ -406,7 +406,7 @@ export default function DonateCta() {
           </div>
 
           {/* ===== DESKTOP/TABLET STAMP CARD SECTION ===== */}
-          <div class="hidden mobileMd:flex mobileMd:col-span-4 justify-center">
+          <div class="hidden mobile-lg:flex mobile-lg:col-span-4 justify-center">
             <DonateStampCard onClick={handleOpen} />
           </div>
         </div>

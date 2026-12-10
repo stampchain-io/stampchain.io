@@ -586,35 +586,39 @@ Colors are defined in **two formats** within `tailwind.config.ts`:
    ```typescript
    colors: {
      color: {
-       purple: {
-         dark: "#A21CAF",
-         semidark: "#C026D3",
-         DEFAULT: "#D946EF",
-         // ...
-       }
-     }
+       primary: {
+         300: "#F0ABFC",
+         400: "#E879F9",
+         500: "#D946EF",
+         700: "#A21CAF",
+       },
+       neutral: {
+         300: "#D4D4D4",
+         500: "#737373",
+         700: "#404040",
+       },
+     },
    }
    ```
 
 2. **CSS Variables** - Defined in the `:root` selector
    ```css
    ":root": {
-     "--color-purple-dark": "#A21CAF",
-     "--color-purple-semidark": "#C026D3",
-     "--color-purple": "#D946EF",
-     // ...
+     "--color-primary-400": "#E879F9",
+     "--color-primary-500": "#D946EF",
+     "--color-neutral-500": "#737373",
    }
    ```
 
 #### When to Use Each Format
 
-**Use Tailwind Classes** (`color-purple-dark`) when:
+**Use Tailwind Classes** (`color-primary-400`) when:
 - Styling directly in JSX/TSX className attributes
-- Using with Tailwind utility classes (e.g., `text-color-purple`, `bg-color-grey-light`, `stroke-color-grey-semidark`)
+- Using with Tailwind utility classes (e.g., `text-color-primary-400`, `bg-color-neutral-700`, `stroke-color-neutral-600`)
 - Need IntelliSense autocomplete in editors
 - Static styling that doesn't change
 
-**Use CSS Variables** (`var(--color-purple-dark)`) when:
+**Use CSS Variables** (`var(--color-primary-400)`) when:
 - Dynamic styling with JavaScript/TypeScript
 - Creating reusable style constants (as seen in `components/button/styles.ts`)
 - Need to compute or modify colors at runtime
@@ -624,21 +628,22 @@ Colors are defined in **two formats** within `tailwind.config.ts`:
 **Example:**
 ```typescript
 // Tailwind class usage
-<div className="text-color-purple-light bg-color-grey-dark border-color-border">
+<div className="text-color-primary-300 bg-color-neutral-700 border-color-border">
 
 // CSS variable usage (in button styles)
 color: {
-  purple: `
-    [--color-button-dark:var(--color-purple-dark)]
-    [--color-button-semidark:var(--color-purple-semidark)]
-    [--color-button:var(--color-purple)]
-  `
+  primary: `
+    [--color-button:var(--color-primary-400)]
+  `,
+  neutral: `
+    [--color-button:var(--color-neutral-400)]
+  `,
 }
 ```
 
 #### Color Families
 
-The primary system is a numbered `neutral`/`primary`/`secondary` scale (Tailwind-style `0`–`950`/`1000` steps). Legacy named scales (`purple`, `grey`, `red`, `green`, `orange`) still exist as aliases for backward compatibility, now mapped onto the equivalent `neutral`/`primary`/`secondary` hex values instead of their own standalone hues.
+The color system is the numbered `neutral`, `primary`, and `secondary` scale. Status colors `red`, `green`, and `orange` also keep dark, semidark, DEFAULT, semilight, and light aliases.
 
 ```typescript
 // Neutral (base greyscale, replaces most "grey"/"background"/"border" usage)
@@ -662,20 +667,6 @@ color-secondary-50  // #FFF7ED
 color-secondary-500 // #F97316
 color-secondary-950 // #431407
 
-// Legacy aliases (kept for backward compatibility, values now derived from
-// the neutral/primary/secondary scale — see inline comments in tailwind.config.ts)
-color-purple-dark      // #A21CAF (primary-700)
-color-purple-semidark  // #C026D3 (primary-600)
-color-purple           // #D946EF (DEFAULT, primary-500)
-color-purple-semilight // #E879F9 (primary-400)
-color-purple-light     // #F0ABFC (primary-300)
-
-color-grey-dark        // #404040 (neutral-700)
-color-grey-semidark    // #525252 (neutral-600)
-color-grey             // #737373 (DEFAULT, neutral-500)
-color-grey-semilight   // #A3A3A3 (neutral-400)
-color-grey-light       // #D4D4D4 (neutral-300)
-
 color-red-dark / color-red / color-red-light       // 50-950 scale + dark/semidark/DEFAULT/semilight/light aliases
 color-green-dark / color-green / color-green-light // 50-950 scale + dark/semidark/DEFAULT/semilight/light aliases
 color-orange-dark / color-orange / color-orange-light // 50-950 scale + dark/semidark/DEFAULT/semilight/light aliases
@@ -688,15 +679,15 @@ color-hover            // #E879F9 (DEFAULT, primary-400)
 
 **Notes:**
 - Color hue definitions are calculated using HSL values with lightness decreasing by 8% for each step (grey hues are estimations)
-- All colors are available as both Tailwind classes (e.g., `color-neutral-800`, `color-purple-dark`) and CSS variables (e.g., `var(--color-neutral-800)`, `var(--color-purple-dark)`)
+- All colors are available as both Tailwind classes (e.g., `color-neutral-800`, `color-primary-500`) and CSS variables (e.g., `var(--color-neutral-800)`, `var(--color-primary-500)`)
 - The dual definition ensures compatibility with both Tailwind utilities and custom CSS/style constants
-- `components/layout/styles.ts` container/cell/pill styles now build directly on the numbered `color-neutral`/`color-primary` scale (e.g. `container1`, `container2`, `cellLeftL2Card`) rather than the legacy named aliases
+- `components/layout/styles.ts` container/cell/pill styles build directly on the numbered `color-neutral`/`color-primary` scale (e.g. `container1`, `container2`, `cellLeftL2Card`)
 
 ### System Integration
 
 The layout system integrates with the global style system through:
 
-- **Consistent breakpoints**: mobileSm, mobileMd, mobileLg, tablet, desktop
+- **Consistent breakpoints**: `mobile-sm` through `desktop-xl`. `mobileXs` (360px) is a JavaScript name only. See [documentation/breakpoints.md](../../documentation/breakpoints.md).
 - **Container layer variants**: container0 (overlay), container1 (base), container2 / container2Hover (L2)
 - **Shadow system**: standard, L2, and glow effects
 - **Transition utilities**: colors, transform, and all with consistent durations
@@ -731,16 +722,7 @@ Rendered with compiled CSS
 ```
 
 ### Responsive Breakpoints
-Defined in `tailwind.config.ts` (`screens`):
-```typescript
-{
-  mobileSm: "360px",    // Small phones (custom; "mobile-568" is unused, use mobileSm)
-  mobileMd: "568px",    // Medium phones
-  mobileLg: "768px",    // Large phones
-  tablet: "1024px",     // Tablets (same as Tailwind's 'lg')
-  desktop: "1440px"     // Desktop (same as Tailwind's 'xl')
-}
-```
+Screens are set on `theme.screens` in `tailwind.config.ts` (an override, so Tailwind's `sm`/`md`/`lg`/`xl`/`2xl` are not available). Named screens run from `mobile-sm` (420) to `desktop-xl` (1440). `min-[480px]:` and `min-[640px]:` stay arbitrary. `mobileXs` (360px) lives in JavaScript only. Full scale: [documentation/breakpoints.md](../../documentation/breakpoints.md).
 
 ## Performance Considerations
 
@@ -774,7 +756,7 @@ Defined in `tailwind.config.ts` (`screens`):
 
 ### Responsive Design
 - **Mobile-first approach**: Base styles target mobile, enhance for larger screens
-- **Breakpoint usage**: Use `mobileMd:`, `mobileLg:`, `tablet:`, `desktop:` prefixes
+- **Breakpoint usage**: Use `mobile-lg:`, `tablet-sm:`, `desktop-sm:`, `desktop-xl:` prefixes. See [documentation/breakpoints.md](../../documentation/breakpoints.md)
 - **Container width**: Use `bodyTool` for narrow layouts, `bodyArticle` for content
 - **Sticky elements**: Combine `containerStickyBottom` with backdrop blur
 

@@ -23,7 +23,7 @@ export function StampSalesTable(
 
   /* ===== RENDER ===== */
   return (
-    <div class="overflow-x-auto overflow-y-clip tablet:overflow-x-clip flow-root scrollbar-hide">
+    <div class="overflow-x-auto overflow-y-clip desktop-sm:overflow-x-clip flow-root scrollbar-hide">
       <table
         class={`w-full -my-2 border-separate border-spacing-y-2 ${textXs}`}
       >
@@ -78,10 +78,10 @@ export function StampSalesTable(
                     href={`/wallet/${dispense.source}`}
                     className="link-neutral-200"
                   >
-                    <span class="tablet:hidden">
+                    <span class="desktop-sm:hidden">
                       {abbreviateAddress(dispense.source, 4)}
                     </span>
-                    <span class="hidden tablet:inline">
+                    <span class="hidden desktop-sm:inline">
                       {abbreviateAddress(dispense.source, 6)}
                     </span>
                   </a>
@@ -94,10 +94,10 @@ export function StampSalesTable(
                     href={`/wallet/${dispense.destination}`}
                     className="link-neutral-200"
                   >
-                    <span class="tablet:hidden">
+                    <span class="desktop-sm:hidden">
                       {abbreviateAddress(dispense.destination, 4)}
                     </span>
-                    <span class="hidden tablet:inline">
+                    <span class="hidden desktop-sm:inline">
                       {abbreviateAddress(dispense.destination, 6)}
                     </span>
                   </a>

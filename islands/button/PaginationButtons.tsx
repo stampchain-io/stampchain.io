@@ -1,4 +1,5 @@
 import { buttonHover } from "$components/button/styles.ts";
+import { BREAKPOINTS } from "$constants";
 import { IS_BROWSER } from "$fresh/runtime.ts";
 import { Icon } from "$icon";
 import { containerIcon } from "$layout";
@@ -7,29 +8,29 @@ import type { PaginationProps } from "$types/pagination.d.ts";
 import { getWindowWidth } from "$utils/navigation/freshNavigationUtils.ts";
 import { useEffect, useState } from "preact/hooks";
 
-// Update pagination range constants
-const MOBILESM_MAX_PAGE_RANGE = 0;
-const MOBILEMD_MAX_PAGE_RANGE = 2;
-const TABLET_MAX_PAGE_RANGE = 3;
-const DESKTOP_MAX_PAGE_RANGE = 4;
+// Page-button window per screen bucket. Widths match BREAKPOINTS.
+const MOBILE_XS_MAX_PAGE_RANGE = 0;
+const MOBILE_LG_MAX_PAGE_RANGE = 2;
+const TABLET_SM_MAX_PAGE_RANGE = 3;
+const DESKTOP_SM_MAX_PAGE_RANGE = 4;
 
 // Each button gets its own containerIcon pill (wrapping div below).
 // buttonHover is applied per-button in render — never on the current page.
 // Digit buttons size by character count (1-2 / 3 / 4+).
 const navBase = "flex items-center justify-center group";
-const navArrow = `${navBase} w-7 h-7 tablet:w-6 tablet:h-6`;
+const navArrow = `${navBase} w-7 h-7 desktop-sm:w-6 desktop-sm:h-6`;
 const navDigit = `${navBase}
   font-light text-xs text-color-neutral-400 hover:text-color-hover leading-[16.5px]`;
 const navDigitSize = (pageNum: number) => {
   const chars = String(pageNum).length;
-  if (chars >= 4) return "w-11 h-7 tablet:w-10 tablet:h-6";
-  if (chars === 3) return "w-10 h-7 tablet:w-9 tablet:h-6";
-  return "w-7 h-7 tablet:w-6 tablet:h-6";
+  if (chars >= 4) return "w-11 h-7 desktop-sm:w-10 desktop-sm:h-6";
+  if (chars === 3) return "w-10 h-7 desktop-sm:w-9 desktop-sm:h-6";
+  return "w-7 h-7 desktop-sm:w-6 desktop-sm:h-6";
 };
 
 // SSR-safe screen size hook
 const useScreenSize = () => {
-  const [screenSize, setScreenSize] = useState("mobileSm");
+  const [screenSize, setScreenSize] = useState("mobileXs");
 
   useEffect(() => {
     if (!IS_BROWSER) {
@@ -38,14 +39,14 @@ const useScreenSize = () => {
 
     const handleResize = () => {
       const width = getWindowWidth();
-      if (width < 568) {
-        setScreenSize("mobileSm");
-      } else if (width < 768) {
-        setScreenSize("mobileMd");
-      } else if (width < 1024) {
+      if (width < BREAKPOINTS.mobileLg) {
+        setScreenSize("mobileXs");
+      } else if (width < BREAKPOINTS.tabletSm) {
         setScreenSize("mobileLg");
+      } else if (width < BREAKPOINTS.desktopSm) {
+        setScreenSize("tabletSm");
       } else {
-        setScreenSize("tablet");
+        setScreenSize("desktopSm");
       }
     };
 
@@ -71,16 +72,16 @@ export function PaginationButtons({
   // Update maxPageRange logic based on screen size
   const getMaxPageRange = (size: string) => {
     switch (size) {
-      case "mobileSm":
-        return MOBILESM_MAX_PAGE_RANGE;
-      case "mobileMd":
-        return MOBILEMD_MAX_PAGE_RANGE;
+      case "mobileXs":
+        return MOBILE_XS_MAX_PAGE_RANGE;
       case "mobileLg":
-        return TABLET_MAX_PAGE_RANGE;
-      case "tablet":
-        return DESKTOP_MAX_PAGE_RANGE;
+        return MOBILE_LG_MAX_PAGE_RANGE;
+      case "tabletSm":
+        return TABLET_SM_MAX_PAGE_RANGE;
+      case "desktopSm":
+        return DESKTOP_SM_MAX_PAGE_RANGE;
       default:
-        return MOBILESM_MAX_PAGE_RANGE;
+        return MOBILE_XS_MAX_PAGE_RANGE;
     }
   };
 
@@ -108,7 +109,7 @@ export function PaginationButtons({
     // Current page: same pill shape + neutral border as containerIcon, but
     // no gradient fill so the background stays transparent.
     const wrapperClass = isCurrentPage
-      ? "relative flex items-center justify-between border border-color-neutral-700 rounded-full p-0.5 gap-1.5 tablet:gap-1"
+      ? "relative flex items-center justify-between border border-color-neutral-700 rounded-full p-0.5 gap-1.5 desktop-sm:gap-1"
       : containerIcon;
 
     return (

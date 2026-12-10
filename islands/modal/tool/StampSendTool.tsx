@@ -581,7 +581,7 @@ export function StampSendTool() {
               {/* Dropdown list */}
               {dropdown.isOpen && stamps.data.length > 0 && (
                 <ul
-                  class={`${inputFieldDropdown} max-h-[134px] ${dropdown.listClass}`}
+                  class={`${inputFieldDropdown} max-h-[199px] ${dropdown.listClass}`}
                 >
                   {stamps.data.map((stamp) => (
                     <li
@@ -590,12 +590,12 @@ export function StampSendTool() {
                         e.preventDefault();
                         handleStampSelect(stamp.stamp?.toString() ?? "");
                       }}
-                      class={inputFieldDropdownHover}
+                      class={`${inputFieldDropdownHover} gap-1.5`}
                     >
                       <img
                         src={`/api/v2/stamp/${stamp.stamp}/preview`}
                         alt=""
-                        class="w-5 h-5 rounded-sm object-contain pixelart flex-shrink-0"
+                        class="w-4 h-4 rounded-sm object-contain pixelart flex-shrink-0"
                         onError={handleImageError}
                       />
                       <div class="flex items-center justify-between flex-1 min-w-0">

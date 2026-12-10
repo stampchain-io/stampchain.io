@@ -13,27 +13,27 @@ import type {
   LeaderboardMetric,
 } from "$types/leaderboard.d.ts";
 
-// Columns: base 4, 420px 6, mobileMd 7, mobileLg 8, 880px 9,
-// tablet 14, desktop 16. Below tablet the card is the same width as a
-// collection card, so the column counts stay the same. From tablet up
-// the card is full width and the counts double.
+// Columns: base 4, mobile-sm 6, mobile-lg 7, tablet-sm 8, tablet-md 9,
+// desktop-sm 14, desktop-xl 16. Below desktop-sm the card is the same
+// width as a collection card, so the column counts stay the same. From
+// desktop-sm up the card is full width and the counts double.
 const GALLERY_IMAGE_VISIBILITY = [
   "",
   "",
   "",
   "",
-  "hidden min-[420px]:block",
-  "hidden min-[420px]:block",
-  "hidden mobileMd:block",
-  "hidden mobileLg:block",
-  "hidden min-[880px]:block",
-  "hidden tablet:block",
-  "hidden tablet:block",
-  "hidden tablet:block",
-  "hidden tablet:block",
-  "hidden tablet:block",
-  "hidden desktop:block",
-  "hidden desktop:block",
+  "hidden mobile-sm:block",
+  "hidden mobile-sm:block",
+  "hidden mobile-lg:block",
+  "hidden tablet-sm:block",
+  "hidden tablet-md:block",
+  "hidden desktop-sm:block",
+  "hidden desktop-sm:block",
+  "hidden desktop-sm:block",
+  "hidden desktop-sm:block",
+  "hidden desktop-sm:block",
+  "hidden desktop-xl:block",
+  "hidden desktop-xl:block",
 ];
 
 export function LeaderboardCard(
@@ -99,10 +99,10 @@ export function LeaderboardCard(
           <h6 class={`${text} block min-w-0`}>
             {entry.creatorName || (
               <>
-                <span class="mobileMd:hidden">
+                <span class="mobile-lg:hidden">
                   {abbreviateAddress(entry.address, 8)}
                 </span>
-                <span class="hidden mobileMd:inline">
+                <span class="hidden mobile-lg:inline">
                   {entry.address}
                 </span>
               </>
@@ -112,7 +112,7 @@ export function LeaderboardCard(
       </div>
 
       {entry.images.length > 0 && (
-        <div class="mt-3 grid grid-cols-4 min-[420px]:grid-cols-6 mobileMd:grid-cols-7 mobileLg:grid-cols-8 min-[880px]:grid-cols-9 tablet:grid-cols-[repeat(14,minmax(0,1fr))] desktop:grid-cols-[repeat(16,minmax(0,1fr))] gap-5">
+        <div class="mt-3 grid grid-cols-4 mobile-sm:grid-cols-6 mobile-lg:grid-cols-7 tablet-sm:grid-cols-8 tablet-md:grid-cols-9 desktop-sm:grid-cols-[repeat(14,minmax(0,1fr))] desktop-xl:grid-cols-[repeat(16,minmax(0,1fr))] gap-5">
           {entry.images.slice(0, 16).map((url, index) => (
             <div
               class={`w-full rounded-xl aspect-stamp overflow-hidden ${

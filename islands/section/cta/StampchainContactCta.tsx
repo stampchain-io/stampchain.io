@@ -28,16 +28,15 @@ export const StampchainContactCta = () => {
   /* ===== RENDER ===== */
   return (
     <div
-      class={`grid grid-cols-1 desktop:grid-cols-3 gap-7 items-end
+      class={`grid grid-cols-1 desktop-xl:grid-cols-3 gap-7 items-end
       max-w-desktop w-full mx-auto ${containerBackground}`}
     >
-      <div class="col-span1 desktop:col-span-2">
+      <div class="col-span1 desktop-xl:col-span-2">
         {/* ===== HEADER SECTION ===== */}
         <h3 class={titleNeutral}>STAMPCHAIN</h3>
         <h4 class={subtitleNeutral}>
-          <span class="hidden min-[420px]:inline">THE&nbsp;</span>
-          CREATORS OF{" "}
-          <span class="hidden min-[520px]:inline">BITCOIN&nbsp;</span>
+          <span class="hidden mobile-sm:inline">THE&nbsp;</span>
+          CREATORS OF <span class="hidden mobile-md:inline">BITCOIN&nbsp;</span>
           STAMPS
         </h4>
         {/* ===== CONTENT SECTION ===== */}

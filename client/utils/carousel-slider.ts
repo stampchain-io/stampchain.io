@@ -53,7 +53,7 @@ const CAROUSEL_CONFIG = {
   },
 
   BREAKPOINTS: {
-    MOBILE_LG: 768, // Match mobileLg breakpoint
+    TABLET_SM: 768,
   },
 } as const;
 
@@ -179,7 +179,7 @@ export default function createCarouselSlider(
   if (!swiperEl) return undefined;
 
   const isMobile =
-    (globalThis as any).innerWidth < CAROUSEL_CONFIG.BREAKPOINTS.MOBILE_LG;
+    (globalThis as any).innerWidth < CAROUSEL_CONFIG.BREAKPOINTS.TABLET_SM;
 
   const swiper = new Swiper(swiperEl, {
     modules: [Autoplay, Pagination],
@@ -206,7 +206,7 @@ export default function createCarouselSlider(
       el: ".swiper-pagination",
       clickable: true,
       renderBullet: function (_index, className) {
-        return '<div class="w-6 h-1 bg-color-purple-semilight ' + className +
+        return '<div class="w-6 h-1 bg-color-primary-400 ' + className +
           '"></div>';
       },
     },
@@ -249,7 +249,7 @@ export default function createCarouselSlider(
 
       progress: function (swiper: SwiperType) {
         const containerWidth = (el as any).offsetWidth;
-        const isMobile = containerWidth < CAROUSEL_CONFIG.BREAKPOINTS.MOBILE_LG;
+        const isMobile = containerWidth < CAROUSEL_CONFIG.BREAKPOINTS.TABLET_SM;
         const { baseWidth } = calculateDimensions(containerWidth);
         const centerX = containerWidth / 2;
 

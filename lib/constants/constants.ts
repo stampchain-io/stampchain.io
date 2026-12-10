@@ -1,12 +1,20 @@
 import type { ROOT_DOMAIN_TYPES } from "$types/base.d.ts";
 
 /* ===== BREAKPOINTS ===== */
+// CamelCase of the kebab-case screens in tailwind.config.ts.
+// mobileXs is JS-only (no Tailwind screen).
 export const BREAKPOINTS = {
-  desktop: 1440,
-  tablet: 1024,
-  mobileLg: 768,
-  mobileMd: 568,
-  mobileSm: 360,
+  desktopXl: 1440,
+  desktopLg: 1280,
+  desktopMd: 1080,
+  desktopSm: 1024,
+  tabletLg: 940,
+  tabletMd: 880,
+  tabletSm: 768,
+  mobileLg: 580,
+  mobileMd: 520,
+  mobileSm: 420,
+  mobileXs: 360,
 };
 
 /* ===== FEE CONSTANTS ===== */

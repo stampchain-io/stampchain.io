@@ -78,7 +78,7 @@ export function CreateStampRecursiveHeader(
             />
           </div>
 
-          <div class={`${containerIcon} gap-1.5 tablet:gap-1`}>
+          <div class={`${containerIcon} gap-1.5 desktop-sm:gap-1`}>
             <PlaceholderIcon
               name="ruler"
               label="Rulers"

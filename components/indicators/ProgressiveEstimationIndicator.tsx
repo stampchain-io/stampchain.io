@@ -65,14 +65,14 @@ export function ProgressiveEstimationIndicator({
             </div>
 
             {/* Current phase text */}
-            <span className="hidden min-[420px]:inline mt-[1px] ml-2 font-norma1 text-[8px] text-color-primary-500 tracking-wider">
+            <span className="hidden mobile-sm:inline mt-[1px] ml-2 font-norma1 text-[8px] text-color-primary-500 tracking-wider">
               {currentPhase === "instant" && "ROUGH"}
               {currentPhase === "smart" && "SMART"}
               {currentPhase === "exact" && "EXACT"}
             </span>
 
             {/* Mobile-only emoji */}
-            <span className="inline min-[420px]:hidden">
+            <span className="inline mobile-sm:hidden">
               {currentPhase === "instant" && ""}
               {currentPhase === "smart" && ""}
               {currentPhase === "exact" && ""}
@@ -98,10 +98,10 @@ export function ProgressiveEstimationIndicator({
               <div className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse" />
               <div className="absolute inset-0 w-1.5 h-1.5 bg-blue-400 rounded-full animate-ping opacity-20" />
             </div>
-            <span className="hidden sm:inline text-xs text-color-neutral-400 font-normal opacity-80">
+            <span className="hidden min-[640px]:inline text-xs text-color-neutral-400 font-normal opacity-80">
               Smart UTXO analysis
             </span>
-            <span className="inline sm:hidden text-blue-400 text-xs opacity-80">
+            <span className="inline min-[640px]:hidden text-blue-400 text-xs opacity-80">
               💡
             </span>
           </div>
@@ -121,10 +121,10 @@ export function ProgressiveEstimationIndicator({
               <div className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
               <div className="absolute inset-0 w-1.5 h-1.5 bg-green-400 rounded-full animate-ping opacity-20" />
             </div>
-            <span className="hidden sm:inline text-xs text-green-300 font-normal opacity-90">
+            <span className="hidden min-[640px]:inline text-xs text-green-300 font-normal opacity-90">
               Exact fee calculation
             </span>
-            <span className="inline sm:hidden text-green-400 text-xs opacity-80">
+            <span className="inline min-[640px]:hidden text-green-400 text-xs opacity-80">
               🎯
             </span>
           </div>
@@ -141,10 +141,10 @@ export function ProgressiveEstimationIndicator({
         <div className="relative group/pill">
           <div className="flex items-center gap-2 bg-red-900/95 backdrop-blur-sm rounded-full px-3 py-1.5 shadow-sm border border-red-500/20">
             <div className="w-1.5 h-1.5 bg-red-400 rounded-full"></div>
-            <span className="hidden sm:inline text-xs text-red-300 font-normal opacity-90">
+            <span className="hidden min-[640px]:inline text-xs text-red-300 font-normal opacity-90">
               Estimation error
             </span>
-            <span className="inline sm:hidden text-red-400 text-xs opacity-80">
+            <span className="inline min-[640px]:hidden text-red-400 text-xs opacity-80">
               ⚠️
             </span>
             <button

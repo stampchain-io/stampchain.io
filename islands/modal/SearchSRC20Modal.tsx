@@ -203,10 +203,10 @@ function SearchContent({
                         />
                       </div>
                       <div class="flex flex-col flex-1 min-w-0">
-                        <span class="text-sm font-medium text-color-grey-light">
+                        <span class="text-sm font-medium text-color-neutral-200">
                           VIEW WALLET
                         </span>
-                        <span class="text-xs text-color-grey truncate">
+                        <span class="text-xs text-color-neutral-500 truncate">
                           {result.address?.startsWith("bc1p")
                             ? abbreviateAddress(result.address, 20)
                             : result.address}
@@ -230,10 +230,10 @@ function SearchContent({
                         class="w-10 h-10 rounded object-contain pixelart"
                       />
                       <div class="flex flex-col flex-1">
-                        <span class="text-sm font-medium text-color-grey-light uppercase">
+                        <span class="text-sm font-medium text-color-neutral-200 uppercase">
                           {result.tick}
                         </span>
-                        <span class="text-xs text-color-grey uppercase">
+                        <span class="text-xs text-color-neutral-500 uppercase">
                           {result.progress ? `${result.progress}% Minted` : ""}
                           {result.holders ? ` · ${result.holders} Holders` : ""}
                         </span>

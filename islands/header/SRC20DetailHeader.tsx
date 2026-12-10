@@ -1,7 +1,6 @@
 /* ===== SRC20 DETAIL HEADER COMPONENT ===== */
-import { ExplorerLink } from "$components/layout/ExplorerLink.tsx";
-import { showMarketData, txExplorerUrl } from "$lib/utils/chain/clientChain.ts";
 import { Button } from "$button";
+import { ExplorerLink } from "$components/layout/ExplorerLink.tsx";
 import { Icon, PlaceholderImage } from "$icon";
 import {
   body,
@@ -12,6 +11,7 @@ import {
   StatItem,
   transitionAll,
 } from "$layout";
+import { showMarketData, txExplorerUrl } from "$lib/utils/chain/clientChain.ts";
 import { unicodeEscapeToEmoji } from "$lib/utils/ui/formatting/emojiUtils.ts";
 import {
   abbreviateAddress,
@@ -188,16 +188,16 @@ export function SRC20DetailHeader({
 
   const progressBar = (
     <div
-      class={`flex flex-col-reverse min-[460px]:flex-row items-center gap-1 min-[460px]:gap-3`}
+      class={`flex flex-col-reverse min-[480px]:flex-row items-center gap-1 min-[480px]:gap-3`}
     >
-      <div class="w-24 min-[420px]:w-[140px] min-[460px]:w-[50px] min-[520px]:w-[90px] mobileMd:w-36 min-[640px]:w-40 mobileLg:w-20 min-[880px]:w-40 tablet:w-60 h-2 tablet:h-1.5 rounded-full bg-color-neutral-800 overflow-hidden">
+      <div class="w-24 mobile-sm:w-[160px] min-[480px]:w-[50px] mobile-md:w-[90px] mobile-lg:w-36 min-[640px]:w-40 tablet-sm:w-24 tablet-md:w-40 desktop-sm:w-60 h-2 desktop-sm:h-1.5 rounded-full bg-color-neutral-800 overflow-hidden">
         <div
           class={`h-full rounded-full bg-gradient-to-r from-color-primary-500 via-color-primary-400 to-color-primary-300 ${transitionAll}`}
           style={{ width: `${Math.min(Math.round(progress), 100)}%` }}
         />
       </div>
       <span
-        class={`-mt-1 min-[460px]:-mt-0 min-[460px]:mr-5 ${valueSm} !text-xs min-[460px]:!text-sm`}
+        class={`-mt-1 min-[480px]:-mt-0 min-[480px]:mr-5 ${valueSm} !text-xs min-[480px]:!text-sm`}
       >
         {progress.toFixed(1)}%
       </span>
@@ -227,8 +227,8 @@ export function SRC20DetailHeader({
       <div class={`${body} ${containerGap}`}>
         {/* ===== TOKEN INFO CARD ===== */}
         <div class={`relative ${container1} p-0.5 flex-wrap`}>
-          {/* ===== MOBILE LAYOUT (base, below mobileLg) ===== */}
-          <div class="flex flex-col gap-3 mobileLg:hidden">
+          {/* ===== MOBILE LAYOUT (base, below tablet-sm) ===== */}
+          <div class="flex flex-col gap-3 tablet-sm:hidden">
             {/* Row 1: image + ticker ... price pill / progress pill */}
             <div class="flex items-center justify-between gap-5">
               {tokenImageAndName}
@@ -238,7 +238,7 @@ export function SRC20DetailHeader({
                     ? (
                       <>
                         {progressBar}
-                        <div class="hidden min-[460px]:block">
+                        <div class="hidden min-[480px]:block">
                           {mintButton}
                         </div>
                       </>
@@ -246,7 +246,7 @@ export function SRC20DetailHeader({
                     : (
                       <>
                         {pricePill}
-                        <div class="hidden min-[460px]:block mr-2.5">
+                        <div class="hidden min-[480px]:block mr-2.5">
                           {changePill}
                         </div>
                       </>
@@ -260,7 +260,7 @@ export function SRC20DetailHeader({
               {isMinting
                 ? (
                   <>
-                    <div class="flex-1 hidden min-[460px]:flex">
+                    <div class="flex-1 hidden min-[480px]:flex">
                       <StatItem
                         label="HOLDERS"
                         value={holdersValue}
@@ -271,17 +271,17 @@ export function SRC20DetailHeader({
                       <StatItem
                         label="SUPPLY"
                         value={supplyValue}
-                        class="text-left min-[460px]:text-center"
+                        class="text-left min-[480px]:text-center"
                       />
                     </div>
                     <div class="flex-1">
                       <StatItem
                         label="LIMIT"
                         value={limitValue}
-                        class="text-center min-[460px]:text-right text-color-neutral-400"
+                        class="text-center min-[480px]:text-right text-color-neutral-400"
                       />
                     </div>
-                    <div class="flex min-[460px]:hidden -mr-2.5">
+                    <div class="flex min-[480px]:hidden -mr-2.5">
                       {mintButton}
                     </div>
                   </>
@@ -311,9 +311,9 @@ export function SRC20DetailHeader({
                         label="SUPPLY"
                         value={supplyValue}
                         align="right"
-                        class="hidden min-[460px]:block text-color-neutral-400"
+                        class="hidden min-[480px]:block text-color-neutral-400"
                       />
-                      <div class="flex min-[460px]:hidden -mr-2.5">
+                      <div class="flex min-[480px]:hidden -mr-2.5">
                         {changePill}
                       </div>
                     </div>
@@ -322,8 +322,8 @@ export function SRC20DetailHeader({
             </div>
           </div>
 
-          {/* ===== DESKTOP LAYOUT (mobileLg and up) ===== */}
-          <div class="hidden mobileLg:flex flex-col gap-3">
+          {/* ===== DESKTOP LAYOUT (tablet-sm and up) ===== */}
+          <div class="hidden tablet-sm:flex flex-col gap-3">
             <div class="flex flex-row w-full items-center justify-between">
               {tokenImageAndName}
 
@@ -412,7 +412,7 @@ export function SRC20DetailInfo({ deployment }: SRC20DetailInfoProps) {
   const deployDateValue = (
     <>
       {deployDatePart.toUpperCase()}
-      <span class="hidden min-[420px]:inline">
+      <span class="hidden mobile-sm:inline">
         {" - "}
         {deployTimePart.toUpperCase()}
       </span>
@@ -453,7 +453,7 @@ export function SRC20DetailInfo({ deployment }: SRC20DetailInfoProps) {
   );
 
   const socialLinks = (
-    <div class="float-right -mt-1.5 -mr-2 ml-4 flex shrink-0 justify-end items-start gap-2 tablet:gap-1 w-fit">
+    <div class="float-right -mt-1.5 -mr-2 ml-4 flex shrink-0 justify-end items-start gap-2 desktop-sm:gap-1 w-fit">
       {deployment.x && (
         <Icon
           type="iconButton"

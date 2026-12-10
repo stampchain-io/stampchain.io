@@ -28,10 +28,10 @@ The Text system provides a comprehensive typography solution with consistent sty
 │  - Navigation: 10 variants (desktop/mobile/footer)  │
 │  - Titles: 3 variants (neutral/primary/secondary)   │
 │  - Subtitles: 3 variants                            │
-│  - Headings: 6 variants with links                  │
+│  - Headings: 3 variants with links                  │
 │  - Body: 9 sizes + link/underline variants          │
-│  - Labels: 10 variants (incl. responsive function)  │
-│  - Values: 19 variants (neutral/purple/dark/glow)   │
+│  - Labels: 9 variants (incl. responsive function)   │
+│  - Values: 18 variants (neutral/purple/dark/glow)   │
 │  - Special: 7 utility styles (eyebrows, tagline...) │
 │  - Cards: 10 specialized card text styles           │
 └────────────────┬────────────────────────────────────┘
@@ -155,12 +155,6 @@ color-secondary-400  // #FB923C - prices, card price text
 // Semantic Colors (for value indicators)
 color-green-400  // #4ADE80 (positive values)
 color-red-400    // #F87171 (negative values)
-
-// Legacy palettes (still used by a few label/value styles)
-color-grey-light    // #D4D4D4
-color-grey          // #737373
-color-purple        // #D946EF
-color-purple-light  // #F0ABFC
 ```
 
 ### Gradient System
@@ -177,7 +171,7 @@ Gradient headings use three direction-agnostic gradient utilities defined as CSS
 
 | Effect | Implementation | Use Case |
 |--------|---------------|----------|
-| **color-gradient-hover** | Gradient stops transition to solid `color-primary-400` on hover | Interactive gradient headings (`headingGreyLDLink`, `headingGreyDLLink`) |
+| **color-gradient-hover** | Gradient stops transition to solid `color-primary-400` on hover | Interactive gradient headings (`headingNeutralGradientLink`) |
 | **transitionColors** | 200ms color transition | Smooth hover animations on solid-color text |
 | **group-hover:text-color-hover** | Solid color swap on hover | Nav links, card text (hover color = `color-primary-400` / #E879F9) |
 | **link-neutral-200-bold** | Growing underline animation | Text links (`textLinkUnderline`) |
@@ -202,7 +196,7 @@ logoFooter: "font-black italic tracking-wide text-3xl text-color-primary-400 sel
 #### Desktop Navigation
 ```typescript
 // Header nav link
-navLinkDesktop: "mt-0.5 font-normal tablet:font-normal text-sm tablet:text-xs uppercase text-color-neutral-400 group-hover:text-color-hover tracking-[0.01rem] transition-colors duration-200 cursor-pointer select-none whitespace-nowrap"
+navLinkDesktop: "mt-0.5 font-normal desktop-sm:font-normal text-sm desktop-sm:text-xs uppercase text-color-neutral-400 group-hover:text-color-hover tracking-[0.01rem] transition-colors duration-200 cursor-pointer select-none whitespace-nowrap"
 // Default: #A3A3A3 | Hover: #E879F9
 
 // Active state
@@ -227,7 +221,7 @@ navLinkMobile: "font-light text-xl uppercase text-color-neutral-400 hover:text-c
 navLinkActiveMobile: `${navLinkMobile} text-color-hover !cursor-default`
 
 // Mobile submenu link
-navSublinkMobile: "font-semibold text-sm tablet:text-xs uppercase text-color-neutral-500 hover:text-color-hover tracking-wide transition-colors duration-200 cursor-pointer select-none whitespace-nowrap"
+navSublinkMobile: "font-semibold text-sm desktop-sm:text-xs uppercase text-color-neutral-500 hover:text-color-hover tracking-wide transition-colors duration-200 cursor-pointer select-none whitespace-nowrap"
 // Default: #737373 | Hover: #E879F9
 
 // Mobile submenu active
@@ -237,11 +231,11 @@ navSublinkActiveMobile: `${navSublinkMobile} !text-color-hover !cursor-default`
 #### Footer Navigation
 ```typescript
 // Transparent text for overlay use (paired with navLinkFooterOverlay wrapper)
-navLinkFooter: "font-normal text-[0.8125rem] tablet:text-xs uppercase hover:text-color-hover tracking-tight transition-colors duration-200 cursor-pointer select-none whitespace-nowrap"
+navLinkFooter: "font-normal text-[0.8125rem] desktop-sm:text-xs uppercase hover:text-color-hover tracking-tight transition-colors duration-200 cursor-pointer select-none whitespace-nowrap"
 // Hover: #E879F9
 
 // Footer overlay gradient wrapper
-navLinkFooterOverlay: "bg-gradient-to-b tablet:bg-gradient-to-r from-color-neutral-400 via-color-neutral-400 to-color-neutral-500 text-transparent bg-clip-text"
+navLinkFooterOverlay: "bg-gradient-to-b desktop-sm:bg-gradient-to-r from-color-neutral-400 via-color-neutral-400 to-color-neutral-500 text-transparent bg-clip-text"
 // Gradient: #A3A3A3 → #A3A3A3 → #737373
 ```
 
@@ -277,32 +271,20 @@ subtitleSecondary: "... text-color-secondary-300 select-none whitespace-nowrap"
 // Color: #FDBA74
 ```
 
-### Heading Styles (6 variants)
+### Heading Styles (3 variants)
 
 ```typescript
-// Large grey heading (about page donate section)
-headingGrey2: "font-black text-3xl mobileLg:text-4xl text-color-grey-light tracking-wide select-none whitespace-nowrap"
-// Color: #D4D4D4
-
 // Grey gradient heading, light-to-dark
-headingGreyLD: "font-bold text-xl bg-gradient-to-r color-neutral-gradient tracking-wide inline-block w-fit relative select-none whitespace-nowrap"
+headingNeutralGradient: "font-bold text-xl bg-gradient-to-r color-neutral-gradient tracking-wide inline-block w-fit relative select-none whitespace-nowrap"
 // Gradient: #D4D4D4 → #A3A3A3 → #525252
 
 // Grey gradient heading with link (media page / howto "keep reading" / accordion titles)
-headingGreyLDLink: "font-bold text-lg bg-gradient-to-r color-neutral-gradient color-gradient-hover tracking-wide inline-block w-fit relative cursor-pointer select-none whitespace-nowrap"
+headingNeutralGradientLink: "font-bold text-lg bg-gradient-to-r color-neutral-gradient color-gradient-hover tracking-wide inline-block w-fit relative cursor-pointer select-none whitespace-nowrap"
 // Gradient: #D4D4D4 → ... → #525252 | Hover: #E879F9 solid
-
-// Grey gradient heading, dark-to-light with link (collection/stamp detail pages)
-headingGreyDLLink: "font-bold text-lg bg-gradient-to-l color-neutral-gradient color-gradient-hover tracking-wide inline-block w-fit relative -mt-1 cursor-pointer select-none whitespace-nowrap"
-// Gradient: #525252 → ... → #D4D4D4 | Hover: #E879F9 solid
 
 // Standard grey heading (howto pages / donate CTA)
 headingGrey: "font-bold text-2xl text-color-neutral-300 cursor-default select-none whitespace-nowrap"
 // Color: #D4D4D4
-
-// Purple gradient heading (team banner gallery)
-headingPurpleLD: "font-black text-sm mobileMd:text-lg bg-gradient-to-r color-primary-gradient tracking-wide inline-block w-fit text-center mt-3 mobileMd:mt-4 mobileLg:mt-5 mb-1 mobileMd:mb-0 select-none whitespace-nowrap"
-// Gradient: #F0ABFC → #E879F9 → #C026D3
 ```
 
 ### Body Text Styles (9 variants)
@@ -327,7 +309,7 @@ textLinkUnderline: "font-bold text-base text-color-neutral-200 link-neutral-200-
 // Base: #E5E5E5 with underline animation
 ```
 
-### Label Styles (10 variants)
+### Label Styles (9 variants)
 
 Most labels use `text-color-neutral-500` (#737373) for subdued secondary text:
 
@@ -341,21 +323,18 @@ labelLg: "font-light text-color-neutral-500 tracking-wide text-lg select-none wh
 labelXl: "font-light text-color-neutral-500 tracking-wide text-xl select-none whitespace-nowrap"
 
 // Responsive variant
-labelXsR: "font-light text-color-neutral-500 tracking-wide text-xs tablet:text-[0.625rem] select-none whitespace-nowrap"    // Filter file type labels
+labelXsR: "font-light text-color-neutral-500 tracking-wide text-xs desktop-sm:text-[0.625rem] select-none whitespace-nowrap"    // Filter file type labels
 
-// Legacy-color variants
-labelLightSm: "font-light text-sm text-color-grey select-none whitespace-nowrap"
-// Color: #737373
-
-labelSmPurple: "font-light text-sm text-color-purple-light tracking-wide mb-0.5 select-none whitespace-nowrap"
-// Color: #F0ABFC
+// Primary variant
+labelSmPrimary: "font-light text-sm text-color-primary-400 tracking-wide mb-0.5 select-none whitespace-nowrap"
+// Color: #E879F9
 
 // Logic-based responsive (filter labels)
 // Uses text-color-primary-400 (checked) and text-color-neutral-400 (unchecked), hover text-color-hover
 labelLogicResponsive: (checked, canHoverSelected) => string
 ```
 
-### Value Styles (19 variants)
+### Value Styles (18 variants)
 
 #### Neutral Variants
 Primary value text color is `text-color-neutral-200` (#E5E5E5):
@@ -365,18 +344,13 @@ valueXs: "font-medium text-color-neutral-200 text-xs select-none whitespace-nowr
 valueSm: "font-medium text-color-neutral-200 text-sm select-none whitespace-nowrap"
 value: "font-medium text-color-neutral-200 text-base select-none whitespace-nowrap"
 valueLg: "font-medium text-color-neutral-200 text-lg select-none whitespace-nowrap"
+valueXl: "font-black text-xl text-color-neutral-200 -mt-1 select-none whitespace-nowrap"
+value2xl: "font-black text-2xl text-color-neutral-200 -mt-1 select-none whitespace-nowrap"
+value3xl: "font-black text-3xl text-color-neutral-200 -mt-1 select-none whitespace-nowrap"
 
 // Link variant
 valueSmLink: "font-medium text-color-neutral-200 text-sm hover:text-color-hover transition-colors duration-200 cursor-pointer w-full select-none whitespace-nowrap"
 // Hover: #E879F9
-```
-
-#### Legacy-Color (Grey) Variants
-```typescript
-valueXl: "font-black text-xl text-color-grey-light -mt-1 select-none whitespace-nowrap"
-value2xl: "font-black text-2xl text-color-grey-light -mt-1 select-none whitespace-nowrap"
-value3xl: "font-black text-3xl text-color-grey-light -mt-1 select-none whitespace-nowrap"
-// Color: #D4D4D4
 ```
 
 #### Transparent Variants
@@ -388,13 +362,9 @@ value3xlTransparent: "font-black text-3xl -mt-1 select-none whitespace-nowrap"
 ```
 
 #### Purple Variants
-Using the legacy purple color name (team banner gallery / about header):
+Glow effects with purple stroke (about page header):
 
 ```typescript
-valueSmPurple: "font-medium text-xs text-color-purple text-center wcursor-default select-none whitespace-nowrap"
-// Color: #D946EF
-
-// Glow effects with purple stroke (about page header)
 value2xlPurpleGlow: "font-black text-2xl text-black text-stroke-glow-small cursor-default select-none whitespace-nowrap"
 value5xlPurpleGlow: "font-black text-5xl text-black text-stroke-glow-small cursor-default select-none whitespace-nowrap"
 value7xlPurpleGlow: "font-black text-7xl text-black text-stroke-glow-large cursor-default select-none whitespace-nowrap"
@@ -423,17 +393,17 @@ valueNeutral: "text-color-neutral-400"   // #A3A3A3 - Neutral state
 
 ```typescript
 // Eyebrow text (descriptive text above icons, links, etc.)
-eyebrowNeutral: "font-bold text-xs tablet:text-[0.625rem] text-color-neutral-700 tracking-wider cursor-default select-none whitespace-nowrap"
+eyebrowNeutral: "font-bold text-xs desktop-sm:text-[0.625rem] text-color-neutral-700 tracking-wider cursor-default select-none whitespace-nowrap"
 // Color: #404040
 
-eyebrowPrimary: "font-bold text-sm tablet:text-[0.625rem] text-color-primary-300 tracking-wider cursor-default select-none whitespace-nowrap"
+eyebrowPrimary: "font-bold text-sm desktop-sm:text-[0.625rem] text-color-primary-300 tracking-wider cursor-default select-none whitespace-nowrap"
 // Color: #F0ABFC
 
-eyebrowSecondary: "font-bold text-sm tablet:text-[0.625rem] text-color-secondary-300 tracking-wider cursor-default select-none whitespace-nowrap"
+eyebrowSecondary: "font-bold text-sm desktop-sm:text-[0.625rem] text-color-secondary-300 tracking-wider cursor-default select-none whitespace-nowrap"
 // Color: #FDBA74
 
 // Positioning helper for the filter file type eyebrow
-eyebrowPositionFilter: "flex justify-end mt-1 tablet:mt-0 -mb-5 tablet:-mb-4"
+eyebrowPositionFilter: "flex justify-end mt-1 desktop-sm:mt-0 -mb-5 desktop-sm:-mb-4"
 
 // Footer tagline
 tagline: "font-regular text-xs text-color-neutral-400 select-none whitespace-nowrap"
@@ -450,7 +420,7 @@ toggleSymbol: "font-bold text-[10px] text-black cursor-default select-none white
 ### Card Text Styles (10 variants)
 
 ```typescript
-cardStampNumber: "font-extrabold text-base min-[420px]:text-lg text-color-neutral-200 group-hover:text-color-hover tracking-wide truncate max-w-[97%] select-none whitespace-nowrap"
+cardStampNumber: "font-extrabold text-base mobile-sm:text-lg text-color-neutral-200 group-hover:text-color-hover tracking-wide truncate max-w-[97%] select-none whitespace-nowrap"
 // Default: #E5E5E5 | Hover: #E879F9
 
 cardRowStampNumber: "font-extrabold text-sm text-color-neutral-200 group-hover:text-color-hover tracking-wide truncate max-w-[97%] select-none whitespace-nowrap"
@@ -475,10 +445,10 @@ cardEyebrowNeutral: "font-bold text-[0.625rem] text-color-neutral-600 tracking-w
 // Color: #525252
 
 // Compact card variant styles
-cardStampNumberCompact: "font-extrabold text-sm min-[420px]:text-base text-color-neutral-200 group-hover:text-color-hover tracking-wide truncate select-none whitespace-nowrap max-w-full"
+cardStampNumberCompact: "font-extrabold text-sm mobile-sm:text-base text-color-neutral-200 group-hover:text-color-hover tracking-wide truncate select-none whitespace-nowrap max-w-full"
 // Default: #E5E5E5 | Hover: #E879F9
 
-cardPriceCompact: "font-medium text-[0.625rem] mobileLg:text-xs text-color-secondary-400 text-nowrap select-none whitespace-nowrap"
+cardPriceCompact: "font-medium text-[0.625rem] tablet-sm:text-xs text-color-secondary-400 text-nowrap select-none whitespace-nowrap"
 // Color: #FB923C
 ```
 
@@ -522,12 +492,9 @@ export type TextStyles = {
   subtitleSecondary: string;
 
   // Heading styles
-  headingGrey2: string;
-  headingGreyLD: string;
-  headingGreyLDLink: string;
-  headingGreyDLLink: string;
+  headingNeutralGradient: string;
+  headingNeutralGradientLink: string;
   headingGrey: string;
-  headingPurpleLD: string;
 
   // Body text styles
   textXxs: string;
@@ -548,8 +515,7 @@ export type TextStyles = {
   labelLg: string;
   labelXl: string;
   labelXsR: string;
-  labelLightSm: string;
-  labelSmPurple: string;
+  labelSmPrimary: string;
   labelLogicResponsive: (checked: boolean, canHoverSelected: boolean) => string;
 
   // Value styles
@@ -563,7 +529,6 @@ export type TextStyles = {
   value3xl: string;
   value2xlTransparent: string;
   value3xlTransparent: string;
-  valueSmPurple: string;
   value2xlPurpleGlow: string;
   value5xlPurpleGlow: string;
   value7xlPurpleGlow: string;
@@ -656,12 +621,12 @@ export function StatsDisplay({ label, value }) {
 
 ### Interactive Link
 ```tsx
-import { headingGreyLDLink } from "$text";
+import { headingNeutralGradientLink } from "$text";
 
 export function ArticleHeading({ title, href }) {
   return (
     <a href={href}>
-      <h3 class={headingGreyLDLink}>{title}</h3>
+      <h3 class={headingNeutralGradientLink}>{title}</h3>
     </a>
   );
 }
@@ -765,7 +730,7 @@ export const textSmLink =
 // Base: #E5E5E5 | Hover: #E879F9
 
 // Example with gradient
-export const headingGreyLDLink =
+export const headingNeutralGradientLink =
   `font-bold text-lg bg-gradient-to-r color-neutral-gradient color-gradient-hover tracking-wide inline-block w-fit relative cursor-pointer ${select}`;
 // Gradient: #D4D4D4 → #A3A3A3 → #525252 | Hover: #E879F9 solid
 ```
@@ -838,13 +803,13 @@ Rendered with compiled styles
 
 ```typescript
 // Mobile-first approach with breakpoint modifiers
-"text-xs mobileMd:text-sm tablet:text-base desktop:text-lg"
+"text-xs mobile-lg:text-sm desktop-sm:text-base desktop-xl:text-lg"
 
 // Responsive font weights
-"font-semibold tablet:font-normal"
+"font-semibold desktop-sm:font-normal"
 
 // Responsive spacing
-"mt-1 tablet:mt-0 -mb-5 tablet:-mb-4"
+"mt-1 desktop-sm:mt-0 -mb-5 desktop-sm:-mb-4"
 ```
 
 ## SEO and Semantic HTML
@@ -857,8 +822,8 @@ The text system follows SEO best practices with proper heading structure:
 |-----|-----------|---------|------------|
 | **H1** | titleNeutral, titlePrimary | Page title | High - One per page, primary keyword |
 | **H2** | subtitleNeutral, subtitlePrimary | Major sections | High - Main subtopics, secondary keywords |
-| **H3** | headingGreyLD, headingGrey | Subsections | Medium - Supporting points, related keywords |
-| **H4** | headingGreyLDLink, headingGreyDLLink | Minor sections | Medium - Feature titles, UI sections |
+| **H3** | headingNeutralGradient, headingGrey | Subsections | Medium - Supporting points, related keywords |
+| **H4** | headingNeutralGradientLink | Minor sections | Medium - Feature titles, UI sections |
 | **H5** | labelSm, labelLg, valueLg | Data labels | Low - Data displays, component headers |
 | **H6** | labelXs, valueXs | Supplementary | Minimal - Footer text, misc content |
 
@@ -924,7 +889,7 @@ const myStyle: keyof TextStyles = "titleNeutral";
 ### Composition Patterns
 ```tsx
 // Combining with Tailwind utilities
-<h1 class={`${titleNeutral} mb-4 tablet:mb-6`}>Title</h1>
+<h1 class={`${titleNeutral} mb-4 desktop-sm:mb-6`}>Title</h1>
 
 // Dynamic style selection
 const navClass = isActive ? navLinkActiveDesktop : navLinkDesktop;
@@ -977,7 +942,7 @@ const navClass = isActive ? navLinkActiveDesktop : navLinkDesktop;
 ### Interactive Heading
 ```tsx
 <a href="/article">
-  <h3 class={headingGreyLDLink}>Article Title</h3>
+  <h3 class={headingNeutralGradientLink}>Article Title</h3>
 </a>
 ```
 
@@ -986,7 +951,7 @@ const navClass = isActive ? navLinkActiveDesktop : navLinkDesktop;
 ### Step 1: Define the Style
 ```typescript
 // Add to styles.ts
-export const newStyleName = `${textFont} text-lg tablet:text-xl text-color-primary-400 ${transitionColors}`;
+export const newStyleName = `${textFont} text-lg desktop-sm:text-xl text-color-primary-400 ${transitionColors}`;
 ```
 
 ### Step 2: Update Type Definition
@@ -1019,7 +984,7 @@ Add to appropriate category in this documentation with:
 **Solution**: Verify `color-gradient-hover` is included alongside the gradient class for gradient text, or that `transitionColors`/`hover:text-color-hover` is present for solid-color text. Ensure `cursor-pointer` is present.
 
 ### Issue: Text not responsive
-**Solution**: Use responsive size variants or add breakpoint modifiers. Check mobile-first order (base size → tablet: → desktop:).
+**Solution**: Use responsive size variants or add breakpoint modifiers. Check mobile-first order (base size, then `desktop-sm:`, then `desktop-xl:`).
 
 ### Issue: Text truncation not working
 **Solution**: Ensure parent container has defined width. Add `max-w-full` or `w-full` to parent. Verify the `truncate` class (or the exported `truncate` constant, `truncate max-w-[97%]`) is present.

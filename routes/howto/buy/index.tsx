@@ -2,15 +2,20 @@
 import { Head } from "$fresh/runtime.ts";
 import {
   Article,
+  AuthorSection,
   BUY_FAQ,
-  BUY_SRC20_IMPORTANT_NOTE,
+  BUY_IMPORTANT_NOTES,
   BUY_SRC20_STEPS,
-  BUY_STAMP_IMPORTANT_NOTE,
   BUY_STAMP_STEPS,
+  List,
+  StepList,
 } from "$section";
-import { headingGrey, text } from "$text";
+import { headingGrey } from "$text";
 
 /* ===== VERBATIM COPY (single source of truth for visible text + JSON-LD) ===== */
+const SUBTITLE = "BUY BITCOIN STAMPS & SRC-20 TOKENS";
+const HEADER_IMAGE = "/img/how-tos/stamping/00.png";
+
 const LEAD =
   "There are two different kinds of Bitcoin Stamps assets, and you buy them in different places. Bitcoin Stamps — individual stamp artwork — are bought directly on stampchain.io through dispensers, which are automated on-chain sell orders. SRC-20 tokens — fungible tokens such as KEVIN — are traded on third-party marketplaces including OpenStamp, StampScan, and BitMart. stampchain.io is the Bitcoin Stamps ecosystem's reference explorer; it does not currently operate a fungible-token exchange.";
 
@@ -22,7 +27,10 @@ const SECTION_B_HEADING = "How to buy an SRC-20 token (for example, KEVIN)";
 const SECTION_B_INTRO =
   "SRC-20 fungible tokens are not sold directly on stampchain.io. Use stampchain.io to verify a token, then buy it on a third-party marketplace:";
 
-/* ===== JSON-LD STRUCTURED DATA ===== */
+/* ===== JSON-LD STRUCTURED DATA (steps derived from the shared step constants) ===== */
+const flattenText = (description: string | string[]): string =>
+  Array.isArray(description) ? description.join("\n") : description;
+
 const howToBuyStampLd = {
   "@context": "https://schema.org",
   "@type": "HowTo",
@@ -30,8 +38,9 @@ const howToBuyStampLd = {
   "description": SECTION_A_INTRO,
   "step": BUY_STAMP_STEPS.map((step) => ({
     "@type": "HowToStep",
-    "name": step,
-    "text": step,
+    "name": step.title,
+    "text": flattenText(step.description),
+    ...(step.image ? { "image": step.image } : {}),
   })),
 };
 
@@ -42,8 +51,9 @@ const howToBuySrc20Ld = {
   "description": SECTION_B_INTRO,
   "step": BUY_SRC20_STEPS.map((step) => ({
     "@type": "HowToStep",
-    "name": step,
-    "text": step,
+    "name": step.title,
+    "text": flattenText(step.description),
+    ...(step.image ? { "image": step.image } : {}),
   })),
 };
 
@@ -60,22 +70,122 @@ const faqPageLd = {
   })),
 };
 
-/* ===== ORDERED STEP LIST (text-only — the List component requires step images) ===== */
-function OrderedSteps({ steps }: { steps: string[] }) {
+/* ===== INTRODUCTION COMPONENT ===== */
+function IntroSection() {
   return (
-    <ol class={`${text} list-decimal list-outside pl-5 flex flex-col gap-2`}>
-      {steps.map((step, index) => <li key={index}>{step}</li>)}
-    </ol>
+    <div class="flex flex-col-reverse mobile-md:flex-row mobile-md:justify-between gap-5">
+      <div class="w-full mobile-md:w-3/4">
+        <p>
+          <b>{LEAD}</b>
+        </p>
+      </div>
+      <AuthorSection
+        name="TonyNL"
+        twitter="tonynlbtc"
+        website="https://linktr.ee/tonynl"
+        class="justify-end items-end w-full mobile-md:w-1/4"
+      />
+    </div>
   );
 }
 
-/* ===== IMPORTANT NOTE BLOCK ===== */
-function ImportantNote({ note }: { note: string }) {
+/* ===== STAMP DISPENSER STEPS ===== */
+function StampSteps() {
   return (
-    <div class="mt-3">
-      <p class={`${headingGrey} !text-color-grey-light mb-0`}>IMPORTANT</p>
-      <p class={text}>{note}</p>
-    </div>
+    <section class="mt-6">
+      <h2 class={`${headingGrey} !whitespace-normal`}>{SECTION_A_HEADING}</h2>
+      <p>{SECTION_A_INTRO}</p>
+      <StepList hasImportantNotes>
+        {BUY_STAMP_STEPS.map((step) => (
+          <List
+            key={step.title}
+            title={step.title}
+            description={step.description}
+          />
+        ))}
+      </StepList>
+      <p>
+        Browse the{" "}
+        <a
+          href="/marketplace?market=listings"
+          f-partial="/marketplace?market=listings"
+          class="link-neutral-200-bold"
+        >
+          stamp marketplace
+        </a>{" "}
+        to find a stamp with an open dispenser.
+      </p>
+    </section>
+  );
+}
+
+/* ===== SRC-20 MARKETPLACE STEPS ===== */
+function Src20Steps() {
+  return (
+    <section class="mt-6">
+      <h2 class={`${headingGrey} !whitespace-normal`}>{SECTION_B_HEADING}</h2>
+      <p>{SECTION_B_INTRO}</p>
+      <StepList hasImportantNotes>
+        {BUY_SRC20_STEPS.map((step) => (
+          <List
+            key={step.title}
+            title={step.title}
+            description={step.description}
+          />
+        ))}
+      </StepList>
+      <p>
+        Verify a token on the{" "}
+        <a
+          href="/src20"
+          f-partial="/src20"
+          class="link-neutral-200-bold"
+        >
+          SRC-20 explorer
+        </a>, then buy it on{" "}
+        <a
+          href="https://openstamp.io"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-neutral-200-bold"
+        >
+          OpenStamp
+        </a>,{" "}
+        <a
+          href="https://stampscan.xyz"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-neutral-200-bold"
+        >
+          StampScan
+        </a>, or{" "}
+        <a
+          href="https://www.bitmart.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-neutral-200-bold"
+        >
+          BitMart
+        </a>.
+      </p>
+    </section>
+  );
+}
+
+/* ===== FAQ (visible text drives the FAQPage JSON-LD above) ===== */
+function FaqSection() {
+  return (
+    <section class="mt-6">
+      <h2 class={`${headingGrey} !whitespace-normal`}>
+        FREQUENTLY ASKED QUESTIONS
+      </h2>
+      {BUY_FAQ.map((item) => (
+        <div key={item.question}>
+          <h3 class={`${headingGrey} !whitespace-normal`}>{item.question}</h3>
+          <p>{item.answer}</p>
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -97,88 +207,16 @@ export default function HowToBuy() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageLd) }}
         />
       </Head>
-
       <Article
-        title="HOW TO BUY BITCOIN STAMPS & SRC-20 TOKENS"
-        subtitle="TWO ASSETS, TWO PLACES TO BUY"
-        headerImage="/img/how-tos/stamping/00.png"
+        title="HOW-TO"
+        subtitle={SUBTITLE}
+        headerImage={HEADER_IMAGE}
+        importantNotes={BUY_IMPORTANT_NOTES}
       >
-        {/* ===== INTRO (extractable answer) ===== */}
-        <p>
-          <b>{LEAD}</b>
-        </p>
-
-        {/* ===== SECTION A — BUY A BITCOIN STAMP VIA A DISPENSER ===== */}
-        <section class="flex flex-col gap-3 mt-6">
-          <h2 class={headingGrey}>{SECTION_A_HEADING}</h2>
-          <p class={text}>{SECTION_A_INTRO}</p>
-          <OrderedSteps steps={BUY_STAMP_STEPS} />
-          <p class={text}>
-            Browse the{" "}
-            <a
-              href="/marketplace?market=listings"
-              f-partial="/marketplace?market=listings"
-              class="link-neutral-200-bold"
-            >
-              stamp marketplace
-            </a>{" "}
-            to find a stamp with an open dispenser.
-          </p>
-          <ImportantNote note={BUY_STAMP_IMPORTANT_NOTE} />
-        </section>
-
-        {/* ===== SECTION B — BUY AN SRC-20 TOKEN ===== */}
-        <section class="flex flex-col gap-3 mt-6">
-          <h2 class={headingGrey}>{SECTION_B_HEADING}</h2>
-          <p class={text}>{SECTION_B_INTRO}</p>
-          <OrderedSteps steps={BUY_SRC20_STEPS} />
-          <p class={text}>
-            Verify a token on the{" "}
-            <a
-              href="/src20"
-              f-partial="/src20"
-              class="link-neutral-200-bold"
-            >
-              SRC-20 explorer
-            </a>, then buy it on{" "}
-            <a
-              href="https://openstamp.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="link-neutral-200-bold"
-            >
-              OpenStamp
-            </a>,{" "}
-            <a
-              href="https://stampscan.xyz"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="link-neutral-200-bold"
-            >
-              StampScan
-            </a>, or{" "}
-            <a
-              href="https://www.bitmart.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="link-neutral-200-bold"
-            >
-              BitMart
-            </a>.
-          </p>
-          <ImportantNote note={BUY_SRC20_IMPORTANT_NOTE} />
-        </section>
-
-        {/* ===== FAQ (visible text drives the FAQPage JSON-LD above) ===== */}
-        <section class="flex flex-col gap-4 mt-6">
-          <h2 class={headingGrey}>FREQUENTLY ASKED QUESTIONS</h2>
-          {BUY_FAQ.map((item, index) => (
-            <div key={index} class="flex flex-col gap-1">
-              <h3 class={headingGrey}>{item.question}</h3>
-              <p class={text}>{item.answer}</p>
-            </div>
-          ))}
-        </section>
+        <IntroSection />
+        <StampSteps />
+        <Src20Steps />
+        <FaqSection />
       </Article>
     </>
   );

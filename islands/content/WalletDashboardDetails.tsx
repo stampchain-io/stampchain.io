@@ -238,7 +238,7 @@ function WalletOverview(
         <button
           type="button"
           ref={balanceButtonRef}
-          class="mb-7 mobileMd:mb-[34px]"
+          class="mb-7 mobile-lg:mb-[34px]"
           onClick={() => {
             setHideBalance(!hideBalance);
             setIsBalanceTooltipVisible(false);
@@ -289,18 +289,18 @@ function WalletOverview(
         </button>
       </div>
 
-      <div class="flex items-center pt-5 text-base mobileLg:text-lg text-color-purple-semilight font-medium select-none">
-        <h6 class="hidden tablet:block">
+      <div class="flex items-center pt-5 text-base tablet-sm:text-lg text-color-primary-400 font-medium select-none">
+        <h6 class="hidden desktop-sm:block">
           {abbreviateAddress(walletData.address, 12)}
         </h6>
-        <h6 class="hidden mobileLg:block tablet:hidden">
+        <h6 class="hidden tablet-sm:block desktop-sm:hidden">
           {abbreviateAddress(walletData.address, 10)}
         </h6>
-        <h6 class="block mobileLg:hidden">
+        <h6 class="block tablet-sm:hidden">
           {abbreviateAddress(walletData.address, 8)}
         </h6>
       </div>
-      <div class="flex pt-[3px] mobileMd:pt-1.5 gap-3 mobileLg:gap-[9px]">
+      <div class="flex pt-[3px] mobile-lg:pt-1.5 gap-3 tablet-sm:gap-[9px]">
         <div
           ref={copyButtonRef}
           class="relative"
@@ -417,14 +417,14 @@ function DashboardProfile() {
   return (
     <div class="flex flex-col">
       <div class="flex">
-        <div class="flex items-center justify-center relative -top-3 -left-3 mobileMd:-top-6 mobileMd:-left-6 w-[58px] h-[58px] mobileLg:w-[76px] mobileLg:h-[76px] bg-color-purple-semilight rounded-full">
+        <div class="flex items-center justify-center relative -top-3 -left-3 mobile-lg:-top-6 mobile-lg:-left-6 w-[58px] h-[58px] tablet-sm:w-[76px] tablet-sm:h-[76px] bg-color-primary-400 rounded-full">
           <img
             src="/img/banner/kevin.png"
             alt="Avatar"
-            class="w-[54px] h-[54px] mobileLg:w-[72px] mobileLg:h-[72px] rounded-full"
+            class="w-[54px] h-[54px] tablet-sm:w-[72px] tablet-sm:h-[72px] rounded-full"
           />
         </div>
-        <div class="flex ml-1.5 mobileMd:ml-0 mt-1.5 mobileMd:-mt-2 mobileLg:mt-0">
+        <div class="flex ml-1.5 mobile-lg:ml-0 mt-1.5 mobile-lg:-mt-2 tablet-sm:mt-0">
           <h5 class={titleNeutral}>
             ANONYMOUS
           </h5>
@@ -432,27 +432,27 @@ function DashboardProfile() {
       </div>
       <div class="flex justify-between">
         <div class="flex flex-col gap-0.5">
-          <h6 class="text-color-grey font-light text-base mobileLg:text-lg">
+          <h6 class="text-color-neutral-500 font-light text-base tablet-sm:text-lg">
             anonymous.btc
           </h6>
-          <h6 class="text-color-grey font-light text-base mobileLg:text-lg">
+          <h6 class="text-color-neutral-500 font-light text-base tablet-sm:text-lg">
             kevin.btc
           </h6>
-          <h6 class="text-color-grey font-light text-base mobileLg:text-lg">
+          <h6 class="text-color-neutral-500 font-light text-base tablet-sm:text-lg">
             pepe.btc
           </h6>
-          <h6 class="text-color-grey font-light text-base mobileLg:text-lg">
+          <h6 class="text-color-neutral-500 font-light text-base tablet-sm:text-lg">
             satoshi.btc
           </h6>
         </div>
         <div class="flex">
-          <h6 class="text-color-grey-semidark font-medium text-sm mobileLg:text-base">
+          <h6 class="text-color-neutral-600 font-medium text-sm tablet-sm:text-base">
             website // X
           </h6>
         </div>
       </div>
       <div class="flex justify-end">
-        <div class="flex flex-col gap-1.5 mobileMd:gap-3">
+        <div class="flex flex-col gap-1.5 mobile-lg:gap-3">
           <Icon
             type="iconButton"
             name="website"
@@ -509,7 +509,7 @@ function WalletStats(
 
   /* ===== RENDER ===== */
   return (
-    <div class="flex flex-col mobileLg:flex-row gap-3 mobileMd:gap-6">
+    <div class="flex flex-col tablet-sm:flex-row gap-3 mobile-lg:gap-6">
       <div class="flex flex-col w-full">
         <div class={containerBackground}>
           <StampStats
@@ -556,8 +556,8 @@ function StampStats(
 ) {
   /* ===== RENDER ===== */
   return (
-    <div class="flex flex-col gap-1.5 mobileLg:gap-3">
-      <div class="flex pb-1.5 mobileLg:pb-3">
+    <div class="flex flex-col gap-1.5 tablet-sm:gap-3">
+      <div class="flex pb-1.5 tablet-sm:pb-3">
         <StatTitle label="STAMPS" value={stampsTotal.toString()} />
       </div>
       <div class="flex justify-between">
@@ -596,8 +596,8 @@ function DispenserStats(
 ) {
   /* ===== RENDER ===== */
   return (
-    <div class="flex flex-col gap-1.5 mobileLg:gap-3">
-      <div class="flex pb-1.5 mobileLg:pb-3">
+    <div class="flex flex-col gap-1.5 tablet-sm:gap-3">
+      <div class="flex pb-1.5 tablet-sm:pb-3">
         <StatTitle label="LISTINGS" value={dispensers.open.toString()} />
       </div>
       <div class="flex justify-between">
@@ -625,8 +625,8 @@ function TokenStats(
 
   /* ===== RENDER ===== */
   return (
-    <div class="flex flex-col gap-1.5 mobileLg:gap-3">
-      <div class="flex pb-1.5 mobileLg:pb-3">
+    <div class="flex flex-col gap-1.5 tablet-sm:gap-3">
+      <div class="flex pb-1.5 tablet-sm:pb-3">
         <StatTitle label="TOKENS" value={src20Total?.toString()} />
       </div>
 
@@ -714,14 +714,14 @@ export default function WalletDashboardDetails({
 
   /* ===== RENDER ===== */
   return (
-    <div class="flex flex-col w-full gap-3 mobileMd:gap-6">
-      <div class="flex flex-col mobileLg:flex-row gap-3 mobileMd:gap-6">
-        <div class="flex flex-col w-full mobileLg:w-1/2 tablet:w-2/3">
+    <div class="flex flex-col w-full gap-3 mobile-lg:gap-6">
+      <div class="flex flex-col tablet-sm:flex-row gap-3 mobile-lg:gap-6">
+        <div class="flex flex-col w-full tablet-sm:w-1/2 desktop-sm:w-2/3">
           <div class={containerBackground}>
             <DashboardProfile />
           </div>
         </div>
-        <div class="flex flex-col w-full mobileLg:w-1/2 tablet:w-1/3">
+        <div class="flex flex-col w-full tablet-sm:w-1/2 desktop-sm:w-1/3">
           <div class={containerBackground}>
             <WalletOverview
               walletData={walletData}

@@ -186,5 +186,5 @@ export interface PaginationProps {
   prefix?: string;
   onPageChange?: (page: number) => void;
   /** Force a breakpoint layout instead of measuring the viewport. */
-  size?: "mobileSm" | "mobileMd" | "mobileLg" | "tablet";
+  size?: "mobileXs" | "mobileLg" | "tabletSm" | "desktopSm";
 }

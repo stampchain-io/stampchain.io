@@ -26,19 +26,19 @@ export const ScrollFadeRow = (
       <div
         ref={rowRef}
         onScroll={updateScrollFade}
-        class={`flex flex-row items-center w-full gap-3 overflow-x-auto tablet:overflow-x-visible scrollbar-hide ${className}`}
+        class={`flex flex-row items-center w-full gap-3 overflow-x-auto desktop-sm:overflow-x-visible scrollbar-hide ${className}`}
       >
         {children}
       </div>
 
       {/* Scroll fade masks - mobile only, shown only while scrollable in that direction */}
       <div
-        class={`pointer-events-none absolute inset-y-0 left-0 w-7.5 tablet:hidden bg-gradient-to-r from-color-neutral-950/80 to-transparent transition-opacity duration-150 ${
+        class={`pointer-events-none absolute inset-y-0 left-0 w-7.5 desktop-sm:hidden bg-gradient-to-r from-color-neutral-950/80 to-transparent transition-opacity duration-150 ${
           canScrollLeft ? "opacity-100" : "opacity-0"
         }`}
       />
       <div
-        class={`pointer-events-none absolute inset-y-0 right-0 w-7.5 tablet:hidden bg-gradient-to-l from-color-neutral-950/80 to-transparent transition-opacity duration-150 ${
+        class={`pointer-events-none absolute inset-y-0 right-0 w-7.5 desktop-sm:hidden bg-gradient-to-l from-color-neutral-950/80 to-transparent transition-opacity duration-150 ${
           canScrollRight ? "opacity-100" : "opacity-0"
         }`}
       />

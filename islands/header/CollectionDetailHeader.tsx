@@ -66,8 +66,8 @@ export const CollectionDetailHeader = (
     ? collection.creators[0]
     : null;
 
-  // Full (unabbreviated) address only fits comfortably at the mobileMd
-  // breakpoint - abbreviate at base and tablet+ where the row is tighter
+  // Full (unabbreviated) address only fits comfortably at mobile-lg
+  // (580). Abbreviate at base and from desktop-sm up, where the row is tighter.
   const creatorDisplay = creatorName ??
     (creatorAddress ? abbreviateAddress(creatorAddress, 6) : "ANONYMOUS");
 
@@ -105,13 +105,13 @@ export const CollectionDetailHeader = (
   );
 
   /* Clicking the info icon toggles the collection description tooltip.
-    Below mobileLg the pills move to their own row, leaving nothing for
+    Below tablet-sm the pills move to their own row, leaving nothing for
     the name row to justify against, so the wrapper grows to fill the
     row (flex-1) and the icon uses ml-auto to land at the far end; at
-    mobileLg+ flex-1 is dropped and the icon sits adjacent to the name
+    tablet-sm+ flex-1 is dropped and the icon sits adjacent to the name
     as before */
   const collectionImageAndName = (
-    <div class="flex items-center gap-3 min-w-0 flex-1 mobileLg:flex-none">
+    <div class="flex items-center gap-3 min-w-0 flex-1 tablet-sm:flex-none">
       {collectionImage}
       <h1 class={`mt-1 ml-2 min-w-0 ${titlePrimary} ${truncate}`}>
         {collection.collection_name.toUpperCase()}
@@ -119,7 +119,7 @@ export const CollectionDetailHeader = (
       {collection.collection_description && (
         <div
           ref={descriptionRef}
-          class="shrink-0 ml-auto mobileLg:ml-0 translate-y-[1px]"
+          class="shrink-0 ml-auto tablet-sm:ml-0 translate-y-[1px]"
         >
           <Icon
             type="iconButton"
@@ -235,28 +235,28 @@ export const CollectionDetailHeader = (
       <div class={`relative z-header ${container1} p-0.5 flex-wrap`}>
         {descriptionOverlay}
 
-        {/* ===== MOBILE LAYOUT (base + mobileMd, below tablet) ===== */}
-        <div class="flex flex-col gap-3 tablet:hidden">
+        {/* ===== MOBILE LAYOUT (base + mobile-lg, below desktop-sm) ===== */}
+        <div class="flex flex-col gap-3 desktop-sm:hidden">
           <div class="flex items-center justify-between gap-5">
             {collectionImageAndName}
-            <div class="hidden mobileLg:flex items-center gap-3 shrink-0">
+            <div class="hidden tablet-sm:flex items-center gap-3 shrink-0">
               {floorPricePill}
               {avgPricePill}
             </div>
           </div>
 
-          {/* Row 2 (base, below mobileMd): pills only */}
-          <div class="mobileLg:hidden flex items-center justify-end gap-3">
+          {/* Row 2 (base, below mobile-lg): pills only */}
+          <div class="tablet-sm:hidden flex items-center justify-end gap-3">
             {floorPricePill}
             {avgPricePill}
           </div>
 
           {/* Row 3: creator + market cap */}
           <div class="flex items-center justify-between w-full px-5 pb-3 gap-5">
-            <div class="hidden mobileMd:flex items-center">
+            <div class="hidden mobile-lg:flex items-center">
               {creatorInline}
             </div>
-            <div class="flex items-center justify-between mobileMd:justify-end gap-5 shrink-0">
+            <div class="flex items-center justify-between mobile-lg:justify-end gap-5 shrink-0">
               {volumeStat}
               {marketCapStat}
               {holdersStat}
@@ -265,7 +265,7 @@ export const CollectionDetailHeader = (
         </div>
 
         {/* ===== DESKTOP LAYOUT (tablet and up) ===== */}
-        <div class="hidden tablet:flex flex-col gap-0">
+        <div class="hidden desktop-sm:flex flex-col gap-0">
           <div class="flex flex-row w-full items-center justify-between">
             {collectionImageAndName}
 
