@@ -1,7 +1,12 @@
 import { Handlers } from "$fresh/server.ts";
 import { FeeSecurityService } from "$server/services/fee/feeSecurityService.ts";
+import { validateFeeSecurityConfigUpdate } from "$server/services/fee/feeSecurityConfigValidation.ts";
+import { serverConfig } from "$server/config/config.ts";
 import { CloudflareInternalGuard } from "$server/services/security/cloudflareInternalGuard.ts";
-import { InternalRouteGuard } from "$server/services/security/internalRouteGuard.ts";
+
+// Diagnostic actions that feed made-up data into the security service. They
+// are off in production (X-6, Box Guard S-4).
+const TEST_ACTIONS = new Set(["test-validation", "test-cache-poisoning"]);
 
 export const handler: Handlers = {
   async GET(req) {
@@ -109,26 +114,41 @@ export const handler: Handlers = {
 
   async POST(req) {
     try {
-      // CSRF protection for internal endpoints
-      const csrfResult = await InternalRouteGuard.requireCSRF(req);
-      if (csrfResult) {
-        return csrfResult; // Return the error response directly
+      // Same auth as GET: every action here changes server state (fee
+      // bounds, event log), so only an authenticated internal caller may
+      // POST. A CSRF token is not auth: /api/internal/csrfToken hands one to
+      // any client (X-6 / U4).
+      const authError = CloudflareInternalGuard.requireInternalAccess(req);
+      if (authError) {
+        return authError;
       }
 
       const body = await req.json();
       const action = body.action;
 
+      if (TEST_ACTIONS.has(action) && serverConfig.IS_PRODUCTION) {
+        return Response.json({
+          success: false,
+          error: "Test actions are disabled in production",
+          timestamp: Date.now(),
+        }, { status: 403 });
+      }
+
       switch (action) {
         case "update-config": {
-          if (!body.config || typeof body.config !== "object") {
+          const checked = validateFeeSecurityConfigUpdate(
+            body.config,
+            FeeSecurityService.getSecurityReport().config,
+          );
+          if (!checked.ok) {
             return Response.json({
               success: false,
-              error: "Invalid config object",
+              error: `Invalid config: ${checked.error}`,
               timestamp: Date.now(),
             }, { status: 400 });
           }
 
-          FeeSecurityService.updateConfig(body.config);
+          FeeSecurityService.updateConfig(checked.update);
 
           return Response.json({
             success: true,
