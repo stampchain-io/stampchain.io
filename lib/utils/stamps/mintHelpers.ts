@@ -2,16 +2,22 @@
 import { logger } from "$lib/utils/logger.ts";
 import { FILE_SIZE_LIMITS } from "$lib/constants/mediaConstants.ts";
 
-/** Largest stamp file the stamping tools accept: 65,535 bytes (2-byte length field). */
+/**
+ * Largest stamp file the stamping tools accept: what fits in a standard
+ * (100,000 vB) transaction with one input. The built transaction is checked
+ * again, since more inputs leave room for less data.
+ */
 export const MAX_STAMP_FILE_BYTES: number = FILE_SIZE_LIMITS.MAX_STAMP_SIZE;
 
 /** How the limit is shown to people. */
-export const MAX_STAMP_FILE_LABEL = "64KB";
+export const MAX_STAMP_FILE_LABEL = `${
+  Math.floor(MAX_STAMP_FILE_BYTES / 1024)
+}KB`;
 
 /** Error text for a file over the limit. */
 export const STAMP_FILE_TOO_LARGE_MESSAGE = `File size must be at most ${
   MAX_STAMP_FILE_BYTES.toLocaleString("en-US")
-} bytes (just under ${MAX_STAMP_FILE_LABEL}).`;
+} bytes (about ${MAX_STAMP_FILE_LABEL}), the most a standard Bitcoin transaction can carry.`;
 
 const BASE64_CHUNK_SIZE = 0x8000;
 

@@ -3,6 +3,8 @@
  * Runtime constants for media types, MIME types, and file handling
  */
 
+import { MAX_CP_STAMP_FILE_BYTES } from "$lib/utils/bitcoin/minting/olga/olgaSizeLimits.ts";
+
 /**
  * MIME type mappings for file extensions
  * Used for content-type detection and file handling
@@ -43,9 +45,10 @@ export const MIME_TYPES: { [key: string]: string } = {
  * File size thresholds for stamp content validation
  */
 export const FILE_SIZE_LIMITS = {
-  // OLGA (CIP33) stores the file length in 2 bytes, so 65,535 bytes is the
-  // largest file that can be stamped. 64 * 1024 would overflow the field.
-  MAX_STAMP_SIZE: 0xffff,
+  // Counterparty stamps are limited by Bitcoin's 100,000 vB standard
+  // transaction size, not by the OLGA length field (about 74 KB with one
+  // input). SRC-20 data stays at 65,535 bytes; see olgaSizeLimits.ts.
+  MAX_STAMP_SIZE: MAX_CP_STAMP_FILE_BYTES,
   MAX_PREVIEW_SIZE: 32 * 1024, // 32KB maximum for preview generation
   COMPRESSION_THRESHOLD: 16 * 1024, // 16KB threshold for compression
 } as const;
