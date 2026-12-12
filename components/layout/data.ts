@@ -91,7 +91,7 @@ export const FAQ_CONTENT: FAQContent[] = [
         content: [
           "OLGA is a new encoding format within the Stamps protocol, which eliminates the need for Base64 encoding.",
           "It reduces the transaction size by 50% and the cost of minting by 60-70%, maintaining all original functionality.\nOLGA's first implementation happened in Block 833000.",
-          "It improves storage efficiency for images on the Bitcoin blockchain, enhancing accessibility whilst reducing transaction fees and allowing for artwork up to 64kb.",
+          "It improves storage efficiency for images on the Bitcoin blockchain, enhancing accessibility whilst reducing transaction fees and allowing for artwork up to about 72KB (74,237 bytes).",
         ],
         links: [
           {
@@ -211,7 +211,7 @@ export const FAQ_CONTENT: FAQContent[] = [
           },
           {
             text:
-              "OLGA: Newer format that reduces transaction (code) size and fees - raises the max file size to 64kB.",
+              "OLGA: Newer format that reduces transaction (code) size and fees - raises the max file size to about 72KB (74,237 bytes).",
           },
         ],
       },

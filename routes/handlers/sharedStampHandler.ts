@@ -1,10 +1,10 @@
 import type {
   StampEdition,
-  StampFilesize,
   StampFiletype,
   StampMarketplace,
   StampRange,
 } from "$constants";
+import { parseStampFilesize } from "$constants";
 import {
   API_STAMP_TYPE_VALUES,
   type HandlerStampType,
@@ -130,9 +130,7 @@ export const createStampHandler = (
         const volumeMax = url.searchParams.get("volumeMax") || undefined;
 
         // Extract file size filters
-        const fileSize = url.searchParams.get("fileSize") as
-          | StampFilesize
-          | null;
+        const fileSize = parseStampFilesize(url.searchParams.get("fileSize"));
         const fileSizeMin = url.searchParams.get("fileSizeMin") || undefined;
         const fileSizeMax = url.searchParams.get("fileSizeMax") || undefined;
 

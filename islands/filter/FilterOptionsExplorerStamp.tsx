@@ -6,6 +6,7 @@ import type {
   StampMarketplace,
   StampRange,
 } from "$constants";
+import { parseStampFilesize } from "$constants";
 import { FRONTEND_STAMP_TYPE_VALUES } from "$constants";
 
 export type ExplorerStampFilters = {
@@ -580,9 +581,9 @@ export function queryParamsToFilters(query: string): ExplorerStampFilters {
   }
 
   // Parse file size parameters
-  const fileSize = params.get("fileSize");
+  const fileSize = parseStampFilesize(params.get("fileSize"));
   if (fileSize) {
-    filtersPartial.fileSize = fileSize as StampFilesize;
+    filtersPartial.fileSize = fileSize;
   }
 
   const fileSizeMin = params.get("fileSizeMin");
