@@ -83,11 +83,20 @@ export const handler: Handlers = {
       // Parse file and calculate CIP33 addresses
       const fileSize = Math.ceil((body.file.length * 3) / 4);
       const hex_file = base64ToHex(body.file);
-      const cip33Addresses = FileToAddressUtils.fileToAddresses(
-        hex_file,
-        "bitcoin",
-        FILE_SIZE_LIMITS.MAX_STAMP_SIZE,
-      );
+      let cip33Addresses: string[];
+      try {
+        cip33Addresses = FileToAddressUtils.fileToAddresses(
+          hex_file,
+          "bitcoin",
+          FILE_SIZE_LIMITS.MAX_STAMP_SIZE,
+        );
+      } catch (error) {
+        // A file over the size limit is the caller's error, not ours.
+        if (error instanceof RangeError) {
+          return ApiResponseUtil.badRequest(error.message);
+        }
+        throw error;
+      }
 
       logger.debug("stamps", {
         message: "File analysis for estimation",
