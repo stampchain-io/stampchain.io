@@ -120,7 +120,7 @@ export const handler: Handlers = {
       });
 
       // For large files, we need bigger dummy UTXOs to ensure sufficient funds
-      // Max 64KB file ≈ 2000 outputs × 333 sats + miner fees ≈ 1M+ sats needed
+      // Max 74,237-byte file = 2,320 outputs × 333 sats + miner fees ≈ 1M+ sats needed
       const estimatedTotalCost =
         (cip33Addresses.length * TX_CONSTANTS.DUST_SIZE) +
         (cip33Addresses.length * 10) + // rough miner fee estimate

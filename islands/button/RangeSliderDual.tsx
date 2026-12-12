@@ -1,3 +1,4 @@
+import { MAX_CP_STAMP_FILE_BYTES } from "$lib/utils/bitcoin/minting/olga/olgaSizeLimits.ts";
 import { sliderBar, sliderKnob, trackFill } from "$button";
 import { transitionColors } from "$layout";
 import { coinSymbol } from "$lib/utils/chain/clientChain.ts";
@@ -173,13 +174,13 @@ export const RangeSliderDual = ({
     // fileSize configuration
     fileSize: {
       min: 0,
-      max: 65536, // 64KB max
+      max: MAX_CP_STAMP_FILE_BYTES, // 74,237 bytes (about 72KB)
       segments: [
         { end: 1024, proportion: 1 / 3 }, // First third: 0-1KB
         { end: 7168, proportion: 1 / 3 }, // Second third: 1KB-7KB
-        { end: 65536, proportion: 1 / 3 }, // Third third: 7KB-64KB
+        { end: MAX_CP_STAMP_FILE_BYTES, proportion: 1 / 3 }, // Third third: 7KB-72KB
       ],
-      tickMarks: ["0", "1KB", "7KB", "64KB"],
+      tickMarks: ["0", "1KB", "7KB", "72KB"],
       tickMarkPositions: [
         "left-0",
         "left-[33%]",
@@ -187,7 +188,7 @@ export const RangeSliderDual = ({
         "right-0",
       ],
       formatValue: (value: number) => {
-        if (value >= 65536) return "64 KB";
+        if (value >= MAX_CP_STAMP_FILE_BYTES) return "72 KB";
         if (value < 1024) return `${value} B`;
         return `${(value / 1024).toFixed(1)} KB`;
       },

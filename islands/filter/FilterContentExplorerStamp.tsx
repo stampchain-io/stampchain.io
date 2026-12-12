@@ -6,6 +6,7 @@ import type {
   StampFiletype,
   StampRange,
 } from "$constants";
+import { parseStampFilesize } from "$constants";
 import { inputCheckbox } from "$form";
 import { Checkbox } from "$islands/filter/FilterComponents.tsx";
 import { ExplorerStampFilters } from "$islands/filter/FilterOptionsExplorerStamp.tsx";
@@ -411,9 +412,9 @@ export function queryParamsToFilters(query: string): ExplorerStampFilters {
   }
 
   // Parse file size parameters
-  const fileSize = params.get("fileSize");
+  const fileSize = parseStampFilesize(params.get("fileSize"));
   if (fileSize) {
-    filters.fileSize = fileSize as StampFilesize;
+    filters.fileSize = fileSize;
   }
 
   const fileSizeMin = params.get("fileSizeMin");
@@ -969,10 +970,10 @@ export const FilterContentExplorerStamp = ({
             name="fileSize"
           />
           <Radio
-            label="32KB - 64KB"
-            value="32kb-64kb"
-            checked={filters.fileSize === "32kb-64kb"}
-            onChange={() => handleFileSizeChange("32kb-64kb")}
+            label="32KB - 72KB"
+            value="32kb-72kb"
+            checked={filters.fileSize === "32kb-72kb"}
+            onChange={() => handleFileSizeChange("32kb-72kb")}
             name="fileSize"
           />
           <Radio

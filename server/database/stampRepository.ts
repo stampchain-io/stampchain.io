@@ -1,3 +1,4 @@
+import { MAX_CP_STAMP_FILE_BYTES } from "$lib/utils/bitcoin/minting/olga/olgaSizeLimits.ts";
 import type {
   StampEdition,
   StampFilesize,
@@ -2114,7 +2115,8 @@ export class StampRepository {
 
     // Handle preset file size ranges
     if (fileSize && fileSize !== "custom") {
-      switch (fileSize) {
+      // string: also matches the old "32kb-64kb" name, which callers may still send
+      switch (fileSize as string) {
         case "<1kb":
           whereConditions.push("st.file_size_bytes < ?");
           queryParams.push(1024);
@@ -2127,9 +2129,10 @@ export class StampRepository {
           whereConditions.push("st.file_size_bytes >= ? AND st.file_size_bytes <= ?");
           queryParams.push(7168, 32768);
           break;
-        case "32kb-64kb":
+        case "32kb-72kb":
+        case "32kb-64kb": // old name, kept for existing links
           whereConditions.push("st.file_size_bytes >= ? AND st.file_size_bytes <= ?");
-          queryParams.push(32768, 65536);
+          queryParams.push(32768, MAX_CP_STAMP_FILE_BYTES);
           break;
       }
       return; // Exit early for preset ranges

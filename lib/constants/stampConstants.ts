@@ -254,13 +254,26 @@ export const STAMP_FILESIZES = {
   UNDER_1KB: "<1kb", // < 1,024 bytes
   KB_1_TO_7: "1kb-7kb", // 1,024 - 7,168 bytes
   KB_7_TO_32: "7kb-32kb", // 7,168 - 32,768 bytes
-  KB_32_TO_64: "32kb-64kb", // 32,768 - 65,536 bytes
+  KB_32_TO_72: "32kb-72kb", // 32,768 - 74,237 bytes (MAX_CP_STAMP_FILE_BYTES)
   CUSTOM: "custom", // User-defined range
 } as const;
 
 export const STAMP_FILESIZE_VALUES = Object.values(STAMP_FILESIZES);
 export type StampFilesize =
   typeof STAMP_FILESIZES[keyof typeof STAMP_FILESIZES];
+
+/**
+ * Old name of the top file-size bucket, from when stamps were capped at
+ * 64KB. Links that still carry it get the 32KB-72KB bucket.
+ */
+export const LEGACY_FILESIZE_32_TO_64 = "32kb-64kb";
+
+/** Read a `fileSize` URL value, mapping the old 64KB bucket name to the new one. */
+export function parseStampFilesize(raw: string | null): StampFilesize | null {
+  if (!raw) return null;
+  if (raw === LEGACY_FILESIZE_32_TO_64) return STAMP_FILESIZES.KB_32_TO_72;
+  return raw as StampFilesize;
+}
 
 /**
  * Stamp classification enum for type validation and domain logic
