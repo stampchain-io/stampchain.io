@@ -353,11 +353,15 @@ export function SRC20Card(
 
   /* ===== MINT LAYOUT ===== */
   const renderMint = () => {
-    const progress = src20.progress
-      ? parseFloat(String(src20.progress))
-      : src20.mint_progress
-      ? parseFloat(src20.mint_progress.progress)
-      : null;
+    // null/unknown progress (stats not indexed) hides the bar instead of
+    // rendering "NaN%".
+    const rawProgress = src20.progress
+      ? src20.progress
+      : src20.mint_progress?.progress;
+    const parsedProgress = rawProgress == null
+      ? NaN
+      : parseFloat(String(rawProgress));
+    const progress = Number.isFinite(parsedProgress) ? parsedProgress : null;
 
     return (
       <>

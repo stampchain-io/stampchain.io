@@ -595,10 +595,14 @@ export class SRC20Repository {
           src20.block_time,
           creator_info.creator as creator_name,
           destination_info.creator as destination_name,
-          COALESCE(smd.holder_count, 0) as holders,
-          COALESCE(smd.progress_percentage, 0) as progress,
-          COALESCE(smd.total_minted, 0) as minted_amt,
-          COALESCE(smd.total_mints, 0) as total_mints,
+          -- No src20_market_data row means the stats are unknown, not zero:
+          -- leave them NULL so clients can tell "not indexed" from "none".
+          -- Progress is clamped to 100 so an over-counted total_minted cannot
+          -- report more than fully minted (seen live: IRONB 100.65%).
+          smd.holder_count as holders,
+          LEAST(smd.progress_percentage, 100) as progress,
+          smd.total_minted as minted_amt,
+          smd.total_mints as total_mints,
           st.stamp,
           -- Add deploy_tx for image URL generation
           CASE
@@ -792,6 +796,46 @@ export class SRC20Repository {
     return (result as any).rows[0].total;
   }
 
+  /**
+   * Turn a token-stats row into mint_status numbers without inventing zeros.
+   *
+   * - Stats present: use them; progress is clamped to [0, 100] so an
+   *   over-counted total_minted cannot exceed "fully minted".
+   * - Stats missing and no MINT rows: the token truly has nothing minted,
+   *   so 0 / "0" / 0 is the truthful answer (new deploys keep working).
+   * - Stats missing but MINT rows exist: unknown. Return null rather than
+   *   0, which on ECX made minted-out tokens (IRONB, BTC) look unminted.
+   */
+  static resolveMintStats(input: {
+    max_supply: BigFloat;
+    total_minted: string | number | null | undefined;
+    holders: number | string | null | undefined;
+    total_mints: number;
+  }): {
+    total_minted: string | null;
+    progress: string | null;
+    holders: number | null;
+  } {
+    const holders = input.holders == null ? null : Number(input.holders);
+    if (input.total_minted == null) {
+      return input.total_mints > 0
+        ? { total_minted: null, progress: null, holders }
+        : { total_minted: "0", progress: "0", holders: holders ?? 0 };
+    }
+    const total_minted = new BigFloat(input.total_minted);
+    if (input.max_supply.isZero()) {
+      return { total_minted: total_minted.toString(), progress: null, holders };
+    }
+    const hundred = new BigFloat(100);
+    let pct = total_minted.div(input.max_supply).mul(100);
+    if (pct.gt(hundred)) pct = hundred;
+    return {
+      total_minted: total_minted.toString(),
+      progress: bigFloatToString(pct, 3),
+      holders,
+    };
+  }
+
   static async fetchSrc20MintProgress(tick: string) {
     const unicodeTick = this.ensureUnicodeEscape(tick);
     const query = `
@@ -801,8 +845,9 @@ export class SRC20Repository {
         dep.lim,
         dep.tx_hash,
         dep.tick,
-        COALESCE(stats.total_minted, 0) as total_minted,
-        COALESCE(stats.holders_count, 0) as holders_count,
+        stats.total_minted as total_minted,
+        stats.holders_count as holders_count,
+        stats.last_updated as stats_updated_at,
         (SELECT COUNT(*) FROM ${SRC20_TABLE} WHERE tick = dep.tick AND op = 'MINT') AS total_mints,
         st.stamp_url
       FROM ${SRC20_TABLE} AS dep
@@ -829,17 +874,22 @@ export class SRC20Repository {
     const limit = new BigFloat(row["lim"]);
     const decimals = parseInt(row["deci"]);
     const total_mints = parseInt(row["total_mints"] ?? 0);
-    const total_minted = new BigFloat(row["total_minted"] ?? 0);
-    const progress = bigFloatToString(total_minted.div(max_supply).mul(100), 3);
+    const stats = SRC20Repository.resolveMintStats({
+      max_supply,
+      total_minted: row["total_minted"],
+      holders: row["holders_count"],
+      total_mints,
+    });
 
     return this.convertSingleResponseToEmoji({
       max_supply: max_supply.toString(),
-      total_minted: total_minted.toString(),
+      total_minted: stats.total_minted,
       limit: limit.toString(),
       total_mints: total_mints,
-      progress,
+      progress: stats.progress,
       decimals,
-      holders: row["holders_count"],
+      holders: stats.holders,
+      stats_updated_at: row["stats_updated_at"] ?? null,
       tx_hash: row["tx_hash"],
       tick: row["tick"],
       stamp_url: row["stamp_url"],
@@ -1388,10 +1438,11 @@ export class SRC20Repository {
         src20_deploy.deci,
 
         -- 🚀 USE PRE-POPULATED MARKET DATA FIELDS
-        COALESCE(smd.total_minted, 0) as total_minted,
-        COALESCE(smd.holder_count, 0) as holders_count,
-        COALESCE(smd.total_mints, 0) as total_mints,
-        COALESCE(smd.progress_percentage, 0) as progress
+        smd.total_minted as total_minted,
+        smd.holder_count as holders_count,
+        smd.total_mints as total_mints,
+        LEAST(smd.progress_percentage, 100) as progress,
+        smd.last_updated as stats_updated_at
 
       FROM ${SRC20_TABLE} AS src20_deploy
       LEFT JOIN src20_market_data smd ON smd.tick = src20_deploy.tick
@@ -1413,14 +1464,16 @@ export class SRC20Repository {
 
     const row = (data as any).rows[0];
 
+    // No src20_market_data row: unknown (null), not zero.
     return this.convertSingleResponseToEmoji({
       max_supply: row["max"].toString(),
-      total_minted: row["total_minted"].toString(),
+      total_minted: row["total_minted"]?.toString() ?? null,
       limit: row["lim"].toString(),
-      total_mints: row["total_mints"],
-      progress: row["progress"].toString(),
+      total_mints: row["total_mints"] ?? null,
+      progress: row["progress"]?.toString() ?? null,
       decimals: parseInt(row["deci"]),
-      holders: row["holders_count"],
+      holders: row["holders_count"] ?? null,
+      stats_updated_at: row["stats_updated_at"] ?? null,
       tx_hash: row["tx_hash"],
       tick: row["tick"],
     });
