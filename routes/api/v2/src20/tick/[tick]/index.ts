@@ -86,9 +86,12 @@ export const handler: Handlers = {
       const formattedMintStatus = mint_status
         ? {
           max_supply: mint_status.max_supply?.toString() ?? "0",
-          total_minted: mint_status.total_minted?.toString() ?? "0",
+          // null = token stats not indexed yet (unknown, not zero)
+          total_minted: mint_status.total_minted?.toString() ?? null,
           total_mints: mint_status.total_mints ?? 0,
-          progress: mint_status.progress ?? "0",
+          progress: mint_status.progress ?? null,
+          holders: mint_status.holders ?? null,
+          stats_updated_at: mint_status.stats_updated_at ?? null,
           decimals: mint_status.decimals ?? 0,
           limit: mint_status.limit
             ? (typeof mint_status.limit === "string"
