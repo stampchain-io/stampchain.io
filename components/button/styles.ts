@@ -36,7 +36,6 @@ export interface ButtonVariants {
     | "neutral"
     | "primary"
     | "secondary"
-    | "test"
     | "custom",
     string
   >;
@@ -95,9 +94,6 @@ export const buttonStyles: ButtonVariants = {
     `,
     secondary: `
       [--color-button:var(--color-secondary-400)]
-    `,
-    test: `
-      [--color-button:var(--color-green)]
     `,
     custom: "",
   },

@@ -667,9 +667,9 @@ color-secondary-50  // #FFF7ED
 color-secondary-500 // #F97316
 color-secondary-950 // #431407
 
-color-red-dark / color-red / color-red-light       // 50-950 scale + dark/semidark/DEFAULT/semilight/light aliases
-color-green-dark / color-green / color-green-light // 50-950 scale + dark/semidark/DEFAULT/semilight/light aliases
-color-orange-dark / color-orange / color-orange-light // 50-950 scale + dark/semidark/DEFAULT/semilight/light aliases
+color-red-50 … color-red-950
+color-green-50 … color-green-950
+color-orange-50 … color-orange-950
 
 // Background, border & hover
 color-background       // #0A0A0A (DEFAULT, neutral-950)

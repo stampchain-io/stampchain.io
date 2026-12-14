@@ -1243,10 +1243,9 @@ Deno.test("UI Component Types - Button Component Structure", () => {
     "neutral",
     "primary",
     "secondary",
-    "test",
     "custom",
   ];
-  assertEquals(colors.length, 5);
+  assertEquals(colors.length, 4);
 
   // Test ButtonSize type
   const sizes: ButtonSize[] = [
