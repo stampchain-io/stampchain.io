@@ -7,7 +7,9 @@ const isSRC20Context = (path: string) =>
   path.startsWith("/src20") ||
   /^\/tool\/src20\/(deploy|mint|transfer)(\/|$)/.test(path);
 
-export function SearchButton() {
+export function SearchButton(
+  { hideIcon = false }: { hideIcon?: boolean } = {},
+) {
   const openContextualSearch = () => {
     const path = globalThis?.location?.pathname ?? "/";
     if (isSRC20Context(path)) {
@@ -27,6 +29,9 @@ export function SearchButton() {
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
   }, []);
+
+  // ECX hides the icon. The Cmd/Ctrl+S listener above still opens search.
+  if (hideIcon) return null;
 
   return (
     <div class="relative flex items-center">

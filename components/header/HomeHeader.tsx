@@ -51,12 +51,12 @@ function EstampsHomeHeader() {
           <span class="estamps-hero__by">by Stampchain</span>
         </h1>
         <p class="estamps-hero__lead">
-          Unprunable art and SRC-20 tokens, stamped on ECX.
+          Unprunable art and tokens, stamped on eCash.
         </p>
         <p class="estamps-hero__note">
           ECX-native stamps start at block{" "}
           {ECX_FORK_BLOCK.toLocaleString("en-US")}. Earlier stamps are history
-          ECX inherited from Bitcoin.
+          eCash inherited from Bitcoin.
         </p>
       </div>
     </header>

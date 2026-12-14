@@ -28,7 +28,6 @@ import type { StampPageProps } from "$types/api.d.ts";
 import type { StampRow } from "$types/stamp.d.ts";
 import type { SRC20Row } from "$types/src20.d.ts";
 import {
-  EcxNativeEmpty,
   type EcxViewState,
   ecxViewState,
 } from "$components/layout/EcxStampView.tsx";
@@ -135,7 +134,6 @@ export const handler: Handlers = {
       ? ecxViewState(
         url,
         tokenSection ? "native" : getEcxStampView(url),
-        tokenSection ? "tokens" : "stamps",
       )
       : undefined;
     const floorFrom = ecxView && !tokenSection
@@ -725,16 +723,12 @@ export function ExplorerPage(
 
   const stampsArray = Array.isArray(stamps) ? stamps : [];
   const isRecentSales = selectedTab === "recent_sales";
-  /* ECX only (undefined on Bitcoin): the native/inherited switch, and an
-    empty state in place of the list when an ECX-native list is empty. */
+  /* ECX only (undefined on Bitcoin): the native/inherited switch. */
   const ecxView = (props.data as { ecxView?: EcxViewState }).ecxView;
   const supplied = props.data.indexedBlock;
   const indexedBlock = supplied !== undefined
     ? supplied
     : indexedBlockFrom(props.state);
-  const ecxNativeEmpty = ecxView?.view === "native" && !isRecentSales &&
-    stampsArray.length === 0 && (mixedItems?.length ?? 0) === 0 &&
-    (src20DataCard?.data?.length ?? 0) === 0;
 
   /* ===== RENDER ===== */
   return (
@@ -755,20 +749,18 @@ export function ExplorerPage(
       />
 
       {/* Main Content with Pagination */}
-      {ecxNativeEmpty ? <EcxNativeEmpty state={ecxView!} /> : (
-        <ExplorerContent
-          stamps={stampsArray}
-          mixedItems={mixedItems}
-          isRecentSales={isRecentSales}
-          src20DataCard={src20DataCard ?? null}
-          section={section}
-          viewMode={cardView}
-          pagination={{
-            page,
-            totalPages,
-          }}
-        />
-      )}
+      <ExplorerContent
+        stamps={stampsArray}
+        mixedItems={mixedItems}
+        isRecentSales={isRecentSales}
+        src20DataCard={src20DataCard ?? null}
+        section={section}
+        viewMode={cardView}
+        pagination={{
+          page,
+          totalPages,
+        }}
+      />
     </div>
   );
 }

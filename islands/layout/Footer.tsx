@@ -1,6 +1,8 @@
 /* ===== FOOTER COMPONENT ===== */
 import { Icon } from "$icon";
+import { DOCS_URL, PRESS_KIT_URL } from "$lib/constants/navConstants.ts";
 import { getClientChainId } from "$lib/utils/chain/clientChain.ts";
+import { navForChain } from "$lib/utils/chain/ecxGate.ts";
 import { containerBackground } from "$layout";
 import {
   copyright,
@@ -27,13 +29,12 @@ const resourcesLinks: FooterLink[] = [
   { title: "FAQ", href: "/faq" },
   {
     title: "Press Kit",
-    href:
-      "https://drive.google.com/drive/folders/18QsMTZ_ZII5FVxuAs2CLFoLdZE3NOdlT",
+    href: PRESS_KIT_URL,
     isExternal: true,
   },
   {
     title: "Documentation",
-    href: "https://bitcoinstamps.xyz/en/",
+    href: DOCS_URL,
     isExternal: true,
   },
 ];
@@ -50,8 +51,7 @@ const mobileLinks: FooterLink[] = [
   { title: "Donate", href: "/about#donate" },
   {
     title: "Press Kit",
-    href:
-      "https://drive.google.com/drive/folders/18QsMTZ_ZII5FVxuAs2CLFoLdZE3NOdlT",
+    href: PRESS_KIT_URL,
     isExternal: true,
     hiddenOnMobile: true,
   },
@@ -116,6 +116,12 @@ const socialLinks = [
 
 /* ===== MAIN FOOTER COMPONENT ===== */
 export function Footer() {
+  /* Bitcoin returns each array itself. ECX drops gated and hidden links. */
+  const chain = getClientChainId();
+  const resources = navForChain(resourcesLinks, chain);
+  const about = navForChain(aboutLinks, chain);
+  const mobile = navForChain(mobileLinks, chain);
+
   /* ===== COMPONENT RENDER ===== */
   return (
     <footer class="
@@ -166,29 +172,31 @@ export function Footer() {
         <div class={`${navLinkFooterOverlay}`}>
           <div class="hidden desktop-sm:flex flex-row justify-end w-[300px] pt-1">
             {/* ===== RESOURCES LINKS ===== */}
-            <div class="flex w-1/2 ">
-              <div class="flex flex-col w-full justify-start gap-1">
-                <h6 class={`${eyebrowNeutral}`}>RESOURCES</h6>
-                {resourcesLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    f-partial={link.isExternal ? "" : link.href}
-                    class={`${navLinkFooter}`}
-                    target={link.isExternal ? "_blank" : undefined}
-                    rel={link.isExternal ? "noopener noreferrer" : undefined}
-                  >
-                    {link.title}
-                  </a>
-                ))}
+            {resources.length > 0 && (
+              <div class="flex w-1/2 ">
+                <div class="flex flex-col w-full justify-start gap-1">
+                  <h6 class={`${eyebrowNeutral}`}>RESOURCES</h6>
+                  {resources.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      f-partial={link.isExternal ? "" : link.href}
+                      class={`${navLinkFooter}`}
+                      target={link.isExternal ? "_blank" : undefined}
+                      rel={link.isExternal ? "noopener noreferrer" : undefined}
+                    >
+                      {link.title}
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* ===== ABOUT LINKS  ===== */}
             <div class="flex w-1/2">
               <div class="flex flex-col w-full justify-start gap-1 text-right">
                 <h6 class={`${eyebrowNeutral}`}>ABOUT</h6>
-                {aboutLinks.map((link) => (
+                {about.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
@@ -209,7 +217,7 @@ export function Footer() {
           <div class="flex desktop-sm:hidden w-full justify-start mobile-lg:justify-start mx-auto mt-3 mobile-lg:mt-2 mb-2 mobile-lg:mb-0 overflow-hidden">
             {/* ===== BASE/MOBILESM: EVENLY DISTRIBUTED LINKS ===== */}
             <div class="flex mobile-lg:hidden flex-row flex-wrap w-full justify-center items-center mx-auto gap-6">
-              {mobileLinks.filter((link) => !link.hiddenOnMobile).map((
+              {mobile.filter((link) => !link.hiddenOnMobile).map((
                 link,
               ) => (
                 <a
@@ -229,7 +237,7 @@ export function Footer() {
             <div class="hidden mobile-lg:flex flex-row w-full justify-between">
               {/* ===== LEFT ALIGNED LINKS WITH GAP-5 ===== */}
               <div class="flex gap-5">
-                {mobileLinks.filter((link) => link.title !== "TERMS").map((
+                {mobile.filter((link) => link.title !== "TERMS").map((
                   link,
                 ) => (
                   <a
@@ -247,7 +255,7 @@ export function Footer() {
 
               {/* ===== RIGHT ALIGNED TERMS LINK AND COPYRIGHT ===== */}
               <div class="flex flex-row items-center text-right gap-5">
-                {mobileLinks.filter((link) => link.title === "TERMS").map((
+                {mobile.filter((link) => link.title === "TERMS").map((
                   link,
                 ) => (
                   <a

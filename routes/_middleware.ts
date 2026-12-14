@@ -8,6 +8,7 @@ import {
   withChainHeaders,
 } from "$server/services/chain/chainLabel.ts";
 import { setClientChain } from "$lib/utils/chain/clientChain.ts";
+import { isEcxGatedPath } from "$lib/utils/chain/ecxGate.ts";
 
 // Route configuration constants
 const ROUTE_CONFIG = {
@@ -158,8 +159,10 @@ export async function handler(
     ctx.state.chainLabel = await getChainLabel(chain);
   }
 
-  // Process request and add final timing
-  const response = await ctx.next();
+  // ECX omits whole pages (see ecxGate.ts). The 404 still renders the ECX
+  // header and footer, and the timing header below still applies.
+  const gated = chain === "ecx" && isEcxGatedPath(url.pathname);
+  const response = gated ? await ctx.renderNotFound() : await ctx.next();
   const endTime = performance.now();
   const existingTiming = response.headers.get("Server-Timing") || "";
 

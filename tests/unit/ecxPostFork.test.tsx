@@ -15,7 +15,7 @@ const { siteOrigin, BITCOIN_SITE_ORIGIN } = await import(
   "$server/services/chain/chainProfile.ts"
 );
 const { MetaTags } = await import("$components/layout/MetaTags.tsx");
-const { ecxViewState, EcxNativeEmpty } = await import(
+const { ecxViewState } = await import(
   "$components/layout/EcxStampView.tsx"
 );
 const { EcxHistorySelector } = await import(
@@ -90,36 +90,12 @@ Deno.test("MetaTags: ECX origin moves canonical and site links", () => {
 });
 
 /* ===== SRC-20 LIST VIEW ===== */
-Deno.test("ecx tokens: empty state names ECX deploys and drops inherited history", () => {
+Deno.test("ecx tokens: an empty token list uses the normal empty state", () => {
   const url = new URL(
     "https://x/explorer?section=tokens&history=inherited",
   );
-  const state = ecxViewState(url, "native", "tokens");
-  assertEquals(state.subject, "tokens");
-  const empty = renderToString(h(EcxNativeEmpty, { state }));
-  assertStringIncludes(empty, "NO ECX TOKEN TRANSACTIONS YET");
-  assertStringIncludes(empty, "Deploy, mint, and transfer");
-  assertStringIncludes(empty, "973,728");
-  assert(!empty.includes("INHERITED"));
-  assert(!empty.includes("VIEW INHERITED HISTORY"));
-  assert(!empty.includes("STAMPS YET"));
-  const filtered = renderToString(
-    h(EcxNativeEmpty, {
-      state: ecxViewState(
-        new URL("https://x/explorer?section=tokens&tokenOp=mint"),
-        "native",
-        "tokens",
-      ),
-    }),
-  );
-  assertStringIncludes(filtered, "NO ECX TOKEN TRANSACTIONS MATCH");
+  const state = ecxViewState(url, "native");
   // Stamp lists keep the inherited-history switch.
-  const stamps = ecxViewState(new URL("https://x/explorer"), "native");
-  assertEquals(stamps.subject, "stamps");
-  assertStringIncludes(
-    renderToString(h(EcxNativeEmpty, { state: stamps })),
-    "NO ECX-NATIVE STAMPS YET",
-  );
   assertStringIncludes(
     renderToString(
       h(EcxHistorySelector, {
@@ -154,7 +130,8 @@ Deno.test("ecx tokens: empty state names ECX deploys and drops inherited history
     assert(!page.includes('aria-label="Stamp history"'));
     assert(!page.includes("INHERITED HISTORY"));
     assert(!page.includes("VIEW INHERITED HISTORY"));
-    assertStringIncludes(page, "NO ECX TOKEN TRANSACTIONS YET");
+    assert(!page.includes("NO ECX TOKEN"));
+    assertStringIncludes(page, "NO TOKENS TO DISPLAY");
   } finally {
     clientChain.setClientChain(null);
   }

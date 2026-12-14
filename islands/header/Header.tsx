@@ -16,6 +16,7 @@ import {
 } from "$lib/constants/navConstants.ts";
 import { useFees } from "$lib/hooks/useFees.ts";
 import { getChainBrand } from "$lib/utils/chain/brand.ts";
+import { navForChain } from "$lib/utils/chain/ecxGate.ts";
 import {
   type ClientChainInfo,
   setClientChain,
@@ -97,6 +98,9 @@ export function Header({ chain }: HeaderProps = {}) {
   // chain here, during render, reaches every island hydrated after it.
   setClientChain(chain);
   const brand = getChainBrand(chain?.CHAIN);
+  // Bitcoin returns desktopNavLinks itself. ECX drops gated links and turns
+  // Create into a plain link to /create/classic (no dropdown).
+  const pillLinks = navForChain(desktopNavLinks, chain?.CHAIN);
   const [open, setOpen] = useState(false);
   const [currentPath, setCurrentPath] = useState<string | null>(null);
   const [drawerContent, setDrawerContent] = useState<
@@ -555,7 +559,7 @@ export function Header({ chain }: HeaderProps = {}) {
 
     return (
       <>
-        {desktopNavLinks.map((link) => (
+        {pillLinks.map((link) => (
           <div
             key={link.title}
             class="relative group mb-[2px]"
@@ -628,7 +632,9 @@ export function Header({ chain }: HeaderProps = {}) {
 
           {/* Right: Search, Tools, Wallet and Menu Buttons */}
           <div class="flex items-center gap-1 -mr-2">
-            <SearchButton />
+            {chain?.CHAIN === "ecx"
+              ? <SearchButton hideIcon />
+              : <SearchButton />}
             {ToolsButton({
               onOpenDrawer: openDrawer,
               onSelectTool: handleSelectTool,
@@ -667,9 +673,13 @@ export function Header({ chain }: HeaderProps = {}) {
               </div>
             )}
 
-            <div class="relative group">
-              <SearchButton />
-            </div>
+            {chain?.CHAIN === "ecx"
+              ? <SearchButton hideIcon />
+              : (
+                <div class="relative group">
+                  <SearchButton />
+                </div>
+              )}
             <div
               class="relative group"
               ref={toolsButtonRef}
