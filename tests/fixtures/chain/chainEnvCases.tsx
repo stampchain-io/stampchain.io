@@ -182,37 +182,31 @@ if (!isEcx) {
 
   Deno.test({
     ...opts,
-    name:
-      `${mode}: every page header shows ECX, height and hash; brand is eSTAMPS`,
+    name: `${mode}: the shell shows the eSTAMPS brand and no chain strip`,
     async fn() {
       const chainLabel = await label.getChainLabel();
       clientChain.setClientChain(null);
-      const html = renderApp(App, "/explorer", { chainLabel });
-      assert(html.includes('data-chain="ecx"'));
-      assert(html.includes('data-chain-height="973800"'));
-      assert(html.includes(`data-chain-block-hash="${TIP.block_hash}"`));
-      assert(html.includes(">ECX</span>"));
-      assert(html.includes("973,800"));
-      assert(html.includes(`>${TIP.block_hash}</span>`));
-      // ECX_EXPLORER_URL (https://ecx.example/ in this child) overrides the
-      // default explorer, and the banner links the tip block there.
-      assert(
-        html.includes(`href="https://ecx.example/block/${TIP.block_hash}"`),
-      );
-      assert(html.includes("e</span>STAMPS"));
-      assert(html.includes('class="estamps-attribution">by Stampchain</span>'));
-      assert(!html.includes("STAMP</span>CHAIN"));
-      // The banner keeps the indexed tip, the fork block and service
-      // readiness apart. ECX_BROADCAST_ENABLED is unset in this child.
-      assert(html.includes("INDEXED BLOCK <span"));
-      assert(
-        html.includes('FORK BLOCK <span class="font-mono">973,728</span>'),
-      );
-      assert(html.includes("TRANSACTIONS NOT OPEN YET"));
-      assert(html.includes('data-chain-status="indexing"'));
-      assert(!/ECX STAMPS|ECX Stamps/.test(html));
-      assert(html.includes("IMMORTALISED ART STORED ON ECX"));
-      assert(!html.includes("STORED ON BITCOIN"));
+      for (const path of ["/", "/explorer", "/create"]) {
+        const html = renderApp(App, path, { chainLabel });
+        assert(html.includes('data-chain="ecx"'), path);
+        assert(!html.includes("data-chain-height"), path);
+        assert(!html.includes("data-chain-block-hash"), path);
+        assert(!html.includes("INDEXED BLOCK"), path);
+        assert(!html.includes("FORK BLOCK"), path);
+        assert(!html.includes("TRANSACTIONS NOT OPEN YET"), path);
+        assert(!html.includes("TRANSACTIONS OPEN"), path);
+        assert(!html.includes("data-chain-status"), path);
+        assert(!html.includes("estamps-banner"), path);
+        assert(html.includes("e</span>STAMPS"), path);
+        assert(
+          html.includes('class="estamps-attribution">by Stampchain</span>'),
+          path,
+        );
+        assert(!html.includes("STAMP</span>CHAIN"), path);
+        assert(!/ECX STAMPS|ECX Stamps/.test(html), path);
+        assert(html.includes("IMMORTALISED ART STORED ON ECX"), path);
+        assert(!html.includes("STORED ON BITCOIN"), path);
+      }
       // _app passed the chain to the Header island as a prop (Fresh
       // serialises it for the browser); Header published it while rendering.
       assertEquals(clientChain.getClientChain(), {

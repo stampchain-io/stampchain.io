@@ -130,6 +130,20 @@ describe("SRC20Repository.buildFeedFragment", () => {
     assertEquals(/LEFT JOIN StampTableV4/i.test(subquery), false);
     assertEquals(params, ["1000"]);
   });
+
+  it("keeps ticks deployed at or after tokenDeployFrom", () => {
+    const without = SRC20Repository.buildFeedFragment({});
+    assertEquals(without.subquery.includes("deploy.op = 'DEPLOY'"), false);
+
+    const withDeploy = SRC20Repository.buildFeedFragment({
+      tokenDeployFrom: 973728,
+    });
+    assertMatch(withDeploy.subquery, /src20\.tick IN/i);
+    assertMatch(withDeploy.subquery, /deploy\.op = 'DEPLOY'/i);
+    assertMatch(withDeploy.subquery, /deploy\.block_index >= \?/i);
+    assertEquals(/LEFT JOIN StampTableV4/i.test(withDeploy.subquery), false);
+    assertEquals(withDeploy.params, [973728]);
+  });
 });
 
 describe("ExplorerFeedRepository.getFeedPage", () => {
@@ -303,5 +317,30 @@ describe("ExplorerFeedRepository.getFeedPage", () => {
     );
     // ident param, then op param, then limit(20) + offset((3-1)*20=40)
     assertEquals(dataQuery!.params, ["STAMP", "MINT", 20, 40]);
+  });
+
+  it("filters token rows by deploy block and leaves the stamp floor on stamps", async () => {
+    installFakeDb({ dataRows: [], stampTotal: 0, tokenTotal: 0 });
+
+    await ExplorerFeedRepository.getFeedPage({
+      page: 1,
+      limit: 60,
+      blockFloor: { from: 973728 },
+      tokenDeployFrom: 973728,
+    });
+
+    const dataQuery = capturedQueries.find((q) =>
+      !/stamp_total/i.test(q.query)
+    );
+    assertMatch(dataQuery!.query, /st\.block_index >= \?/i);
+    assertMatch(dataQuery!.query, /deploy\.op = 'DEPLOY'/i);
+    assertEquals(
+      dataQuery!.query.includes("src20.block_index >= ?"),
+      false,
+    );
+    assertEquals(
+      dataQuery!.params.filter((p) => p === 973728).length,
+      2,
+    );
   });
 });

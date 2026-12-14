@@ -414,6 +414,8 @@ export interface SRC20TrxRequestParams {
   stampMax?: number; // filter: st.stamp < stampMax (preset or custom range upper bound)
   amtMax?: string; // filter: CAST(src20.amt AS DECIMAL) <= amtMax
   blockFrom?: number; // filter: src20.block_index >= blockFrom (ECX-native view)
+  /** Keep rows whose tick was deployed at or after this block (ECX explorer). */
+  deployBlockFrom?: number;
 }
 
 /**
@@ -803,6 +805,12 @@ export type StampPageProps = {
     } | null;
     section?: "all" | "stamps" | "tokens";
     cardView?: "cardVertical" | "cardSquare" | "cardRow";
+    /** Confirmed block for the explorer title pill. Omitted by renders
+     * that predate the pill, including the Bitcoin HTML snapshot. */
+    indexedBlock?: {
+      height: number | null;
+      href: string | null;
+    };
   };
 };
 

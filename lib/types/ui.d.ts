@@ -2133,6 +2133,19 @@ export type ExplorerHeaderProps = {
   // in sync across Fresh partial navigations instead of relying on
   // client-only URL tracking
   sortBy?: "ASC" | "DESC";
+  /** ECX stamp lists: native vs inherited history. Omitted on Bitcoin and
+   * on the tokens section. */
+  ecxView?: {
+    view: "native" | "inherited";
+    nativeHref: string;
+    inheritedHref: string;
+  };
+  /** Confirmed block shown left of the count. `href` links the height.
+   * Omitted when the page was rendered without one. */
+  indexedBlock?: {
+    height: number | null;
+    href: string | null;
+  };
 };
 
 /**

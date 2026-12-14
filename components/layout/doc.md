@@ -347,6 +347,8 @@ interface EmptyStateProps {
 ```typescript
 interface PillContentCountProps {
   value: ComponentChildren;
+  /** Own pill, sitting to the left of `value`. */
+  label?: ComponentChildren;
   class?: string;
 }
 ```
@@ -598,7 +600,7 @@ hover: {
 | 700 | `#A21CAF` | `#B45309` |
 | 950 | `#4A044E` | `#451A03` |
 
-`--estamps-amber` is `var(--color-primary-400)` and `--estamps-amber-strong` is `var(--color-primary-500)`. Buttons, the chain banner, and the hero "e" use those names. Do not add a second Tailwind build or a `color-tertiary-*` class to recolor ECX. Add a `color-primary-*` utility, or set a property to `var(--color-primary-N)`.
+`--estamps-amber` is `var(--color-primary-400)` and `--estamps-amber-strong` is `var(--color-primary-500)`. Buttons and the hero "e" use those names. Do not add a second Tailwind build or a `color-tertiary-*` class to recolor ECX. Add a `color-primary-*` utility, or set a property to `var(--color-primary-N)`.
 
 Canvas code cannot see Tailwind classes. [BackgroundTopology.tsx](mdc:islands/layout/BackgroundTopology.tsx) and [HoldersPieChart.tsx](mdc:islands/table/HoldersPieChart.tsx) read the computed `--color-primary-*` values and fall back to the fuchsia hexes when a value is missing or not `#rrggbb`.
 

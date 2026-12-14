@@ -150,9 +150,9 @@ export async function handler(
     ctx.state.skipAppLayout = true;
   }
 
-  // Off Bitcoin, hand _app.tsx the chain label for the page header, and make
-  // the chain visible to islands rendered on the server (the browser gets it
-  // through the Header island's props).
+  // Off Bitcoin, publish the chain for server-rendered islands (the browser
+  // gets it through the Header island's props) and leave the indexed tip on
+  // state for the explorer title pill.
   if (chain !== "bitcoin" && !ctx.state.skipAppLayout) {
     setClientChain(getClientChainInfo(chain));
     ctx.state.chainLabel = await getChainLabel(chain);

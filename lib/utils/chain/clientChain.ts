@@ -76,7 +76,7 @@ export function addressExplorerUrl(address: string): string | null {
 /**
  * Block link by hash or height, or null on a chain with no configured
  * explorer. `info` defaults to the published chain; server code that renders
- * before the Header island (the chain banner) passes it explicitly.
+ * before the Header island passes it explicitly.
  */
 export function blockExplorerUrl(
   block: string | number,

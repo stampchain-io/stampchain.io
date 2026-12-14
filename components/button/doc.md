@@ -62,7 +62,7 @@ The button system uses **solid colors** driven by a single `--color-button` CSS 
 | **secondary** | `var(--color-secondary-400)` | Secondary emphasis, alternate accent |
 | **custom** | *(empty)* | Fully controlled via `className` |
 
-**Note:** Variant styles read `--color-button` (`bg-[var(--color-button)]`, `text-[var(--color-button)]`). The `color` prop sets that variable with an arbitrary class (e.g. `[--color-button:var(--color-neutral-400)]`). On ECX, `--color-primary-400` is amber, and `static/estamps.css` also points `--color-button` at `--estamps-amber` so filled buttons draw as an amber outline. See [Layout System Documentation](mdc:components/layout/doc.md#ecx-estamps-amber).
+**Note:** Variant styles read `--color-button` (`bg-[var(--color-button)]`, `text-[var(--color-button)]`). The `color` prop sets that variable with an arbitrary class (e.g. `[--color-button:var(--color-neutral-400)]`). On ECX, `--color-primary-400` is amber, so `color="primary"` follows the eStamp palette. Flat and outline stay the Bitcoin variants. See [Layout System Documentation](mdc:components/layout/doc.md#ecx-estamps-amber).
 
 ### Size Options
 
