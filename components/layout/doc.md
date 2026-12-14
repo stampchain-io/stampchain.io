@@ -589,10 +589,10 @@ hover: {
 
 #### ECX (eStamps) amber
 
-`CHAIN=ecx` is a separate deploy. [routes/_app.tsx](mdc:routes/_app.tsx) sets `data-chain="ecx"` and loads [static/estamps.css](mdc:static/estamps.css). Bitcoin does not load that file. Every rule in it is scoped to `html[data-chain="ecx"]`, which overrides the fuchsia variables with the amber scale:
+`CHAIN=ecx` is a separate deploy. [routes/_app.tsx](mdc:routes/_app.tsx) sets `data-chain="ecx"`. The same Tailwind build declares the amber scale on `html[data-chain="ecx"]` in [tailwind.config.ts](mdc:tailwind.config.ts), beside the fuchsia `:root` values. That selector has no class, so Tailwind always emits it, and it only matches ECX pages.
 
-| Stop | Bitcoin (`:root`) | ECX (`estamps.css`) |
-|------|-------------------|---------------------|
+| Stop | Bitcoin (`:root`) | ECX (`html[data-chain="ecx"]`) |
+|------|-------------------|--------------------------------|
 | 50 | `#FDF4FF` | `#FFFBEB` |
 | 300 | `#F0ABFC` | `#FCD34D` |
 | 400 | `#E879F9` | `#FBBF24` |
@@ -600,7 +600,7 @@ hover: {
 | 700 | `#A21CAF` | `#B45309` |
 | 950 | `#4A044E` | `#451A03` |
 
-`--estamps-amber` is `var(--color-primary-400)` and `--estamps-amber-strong` is `var(--color-primary-500)`. Buttons and the hero "e" use those names. Do not add a second Tailwind build or a `color-tertiary-*` class to recolor ECX. Add a `color-primary-*` utility, or set a property to `var(--color-primary-N)`.
+Do not add a second stylesheet or a `color-tertiary-*` class to recolor ECX. Add a `color-primary-*` utility, or set a property to `var(--color-primary-N)`.
 
 Canvas code cannot see Tailwind classes. [BackgroundTopology.tsx](mdc:islands/layout/BackgroundTopology.tsx) and [HoldersPieChart.tsx](mdc:islands/table/HoldersPieChart.tsx) read the computed `--color-primary-*` values and fall back to the fuchsia hexes when a value is missing or not `#rrggbb`.
 
@@ -805,7 +805,7 @@ import { cellLeftL2Card, containerCard } from "$layout";
 
 [BackgroundTopology.tsx](mdc:islands/layout/BackgroundTopology.tsx) draws the flow field on a canvas. Particles copy a color once, at creation, so the palette has to be resolved before the first frame.
 
-The palette is the primary scale (200 once, 300 three times, 400 three times, 500 three times, then 600–900 once) plus black. The island reads those stops from `--color-primary-*`. On Bitcoin that is fuchsia. On ECX, `estamps.css` has already set them to amber. If a stop is missing or not `#rrggbb`, the island uses the fuchsia list in `DEFAULTS`. Tuning constants (count, speed, line alpha) live in that file.
+The palette is the primary scale (200 once, 300 three times, 400 three times, 500 three times, then 600–900 once) plus black. The island reads those stops from `--color-primary-*`. On Bitcoin that is fuchsia. On ECX, `html[data-chain="ecx"]` has already set them to amber. If a stop is missing or not `#rrggbb`, the island uses the fuchsia list in `DEFAULTS`. Tuning constants (count, speed, line alpha) live in that file.
 
 ## Related Components
 

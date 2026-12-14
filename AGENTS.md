@@ -140,7 +140,7 @@ Use `deno task dev:safe` to clean up before running the dev server.
 
 ## 14. Colors and ECX
 
-- Primary utilities and `color-hover` read `var(--color-primary-N)`. `:root` in `tailwind.config.ts` is fuchsia. `CHAIN=ecx` overrides those variables with amber in `static/estamps.css`, scoped to `html[data-chain="ecx"]`. Bitcoin does not load that file.
+- Primary utilities and `color-hover` read `var(--color-primary-N)`. `:root` in `tailwind.config.ts` is fuchsia. `html[data-chain="ecx"]` in that same file overrides those variables with amber. The selector only matches when `_app.tsx` sets `data-chain="ecx"`.
 - Keep using `color-primary-*`. Do not add a parallel tertiary palette or branch class names on the chain.
 - Neutral, secondary, red, green, and orange stay hex in the Tailwind theme. A raw `var()` drops `/opacity` (`from-color-neutral-800/40` would paint solid).
 - The background topology and holders chart read the computed primary variables. Full scale and the amber table: [components/layout/doc.md](components/layout/doc.md#tailwind-color-system).

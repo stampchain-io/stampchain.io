@@ -317,6 +317,23 @@ export default {
             "repeating-conic-gradient(rgba(128, 128, 128, 0.2) 0% 25%, rgba(128, 128, 128, 0.1) 25% 50%)",
         },
 
+        /* Amber 50-950. Overrides the fuchsia --color-primary-* on :root
+           when html has data-chain="ecx" (CHAIN=ecx). The selector has no
+           class, so Tailwind always emits it. Bitcoin pages never match. */
+        'html[data-chain="ecx"]': {
+          "--color-primary-50": "#FFFBEB",
+          "--color-primary-100": "#FEF3C7",
+          "--color-primary-200": "#FDE68A",
+          "--color-primary-300": "#FCD34D",
+          "--color-primary-400": "#FBBF24",
+          "--color-primary-500": "#F59E0B",
+          "--color-primary-600": "#D97706",
+          "--color-primary-700": "#B45309",
+          "--color-primary-800": "#92400E",
+          "--color-primary-900": "#78350F",
+          "--color-primary-950": "#451A03",
+        },
+
         /* Focus visible styles */
         "html *:focus-visible": {
           "outline": "1px solid var(--color-primary-400)",

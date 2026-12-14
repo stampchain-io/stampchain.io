@@ -107,7 +107,7 @@ Colors are defined in **two formats** within `tailwind.config.ts`:
    },
    ```
 
-2. **CSS variables** — `:root` holds the fuchsia hexes. `CHAIN=ecx` overrides them with amber in `static/estamps.css` (`--color-primary-400` becomes `#FBBF24`). Gradients and `color-hover` follow.
+2. **CSS variables** — `:root` holds the fuchsia hexes. `html[data-chain="ecx"]` in the same file overrides them with amber (`--color-primary-400` becomes `#FBBF24`). Gradients and `color-hover` follow.
    ```css
    ":root": {
      "--color-primary-300": "#F0ABFC",

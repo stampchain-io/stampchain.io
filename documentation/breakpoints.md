@@ -64,13 +64,11 @@ Hand-written queries in static CSS. Pixel values are unchanged. `max-width` here
 
 | Query | Aligns with | File |
 | --- | --- | --- |
-| `max-width: 359px` | Below `mobileXs` | `static/estamps.css` |
 | `max-width: 360px` | Through `mobileXs` | `static/carousel.css` (slide width) |
 | `min-width: 361px` and `max-width: 768px` | Just above `mobileXs` through `tablet-sm` | `static/carousel.css` |
-| `max-width: 579px` | Below `mobile-lg` | `static/estamps.css`, `static/carousel.css` |
+| `max-width: 579px` | Below `mobile-lg` | `static/carousel.css` |
 | `max-width: 767px` | Below `tablet-sm` | `static/carousel.css` |
 | `max-width: 768px` | Through `tablet-sm` | `static/styles.css` (scrollbar) |
-| `min-width: 768px` | `tablet-sm` and up | `static/estamps.css` |
 | `min-width: 769px` | Above `tablet-sm` | `static/carousel.css` |
 | `max-width: 1023px` | Below `desktop-sm` | `static/carousel.css` |
 | `max-width: 1439px` | Below `desktop-xl` | `static/carousel.css` |

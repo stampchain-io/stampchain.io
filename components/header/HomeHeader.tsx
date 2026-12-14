@@ -29,7 +29,10 @@ function TitleText({
 function EstampsHomeHeader() {
   return (
     <header
-      class={`relative overflow-hidden flex flex-col items-center justify-center ${containerBackground} estamps-hero`}
+      class={`
+        relative overflow-hidden flex flex-col items-center justify-center
+        ${containerBackground} h-[340px] tablet-sm:h-[420px]
+      `}
     >
       <div class="absolute inset-0 z-0">
         <img
@@ -41,19 +44,37 @@ function EstampsHomeHeader() {
           decoding="async"
           className="w-full h-full object-cover"
         />
-        <div class="absolute inset-0 estamps-hero__shade" />
+        <div class="absolute inset-0 bg-gradient-to-b from-color-neutral-950/95 via-color-neutral-900/80 to-color-neutral-1000/95" />
       </div>
-      <div class="relative z-10 estamps-hero__body">
-        <h1 class="estamps-hero__title">
-          <span class="estamps-hero__mark">
-            <span class="estamps-hero__e">e</span>STAMPS
+      <div class="
+        relative z-10 flex flex-col items-center gap-3
+        w-[min(100%,40rem)] px-2 text-center
+      ">
+        <h1 class="flex flex-col items-center gap-1.5 m-0 leading-none">
+          <span class="
+            text-color-neutral-200 font-black tracking-[0.02em]
+            text-[clamp(2.5rem,12vw,4.5rem)]
+            [text-shadow:0.04em_0.04em_0.06em_rgba(0,0,0,0.75)]
+          ">
+            <span class="text-color-primary-400">e</span>STAMPS
           </span>
-          <span class="estamps-hero__by">by Stampchain</span>
+          <span class="
+            text-color-neutral-400 font-medium tracking-[0.08em]
+            text-[clamp(0.75rem,2.5vw,0.9375rem)]
+          ">
+            by Stampchain
+          </span>
         </h1>
-        <p class="estamps-hero__lead">
+        <p class="
+          mt-2 text-color-neutral-200 font-semibold leading-[1.35]
+          text-[clamp(0.9375rem,2.6vw,1.125rem)]
+        ">
           Unprunable art and tokens, stamped on eCash.
         </p>
-        <p class="estamps-hero__note">
+        <p class="
+          m-0 max-w-[30rem] text-color-neutral-400 leading-[1.45]
+          text-[clamp(0.8125rem,2vw,0.875rem)]
+        ">
           ECX-native stamps start at block{" "}
           {ECX_FORK_BLOCK.toLocaleString("en-US")}. Earlier stamps are history
           eCash inherited from Bitcoin.
@@ -87,7 +108,7 @@ export function HomeHeader(
           decoding="async"
           className="w-full h-full object-cover"
         />
-        <div class="absolute inset-0 bg-gradient-to-b from-color-neutral-950/95 via-color-neutral-900/70 to-color-neutral-1000/90" />
+        <div class="absolute inset-0 bg-gradient-to-b from-color-neutral-950/95 via-color-neutral-900/80 to-color-neutral-1000/95" />
       </div>
 
       <div class="
