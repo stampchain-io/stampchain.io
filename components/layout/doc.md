@@ -9,7 +9,7 @@ The app UI is inspired by Apple design principles, with dark themed multilayered
 ### Layer Hierarchy
 ```
 ┌─────────────────────────────────────────────────────┐
-│  Layer 0: Background Animation (Vanta Topology)     │
+│  Layer 0: Background Animation (BackgroundTopology) │
 │  - Particle flow field                              │
 │  - Base visual foundation                           │
 └─────────────────────────────────────────────────────┘
@@ -39,18 +39,9 @@ The app UI is inspired by Apple design principles, with dark themed multilayered
 ## Design Principles
 
 - Layer 0 - Base layer:
-  - Background topology animation:
-    - Multi-color particle system with purple/black palette on black background
-    - Color palette: ["#bb00ff", "#000000", "#c219ff", "#000000", "#c933ff", "#000000", "#cf4dff", "#000000", "#d666ff"]
-      - #bb00ff: bright purple (~11% chance)
-      - #000000: black - appears four times (~44% chance total)
-      - #c219ff: dark purple (~11% chance)
-      - #c933ff: dark magenta (~11% chance)
-      - #cf4dff: very dark purple (~11% chance)
-      - #d666ff: light purple (~11% chance)
-    - Particle count: Dynamic based on device
-      - Mobile/Tablet: 750 particles
-      - Desktop: 1500 particles
+  - Background topology animation ([Background Animation](#background-animation)):
+    - Particle flow field on black. Colors are the primary scale plus black.
+    - Fuchsia on Bitcoin. Amber on ECX, from the `--color-primary-*` override.
 
 - Overlay layer styles:
   - Container0
@@ -576,112 +567,94 @@ export function TokenStats({ token }) {
 
 ### Tailwind Color System
 
-The application uses a comprehensive color system with dual definitions for maximum flexibility:
+Palettes live in `tailwind.config.ts`. `:root` in that file also declares the same hexes as `--color-*` custom properties, for custom CSS, gradients, focus rings, and buttons.
 
-#### Dual Definition System
+#### Primary is a CSS variable
 
-Colors are defined in **two formats** within `tailwind.config.ts`:
+`color.primary` utilities and `color-hover` do not bake a hex. They read the custom properties:
 
-1. **Tailwind Color Classes** - Object notation in the `colors` section
-   ```typescript
-   colors: {
-     color: {
-       primary: {
-         300: "#F0ABFC",
-         400: "#E879F9",
-         500: "#D946EF",
-         700: "#A21CAF",
-       },
-       neutral: {
-         300: "#D4D4D4",
-         500: "#737373",
-         700: "#404040",
-       },
-     },
-   }
-   ```
+```typescript
+primary: {
+  400: "var(--color-primary-400)",
+  // 50–950, same pattern
+},
+hover: {
+  DEFAULT: "var(--color-primary-400)",
+},
+```
 
-2. **CSS Variables** - Defined in the `:root` selector
-   ```css
-   ":root": {
-     "--color-primary-400": "#E879F9",
-     "--color-primary-500": "#D946EF",
-     "--color-neutral-500": "#737373",
-   }
-   ```
+`:root` sets those properties to fuchsia (`--color-primary-400` is `#E879F9`). `text-color-primary-400`, `color-primary-gradient`, focus outlines, and `color-hover` all follow whatever `--color-primary-*` resolves to.
+
+#### ECX (eStamps) amber
+
+`CHAIN=ecx` is a separate deploy. [routes/_app.tsx](mdc:routes/_app.tsx) sets `data-chain="ecx"` and loads [static/estamps.css](mdc:static/estamps.css). Bitcoin does not load that file. Every rule in it is scoped to `html[data-chain="ecx"]`, which overrides the fuchsia variables with the amber scale:
+
+| Stop | Bitcoin (`:root`) | ECX (`estamps.css`) |
+|------|-------------------|---------------------|
+| 50 | `#FDF4FF` | `#FFFBEB` |
+| 300 | `#F0ABFC` | `#FCD34D` |
+| 400 | `#E879F9` | `#FBBF24` |
+| 500 | `#D946EF` | `#F59E0B` |
+| 700 | `#A21CAF` | `#B45309` |
+| 950 | `#4A044E` | `#451A03` |
+
+`--estamps-amber` is `var(--color-primary-400)` and `--estamps-amber-strong` is `var(--color-primary-500)`. Buttons, the chain banner, and the hero "e" use those names. Do not add a second Tailwind build or a `color-tertiary-*` class to recolor ECX. Add a `color-primary-*` utility, or set a property to `var(--color-primary-N)`.
+
+Canvas code cannot see Tailwind classes. [BackgroundTopology.tsx](mdc:islands/layout/BackgroundTopology.tsx) and [HoldersPieChart.tsx](mdc:islands/table/HoldersPieChart.tsx) read the computed `--color-primary-*` values and fall back to the fuchsia hexes when a value is missing or not `#rrggbb`.
+
+These stay fuchsia on both chains: `.text-stroke-glow-*` (`#80C` / `#A0F` in `tailwind.config.ts`) and the press-kit swatches. `/presskit` is unbranded on ECX.
+
+#### Other palettes stay hex
+
+Neutral, secondary, red, green, and orange are hex strings in the theme. Tailwind turns a hex into `rgb(R G B / var(--tw-*-opacity))`, so `/40` and `/90` work. A raw `var()` cannot be split that way: the opacity modifier is ignored and the color paints solid. Those palettes use opacity throughout containers, cards, notifications, and fades (`from-color-neutral-800/40`, `from-color-red-950/90`, `from-color-secondary-400/30`). Leave them as hex unless a chain override is required. The form that keeps opacity and still allows an override is `rgb(var(--color-neutral-800-rgb) / <alpha-value>)`, with a matching `R G B` custom property.
+
+Secondary (orange) is unchanged on ECX, so it sits next to the amber primary.
 
 #### When to Use Each Format
 
-**Use Tailwind Classes** (`color-primary-400`) when:
-- Styling directly in JSX/TSX className attributes
-- Using with Tailwind utility classes (e.g., `text-color-primary-400`, `bg-color-neutral-700`, `stroke-color-neutral-600`)
-- Need IntelliSense autocomplete in editors
-- Static styling that doesn't change
+**Use Tailwind classes** (`color-primary-400`) in `class` / `className`. `text-color-primary-400` follows the ECX override because the utility's value is `var(--color-primary-400)`.
 
-**Use CSS Variables** (`var(--color-primary-400)`) when:
-- Dynamic styling with JavaScript/TypeScript
-- Creating reusable style constants (as seen in `components/button/styles.ts`)
-- Need to compute or modify colors at runtime
-- Using in custom CSS or inline styles
-- Button color system (maps to CSS vars for dynamic application)
+**Use `var(--color-primary-400)`** in custom CSS, inline styles, gradients, and the button `--color-button` token ([button/styles.ts](mdc:components/button/styles.ts)).
 
-**Example:**
 ```typescript
-// Tailwind class usage
-<div className="text-color-primary-300 bg-color-neutral-700 border-color-border">
+<div class="text-color-primary-300 bg-color-neutral-700 border-color-border">
 
-// CSS variable usage (in button styles)
 color: {
-  primary: `
-    [--color-button:var(--color-primary-400)]
-  `,
-  neutral: `
-    [--color-button:var(--color-neutral-400)]
-  `,
+  primary: `[--color-button:var(--color-primary-400)]`,
+  neutral: `[--color-button:var(--color-neutral-400)]`,
 }
 ```
 
 #### Color Families
 
-The color system is the numbered `neutral`, `primary`, and `secondary` scale. Status colors `red`, `green`, and `orange` also keep dark, semidark, DEFAULT, semilight, and light aliases.
-
 ```typescript
-// Neutral (base greyscale, replaces most "grey"/"background"/"border" usage)
+// Neutral (hex in the theme; opacity modifiers are safe)
 color-neutral-0     // #FFFFFF
-color-neutral-50    // #FAFAFA
 color-neutral-400   // #A3A3A3
 color-neutral-800   // #262626
-color-neutral-900   // #171717
 color-neutral-950   // #0A0A0A
 color-neutral-1000  // #000000
 
-// Primary (brand color, fuchsia — replaces most "purple" usage)
-color-primary-50    // #FDF4FF
-color-primary-400   // #E879F9
-color-primary-500   // #D946EF
-color-primary-700   // #A21CAF
-color-primary-950   // #4A044E
+// Primary (var(--color-primary-N); fuchsia on Bitcoin, amber on ECX)
+color-primary-400   // Bitcoin #E879F9, ECX #FBBF24
+color-primary-500   // Bitcoin #D946EF, ECX #F59E0B
 
-// Secondary (orange)
-color-secondary-50  // #FFF7ED
+// Secondary (orange, hex, same on both chains)
+color-secondary-400 // #FB923C
 color-secondary-500 // #F97316
-color-secondary-950 // #431407
 
 color-red-50 … color-red-950
 color-green-50 … color-green-950
 color-orange-50 … color-orange-950
 
-// Background, border & hover
-color-background       // #0A0A0A (DEFAULT, neutral-950)
-color-border           // #262626 (DEFAULT, neutral-800)
-color-hover            // #E879F9 (DEFAULT, primary-400)
+color-background    // #0A0A0A (neutral-950)
+color-border        // #262626 (neutral-800)
+color-hover         // var(--color-primary-400)
 ```
 
 **Notes:**
-- Color hue definitions are calculated using HSL values with lightness decreasing by 8% for each step (grey hues are estimations)
-- All colors are available as both Tailwind classes (e.g., `color-neutral-800`, `color-primary-500`) and CSS variables (e.g., `var(--color-neutral-800)`, `var(--color-primary-500)`)
-- The dual definition ensures compatibility with both Tailwind utilities and custom CSS/style constants
-- `components/layout/styles.ts` container/cell/pill styles build directly on the numbered `color-neutral`/`color-primary` scale (e.g. `container1`, `container2`, `cellLeftL2Card`)
+- Grey steps are estimated. The numbered hues step lightness down by about 8%.
+- `components/layout/styles.ts` builds containers, cells, and pills on `color-neutral` and `color-primary` (`container1`, `container2`, `cellLeftL2Card`). Neutral steps there use `/opacity` and must stay hex in the theme.
 
 ### System Integration
 
@@ -826,43 +799,11 @@ import { cellLeftL2Card, containerCard } from "$layout";
 ### Issue: Hover effects not working
 **Solution**: Verify that parent element has `group` class when using `group-hover:` utilities.
 
-## Background Image Animation
+## Background Animation
 
-- **background-topology.js**: Vanta Topology animation (v0.5.24)
-  - **Purpose**: Animated particle flow field with purple/black color palette
-  - **Key Features**:
-    - Multi-color particle system with randomized colors
-    - Dynamic particle count based on device type
-    - Responsive flow field that reacts to window size
+[BackgroundTopology.tsx](mdc:islands/layout/BackgroundTopology.tsx) draws the flow field on a canvas. Particles copy a color once, at creation, so the palette has to be resolved before the first frame.
 
-  - **Configuration Values**:
-    - **Particle Count**:
-      - Mobile/Tablet (< 768px): 750 particles
-      - Desktop (≥ 768px): 1500 particles
-
-    - **Animation Behavior**:
-      - Particle movement speed: `mult(4.7)` - controls particle velocity through topology
-      - Flow field strength: `mult(2.5)` - controls particle response to flow field
-      - Flow evolution speed: `c += 0.01` - speed of underlying flow field changes
-      - Line thickness: `strokeWeight(1)` - thickness of connecting lines
-      - Line opacity: `0.05` - transparency of particle connection lines
-
-    - **Color Palette**:
-      - `["#bb00ff", "#000000", "#c219ff", "#000000", "#c933ff", "#000000", "#cf4dff", "#000000", "#d666ff"]`
-      - Each particle randomly assigned one color at creation
-      - Colors breakdown:
-        - `#bb00ff`: bright purple (~11% chance)
-        - `#000000`: black - appears four times (~44% chance total)
-        - `#c219ff`: dark purple (~11% chance)
-        - `#c933ff`: dark magenta (~11% chance)
-        - `#cf4dff`: very dark purple (~11% chance)
-        - `#d666ff`: light purple (~11% chance)
-
-    - **Sizing**:
-      - `minHeight`: 200px
-      - `minWidth`: 200px
-      - `scale`: 1 (desktop)
-      - `scaleMobile`: 1
+The palette is the primary scale (200 once, 300 three times, 400 three times, 500 three times, then 600–900 once) plus black. The island reads those stops from `--color-primary-*`. On Bitcoin that is fuchsia. On ECX, `estamps.css` has already set them to amber. If a stop is missing or not `#rrggbb`, the island uses the fuchsia list in `DEFAULTS`. Tuning constants (count, speed, line alpha) live in that file.
 
 ## Related Components
 
@@ -874,5 +815,5 @@ import { cellLeftL2Card, containerCard } from "$layout";
 
 ---
 
-**Last Updated:** August 23, 2026
+**Last Updated:** December 14, 2026
 **Author:** baba

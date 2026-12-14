@@ -62,7 +62,7 @@ The button system uses **solid colors** driven by a single `--color-button` CSS 
 | **secondary** | `var(--color-secondary-400)` | Secondary emphasis, alternate accent |
 | **custom** | *(empty)* | Fully controlled via `className` |
 
-**Note:** These CSS variables are referenced in the `variant` styles (e.g. `bg-[var(--color-button)]`, `text-[var(--color-button)]`), and the `color` prop simply sets `--color-button` to the desired token via an arbitrary-value Tailwind class (e.g. `[--color-button:var(--color-neutral-400)]`).
+**Note:** Variant styles read `--color-button` (`bg-[var(--color-button)]`, `text-[var(--color-button)]`). The `color` prop sets that variable with an arbitrary class (e.g. `[--color-button:var(--color-neutral-400)]`). On ECX, `--color-primary-400` is amber, and `static/estamps.css` also points `--color-button` at `--estamps-amber` so filled buttons draw as an amber outline. See [Layout System Documentation](mdc:components/layout/doc.md#ecx-estamps-amber).
 
 ### Size Options
 
