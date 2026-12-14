@@ -87,11 +87,6 @@ export default {
             800: "#991B1B",
             900: "#7F1D1D",
             950: "#450A0A",
-            dark: "#5c0000",
-            semidark: "#850000",
-            DEFAULT: "#ad0000",
-            semilight: "#d60000",
-            light: "#ff0000",
           },
           green: {
             50: "#F0FDF4",
@@ -105,11 +100,6 @@ export default {
             800: "#166534",
             900: "#14532D",
             950: "#052E16",
-            dark: "#005c00",
-            semidark: "#008500",
-            DEFAULT: "#00ad00",
-            semilight: "#00d600",
-            light: "#00ff00",
           },
           orange: {
             50: "#FFF7ED",
@@ -123,11 +113,6 @@ export default {
             800: "#9A3412",
             900: "#7C2D12",
             950: "#431407",
-            dark: "#5c2b00",
-            semidark: "#853e00",
-            DEFAULT: "#ad5100",
-            semilight: "#d66400",
-            light: "#ff7700",
           },
           background: {
             DEFAULT: "#0A0A0A", /* neutral-950 */
@@ -263,11 +248,6 @@ export default {
           "--color-red-800": "#991B1B",
           "--color-red-900": "#7F1D1D",
           "--color-red-950": "#450A0A",
-          "--color-red-dark": "#5c0000",
-          "--color-red-semidark": "#850000",
-          "--color-red": "#ad0000",
-          "--color-red-semilight": "#d60000",
-          "--color-red-light": "#ff0000",
           // Green color palette
           "--color-green-50": "#F0FDF4",
           "--color-green-100": "#DCFCE7",
@@ -280,11 +260,6 @@ export default {
           "--color-green-800": "#166534",
           "--color-green-900": "#14532D",
           "--color-green-950": "#052E16",
-          "--color-green-dark": "#005c00",
-          "--color-green-semidark": "#008500",
-          "--color-green": "#00ad00",
-          "--color-green-semilight": "#00d600",
-          "--color-green-light": "#00ff00",
           // Orange color palette
           "--color-orange-50": "#FFF7ED",
           "--color-orange-100": "#FFEDD5",
@@ -297,11 +272,6 @@ export default {
           "--color-orange-800": "#9A3412",
           "--color-orange-900": "#7C2D12",
           "--color-orange-950": "#431407",
-          "--color-orange-dark": "#5c2b00",
-          "--color-orange-semidark": "#853e00",
-          "--color-orange": "#ad5100",
-          "--color-orange-semilight": "#d66400",
-          "--color-orange-light": "#ff7700",
 
           // Neutral color palette
           "--color-neutral-0": "#FFFFFF",

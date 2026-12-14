@@ -60,7 +60,6 @@ The button system uses **solid colors** driven by a single `--color-button` CSS 
 | **neutral** (default for `Button`/`ButtonProcessing`) | `var(--color-neutral-400)` | Neutral/secondary actions, default state |
 | **primary** (default for `ButtonIcon`) | `var(--color-primary-400)` | Primary brand actions, emphasis, call-to-action buttons |
 | **secondary** | `var(--color-secondary-400)` | Secondary emphasis, alternate accent |
-| **test** | `var(--color-green)` | Testing/QA-only buttons |
 | **custom** | *(empty)* | Fully controlled via `className` |
 
 **Note:** These CSS variables are referenced in the `variant` styles (e.g. `bg-[var(--color-button)]`, `text-[var(--color-button)]`), and the `color` prop simply sets `--color-button` to the desired token via an arbitrary-value Tailwind class (e.g. `[--color-button:var(--color-neutral-400)]`).
@@ -88,7 +87,7 @@ The button system uses **solid colors** driven by a single `--color-button` CSS 
   - **Location**: `components/button/styles.ts`
   - **Features**:
     - 3 button variants (`outline`, `flat`, `custom`)
-    - 5 solid colors (`neutral`, `primary`, `secondary`, `test`, `custom`) via a single `--color-button` CSS custom property
+    - 4 solid colors (`neutral`, `primary`, `secondary`, `custom`) via a single `--color-button` CSS custom property
     - 5 size options (`xs`, `sm`, `md`, `lg`, `custom`)
     - State management (disabled, loading, active)
 
@@ -152,7 +151,7 @@ The button system uses **solid colors** driven by a single `--color-button` CSS 
 ```typescript
 export interface ButtonProps extends Omit<JSX.HTMLAttributes<HTMLButtonElement>, "loading" | "size"> {
   variant?: "outline" | "flat" | "custom";
-  color?: "neutral" | "primary" | "secondary" | "test" | "custom";
+  color?: "neutral" | "primary" | "secondary" | "custom";
   size?: "xs" | "sm" | "md" | "lg" | "custom";
   disabled?: boolean;
   loading?: boolean;
@@ -216,7 +215,7 @@ export type ExtendedProcessingButtonProps = ExtendedButtonProps & {
 export interface ButtonVariants {
   base: string;
   variant: Record<"outline" | "flat" | "custom", string>;
-  color: Record<"neutral" | "primary" | "secondary" | "test" | "custom", string>;
+  color: Record<"neutral" | "primary" | "secondary" | "custom", string>;
   size: Record<string, string>;
   state: {
     disabled: string;
@@ -566,7 +565,6 @@ export const sliderKnob = `... [&::-webkit-slider-thumb]:bg-color-neutral-400 gr
 - **neutral**: Default/most-used color for secondary actions
 - **primary**: Optional use, to stand out (brand emphasis, primary CTAs)
 - **secondary**: Alternate accent when neither neutral nor primary fits
-- **test**: QA/testing-only buttons, not for production UI
 
 ### Size Selection
 - `md` is the default when `size` is omitted on `Button` and `ButtonProcessing`
