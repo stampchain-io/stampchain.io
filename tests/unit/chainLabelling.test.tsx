@@ -30,7 +30,6 @@ const { ApiResponseUtil } = await import(
 );
 const label = await import("$server/services/chain/chainLabel.ts");
 const { Header } = await import("$islands/header/Header.tsx");
-const { ChainBanner } = await import("$components/layout/ChainBanner.tsx");
 const fmt = await import("$lib/utils/ui/formatting/formatUtils.ts");
 const { formatAmounts, renderAmountComponents } = await import(
   "../fixtures/chain/amountCases.tsx"
@@ -629,28 +628,6 @@ Deno.test({
     } finally {
       clientChain.setClientChain(null);
     }
-
-    // The banner renders before the Header island, so it takes the chain.
-    const banner = (chain: typeof ECX_CHAIN | null) =>
-      renderToString(
-        h(ChainBanner, {
-          label: "ECX",
-          height: 973_800,
-          blockHash: TIP.block_hash,
-          chain,
-        }),
-      );
-    assert(
-      banner(ECX_CHAIN).includes(
-        `href="${ECX_EXPLORER}/block/${TIP.block_hash}"`,
-      ),
-    );
-    assert(
-      !banner({ CHAIN: "ecx", EXPLORER_BASE_URL: "", ECX_FIRST_STAMP: 1_507_458 } as any).includes(
-        "href=",
-      ),
-    );
-    assert(banner(null).includes(`>${TIP.block_hash}</span>`));
   },
 });
 

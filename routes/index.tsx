@@ -21,10 +21,10 @@ import { StampController } from "$server/controller/stampController.ts";
 import { SRC20Service } from "$server/services/src20/index.ts";
 import {
   EcxNativeEmpty,
-  EcxStampViewToggle,
   type EcxViewState,
   ecxViewState,
 } from "$components/layout/EcxStampView.tsx";
+import { EcxHistorySelector } from "$islands/header/ExplorerHeader.tsx";
 import { ecxBlockFloor, getEcxStampView } from "$lib/utils/chain/ecxView.ts";
 import { getChainId } from "$server/services/chain/chainProfile.ts";
 
@@ -461,7 +461,15 @@ export default function Home({ data }: PageProps<HomePageData>) {
 
         {/* ===== NON-CRITICAL CONTENT ===== */
         }
-        {ecxView && <EcxStampViewToggle state={ecxView} />}
+        {ecxView && (
+          <div class="flex justify-center w-full">
+            <EcxHistorySelector
+              view={ecxView.view}
+              nativeHref={ecxView.nativeHref}
+              inheritedHref={ecxView.inheritedHref}
+            />
+          </div>
+        )}
         {ecxNativeEmpty
           ? <EcxNativeEmpty state={ecxView!} />
           : (

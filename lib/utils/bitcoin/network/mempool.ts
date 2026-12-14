@@ -1,4 +1,4 @@
-const MAX_RETRIES = 3;
+export const MAX_RETRIES = 3;
 const RETRY_DELAY_MS = 1000;
 import { MEMPOOL_API_BASE_URL } from "$constants";
 import type { BTCBalance, MempoolAddressResponse } from "$lib/types/index.d.ts";

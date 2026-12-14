@@ -4,8 +4,8 @@
  * Bitcoin: the pages, components and SQL this change touches match
  * bitcoinEstampsBaseline.json, captured from the code before it. ECX: the
  * eSTAMPS brand, eSTAMP numbers, the ECX-native default view with its
- * empty state and inherited-history switch, the chain banner and an
- * update announcement that omits the value-ranking line.
+ * empty state and inherited-history switch, and an update announcement
+ * that omits the value-ranking line.
  *
  * Nothing here sets Deno.env (parallel test files share it). The chain is a
  * parameter, client chain state or render data; CHAIN-in-env cases live in
@@ -38,12 +38,11 @@ const clientChain = await import("$lib/utils/chain/clientChain.ts");
 const brand = await import("$lib/utils/chain/brand.ts");
 const view = await import("$lib/utils/chain/ecxView.ts");
 const { ecxViewState } = await import("$components/layout/EcxStampView.tsx");
-const { ChainBanner, indexStatus } = await import(
-  "$components/layout/ChainBanner.tsx"
-);
 const { HomeHeader } = await import("$components/header/HomeHeader.tsx");
 const { default: Home } = await import("../../routes/index.tsx");
-const { ExplorerPage } = await import("../../routes/explorer/index.tsx");
+const { ExplorerPage, resolveExplorerIndexedBlock } = await import(
+  "../../routes/explorer/index.tsx"
+);
 const {
   notificationUpdateMessage,
   NOTIFICATION_UPDATE_MESSAGE,
@@ -385,7 +384,8 @@ Deno.test({
     assertEquals(feed.length, 2);
     for (const q of feed) {
       assert(q.query.includes("st.block_index >= ?"), q.query);
-      assert(q.query.includes("src20.block_index >= ?"), q.query);
+      // Token rows follow the deploy block, not this stamp floor.
+      assert(!q.query.includes("src20.block_index >= ?"), q.query);
     }
 
     await StampController.getStamps({
@@ -428,9 +428,16 @@ Deno.test({
   },
 });
 
-/** The view option marked as the current page. */
-const currentOption = (html: string) =>
-  html.match(/<a [^>]*aria-current="page"[^>]*>([^<]*)<\/a>/)?.[1];
+/** The history option selected in the pill selector. */
+const currentOption = (html: string) => {
+  const checked = html.match(
+    /<input[^>]*value="(native|inherited)"[^>]*\schecked|<input[^>]*\schecked[^>]*value="(native|inherited)"/,
+  );
+  const value = checked?.[1] ?? checked?.[2];
+  if (value === "native") return "ECX NATIVE";
+  if (value === "inherited") return "INHERITED";
+  return undefined;
+};
 
 const explorerData = (stamps: unknown[], ecxView: unknown) => ({
   stamps,
@@ -458,7 +465,9 @@ Deno.test({
         h(ExplorerPage as any, { data: explorerData([], native), url }),
       );
       assert(empty.includes('aria-label="Stamp history"'));
-      assertEquals(currentOption(empty), "ECX-NATIVE");
+      assert(empty.includes("ECX NATIVE"));
+      assert(empty.includes(">INHERITED<"));
+      assertEquals(currentOption(empty), "ECX NATIVE");
       assert(empty.includes("NO ECX-NATIVE STAMPS YET"));
       assert(
         empty.includes(
@@ -467,9 +476,48 @@ Deno.test({
       );
       assert(
         empty.includes(
-          'href="/explorer?section=stamps&amp;history=inherited" class="estamps-button">VIEW INHERITED HISTORY',
+          'href="/explorer?section=stamps&amp;history=inherited"',
         ),
       );
+      assert(empty.includes(">VIEW INHERITED HISTORY<"));
+
+      const tipped = renderToString(
+        h(ExplorerPage as any, {
+          data: explorerData([], native),
+          url,
+          state: {
+            chainLabel: {
+              chain: "ecx",
+              label: "ECX",
+              height: 973_800,
+              blockHash: TIP.block_hash,
+            },
+          },
+        }),
+      );
+      assert(tipped.includes('aria-label="bitcoinBlock"'));
+      assert(!tipped.includes("INDEXED BLOCK"));
+      assert(!tipped.includes("UNAVAILABLE"));
+      assert(tipped.includes("973,800"));
+      assert(tipped.includes(`href="https://explorer.ecash.ninja/block/973800"`));
+      assert(!tipped.includes("FORK BLOCK"));
+      assert(!tipped.includes("TRANSACTIONS"));
+      const missing = renderToString(
+        h(ExplorerPage as any, {
+          data: explorerData([], native),
+          url,
+          state: {
+            chainLabel: {
+              chain: "ecx",
+              label: "ECX",
+              height: null,
+              blockHash: null,
+            },
+          },
+        }),
+      );
+      assert(missing.includes(">N/A<"));
+      assert(!missing.includes("UNAVAILABLE"));
 
       const inherited = renderToString(
         h(ExplorerPage as any, {
@@ -477,9 +525,9 @@ Deno.test({
           url,
         }),
       );
-      assertEquals(currentOption(inherited), "INHERITED HISTORY");
+      assertEquals(currentOption(inherited), "INHERITED");
       assert(!inherited.includes("NO ECX-NATIVE STAMPS"));
-      assert(inherited.includes('href="/explorer?section=stamps"'));
+      assert(inherited.includes("ECX NATIVE"));
 
       const filtered = renderToString(
         h(ExplorerPage as any, {
@@ -491,6 +539,113 @@ Deno.test({
         }),
       );
       assert(filtered.includes("NO ECX-NATIVE STAMPS MATCH"));
+    } finally {
+      clientChain.setClientChain(null);
+    }
+  },
+});
+
+const ecxLabel = (height: number | null) => ({
+  chain: "ecx" as const,
+  label: "ECX",
+  height,
+  blockHash: height == null ? null : TIP.block_hash,
+});
+
+Deno.test({
+  ...opts,
+  name: "explorer pill: ECX uses the indexer label, Bitcoin uses the tip",
+  async fn() {
+    clientChain.setClientChain(ECX_CHAIN);
+    try {
+      let reads = 0;
+      const readBitcoinTip = () => {
+        reads += 1;
+        return Promise.resolve(900_000);
+      };
+      const labelled = {
+        chainLabel: ecxLabel(973_800),
+      };
+      const ecx = await resolveExplorerIndexedBlock(labelled, {
+        chain: "ecx",
+        readBitcoinTip,
+      });
+      assertEquals(reads, 0);
+      assertEquals(ecx, {
+        height: 973_800,
+        href: "https://explorer.ecash.ninja/block/973800",
+      });
+      const missing = await resolveExplorerIndexedBlock(
+        { chainLabel: ecxLabel(null) },
+        { chain: "ecx", readBitcoinTip },
+      );
+      assertEquals(reads, 0);
+      assertEquals(missing, { height: null, href: null });
+
+      const bitcoin = await resolveExplorerIndexedBlock(labelled, {
+        chain: "bitcoin",
+        readBitcoinTip,
+      });
+      assertEquals(reads, 1);
+      assertEquals(bitcoin, {
+        height: 900_000,
+        href: "https://mempool.space/block/900000",
+      });
+
+      const failed = await resolveExplorerIndexedBlock(labelled, {
+        chain: "bitcoin",
+        readBitcoinTip: () => Promise.reject(new Error("down")),
+      });
+      assertEquals(failed, { height: null, href: null });
+
+      const started = Date.now();
+      const late = await resolveExplorerIndexedBlock(undefined, {
+        chain: "bitcoin",
+        budgetMs: 30,
+        readBitcoinTip: () => new Promise<number | null>(() => {}),
+      });
+      assertEquals(late, { height: null, href: null });
+      assert(Date.now() - started < 500);
+    } finally {
+      clientChain.setClientChain(null);
+    }
+  },
+});
+
+Deno.test({
+  ...opts,
+  name: "bitcoin: explorer pill shows the passed confirmed block",
+  fn() {
+    const url = new URL("https://stampchain.io/explorer");
+    clientChain.setClientChain(ECX_CHAIN);
+    try {
+      const html = renderToString(
+        h(ExplorerPage as any, {
+          data: {
+            stamps: [stamp],
+            page: 1,
+            totalPages: 1,
+            total: 1,
+            sortBy: "DESC",
+            selectedTab: "all",
+            filterBy: [],
+            src20DataCard: { data: [], total: 0, page: 1, totalPages: 1 },
+            section: "all",
+            cardView: "cardVertical",
+            indexedBlock: {
+              height: 900_000,
+              href: "https://mempool.space/block/900000",
+            },
+          },
+          url,
+          state: { chainLabel: ecxLabel(973_800) },
+        }),
+      );
+      assert(html.includes('aria-label="bitcoinBlock"'));
+      assert(html.includes("900,000"));
+      assert(html.includes('href="https://mempool.space/block/900000"'));
+      assert(!html.includes("explorer.ecash.ninja"));
+      assert(!html.includes("973,800"));
     } finally {
       clientChain.setClientChain(null);
     }
@@ -528,7 +683,7 @@ Deno.test({
       ));
       assert(!inherited.includes("NO ECX-NATIVE STAMPS"));
       assert(inherited.includes("LATEST CREATIONS"));
-      assertEquals(currentOption(inherited), "INHERITED HISTORY");
+      assertEquals(currentOption(inherited), "INHERITED");
       assert(!/ECX Stamps/.test(empty + inherited));
       // "Bitcoin Stamps" only as Stampchain's protocol history.
       assert(
@@ -541,45 +696,6 @@ Deno.test({
       clientChain.setClientChain(null);
     }
   },
-});
-
-/* ===== ECX: CHAIN BANNER ===== */
-Deno.test("ecx: banner separates indexed block, fork block and readiness", () => {
-  const banner = (props: Record<string, unknown>) =>
-    renderToString(
-      h(ChainBanner, {
-        label: "ECX",
-        height: 973_800,
-        blockHash: TIP.block_hash,
-        chain: ECX_CHAIN,
-        forkBlock: FORK,
-        ...props,
-      } as any),
-    );
-  const live = banner({ transactionsOpen: false });
-  assert(live.includes('INDEXED BLOCK <span class="font-mono">973,800</span>'));
-  assert(live.includes('FORK BLOCK <span class="font-mono">973,728</span>'));
-  assert(live.includes("TRANSACTIONS NOT OPEN YET"));
-  assert(live.includes('data-chain-status="indexing"'));
-  assert(!live.includes("BEFORE FORK BLOCK"));
-  assert(banner({ transactionsOpen: true }).includes(">TRANSACTIONS OPEN<"));
-  assert(!banner({}).includes("TRANSACTIONS"), "unknown readiness is omitted");
-
-  const down = banner({ height: null, blockHash: null });
-  assert(down.includes("INDEXED BLOCK UNAVAILABLE"));
-  assert(down.includes('data-chain-status="unavailable"'));
-  assert(down.includes("FORK BLOCK"), "the fork block is not a tip claim");
-  assert(!down.includes("data-chain-height"));
-  assert(!/INDEXED BLOCK <span/.test(down));
-
-  const early = banner({ height: 973_000 });
-  assert(early.includes("BEFORE FORK BLOCK"));
-  assert(early.includes('data-chain-status="before-fork"'));
-
-  assertEquals(indexStatus(null, FORK), "unavailable");
-  assertEquals(indexStatus(FORK - 1, FORK), "before-fork");
-  assertEquals(indexStatus(FORK, FORK), "indexing");
-  assertEquals(indexStatus(FORK, undefined), null);
 });
 
 /* ===== ECX: UPDATE ANNOUNCEMENT ===== */

@@ -66,8 +66,10 @@ export class ExplorerFeedRepository {
     amtMax?: number | string | undefined;
     // Feed ordering by (block_index, tx_index); DESC = newest first (default).
     sortDirection?: "ASC" | "DESC" | undefined;
-    // Both sides: only rows in this block or later (ECX-native view).
+    // Stamps only: rows in this block or later (ECX-native view).
     blockFloor?: BlockFloor | undefined;
+    // Tokens only: ticks deployed in this block or later.
+    tokenDeployFrom?: number | undefined;
   }): Promise<ExplorerFeedPage> {
     const { page = 1, limit = 60 } = options;
     const direction = options.sortDirection === "ASC" ? "ASC" : "DESC";
@@ -90,7 +92,7 @@ export class ExplorerFeedRepository {
       stampMin: options.stampMin,
       stampMax: options.stampMax,
       amtMax: options.amtMax,
-      blockFloor: options.blockFloor,
+      tokenDeployFrom: options.tokenDeployFrom,
     });
 
     const safeLimit = Number.isFinite(limit) && limit > 0 ? limit : 60;
