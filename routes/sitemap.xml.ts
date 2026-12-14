@@ -1,7 +1,8 @@
 import { Handlers } from "$fresh/server.ts";
 import { WebResponseUtil } from "$lib/utils/api/responses/webResponseUtil.ts";
 
-import { siteOrigin } from "$server/services/chain/chainProfile.ts";
+import { isEcxGatedPath } from "$lib/utils/chain/ecxGate.ts";
+import { getChainId, siteOrigin } from "$server/services/chain/chainProfile.ts";
 
 // Sitemap is regenerated on every request (lastmod = today), so cap all
 // cache layers at one hour instead of the 1-year immutable default.
@@ -44,10 +45,16 @@ const STATIC_PAGES: Array<{
   { path: "/termsofservice", priority: "0.3", changefreq: "yearly" },
 ];
 
+/** Bitcoin keeps every static page. ECX drops the gated ones. */
+function sitemapPages(): typeof STATIC_PAGES {
+  if (getChainId() !== "ecx") return STATIC_PAGES;
+  return STATIC_PAGES.filter((page) => !isEcxGatedPath(page.path));
+}
+
 function generateSitemapXml(siteUrl: string = siteOrigin()): string {
   const today = new Date().toISOString().split("T")[0];
 
-  const urls = STATIC_PAGES.map(
+  const urls = sitemapPages().map(
     (page) =>
       `  <url>
     <loc>${siteUrl}${page.path}</loc>

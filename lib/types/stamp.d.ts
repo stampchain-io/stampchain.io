@@ -2336,6 +2336,8 @@ export interface StampGalleryHomeProps {
   collectionData?: CollectionRow[];
   recentSalesData?: Array<any>;
   newListingsData?: Array<any>;
+  /** ECX home: skip listings and recent sales (they link to /marketplace). */
+  hideMarketSections?: boolean;
 }
 
 /**

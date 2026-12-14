@@ -20,7 +20,6 @@ import {
 import { StampController } from "$server/controller/stampController.ts";
 import { SRC20Service } from "$server/services/src20/index.ts";
 import {
-  EcxNativeEmpty,
   type EcxViewState,
   ecxViewState,
 } from "$components/layout/EcxStampView.tsx";
@@ -426,9 +425,6 @@ export default function Home({ data }: PageProps<HomePageData>) {
     newListingsData,
     ecxView,
   } = data || {};
-  // ECX only: nothing to show in the ECX-native gallery yet.
-  const ecxNativeEmpty = ecxView?.view === "native" &&
-    stamps_art.length + stamps_posh.length + stamps_src721.length === 0;
 
   /* ===== RENDER ===== */
   return (
@@ -470,52 +466,51 @@ export default function Home({ data }: PageProps<HomePageData>) {
             />
           </div>
         )}
-        {ecxNativeEmpty
-          ? <EcxNativeEmpty state={ecxView!} />
-          : (
-            <div style="content-visibility: auto; contain-intrinsic-size: 0 1240px;">
-              <StampGalleryHome
-                stamps_art={stamps_art}
-                stamps_posh={stamps_posh}
-                stamps_src721={stamps_src721}
-                collectionData={collectionData}
-                recentSalesData={recentSalesData?.data || []}
-                newListingsData={newListingsData?.data || []}
-              />
-            </div>
-          )}
+        <div style="content-visibility: auto; contain-intrinsic-size: 0 1240px;">
+          <StampGalleryHome
+            stamps_art={stamps_art}
+            stamps_posh={stamps_posh}
+            stamps_src721={stamps_src721}
+            collectionData={collectionData}
+            recentSalesData={recentSalesData?.data || []}
+            newListingsData={newListingsData?.data || []}
+            hideMarketSections={!!ecxView}
+          />
+        </div>
 
         {/* ===== BELOW FOLD CONTENT - LAZY LOAD ===== */}
-        <div style="content-visibility: auto; contain-intrinsic-size: 0 360px;">
-          <div class="mb-5 tablet-sm:mb-7.5">
-            <GetStampingCta />
-          </div>
+        {!ecxView && (
+          <div style="content-visibility: auto; contain-intrinsic-size: 0 360px;">
+            <div class="mb-5 tablet-sm:mb-7.5">
+              <GetStampingCta />
+            </div>
 
-          <div
-            class={`flex flex-col desktop-sm:flex-row ${containerBackground} ${containerGap}`}
-          >
-            <div class="w-full desktop-sm:w-1/2">
-              <SRC20Gallery
-                title="SRC-20 TOKENS"
-                subTitle="TOP TICKERS"
-                viewType="minted"
-                fromPage="home"
-                {...(src20Data?.minted && { serverData: src20Data.minted })}
-                timeframe="24H"
-              />
-            </div>
-            <div class="w-full desktop-sm:w-1/2">
-              <SRC20Gallery
-                title="SRC-20 TOKENS"
-                subTitle="TRENDING MINTS"
-                viewType="minting"
-                fromPage="home"
-                {...(src20Data?.minting && { serverData: src20Data.minting })}
-                timeframe="24H"
-              />
+            <div
+              class={`flex flex-col desktop-sm:flex-row ${containerBackground} ${containerGap}`}
+            >
+              <div class="w-full desktop-sm:w-1/2">
+                <SRC20Gallery
+                  title="SRC-20 TOKENS"
+                  subTitle="TOP TICKERS"
+                  viewType="minted"
+                  fromPage="home"
+                  {...(src20Data?.minted && { serverData: src20Data.minted })}
+                  timeframe="24H"
+                />
+              </div>
+              <div class="w-full desktop-sm:w-1/2">
+                <SRC20Gallery
+                  title="SRC-20 TOKENS"
+                  subTitle="TRENDING MINTS"
+                  viewType="minting"
+                  fromPage="home"
+                  {...(src20Data?.minting && { serverData: src20Data.minting })}
+                  timeframe="24H"
+                />
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         <div>
           <StampchainContactCta />

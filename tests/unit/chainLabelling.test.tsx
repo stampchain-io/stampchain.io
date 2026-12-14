@@ -87,7 +87,8 @@ for (const chain of [undefined, "bitcoin", "ecx"]) {
       const { code, out } = await runChild(chain);
       assertEquals(code, 0, out);
       const passed = out.match(/ok \| (\d+) passed \| 0 failed/);
-      assert(passed && Number(passed[1]) === 3, out);
+      // The child file's cases, including the ECX gate and sitemap case.
+      assert(passed && Number(passed[1]) === 4, out);
     },
   });
 }

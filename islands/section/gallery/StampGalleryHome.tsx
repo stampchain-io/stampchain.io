@@ -27,6 +27,7 @@ export function StampGalleryHome({
   collectionData: _collectionData = [],
   recentSalesData = [],
   newListingsData = [],
+  hideMarketSections = false,
 }: StampGalleryHomeProps) {
   /* ===== SECTION CONFIGURATION ===== */
   // Combine Classic, Posh, and Recursive stamps into a single gallery,
@@ -67,17 +68,21 @@ export function StampGalleryHome({
         {/* ===== LATEST CREATIONS ===== */}
         <StampGallery {...CombinedArtStampsSection} />
 
-        {/* ===== NEW LISTINGS ===== */}
-        <StampListingsGallery
-          subTitle="LISTINGS"
-          initialData={newListingsData}
-        />
+        {!hideMarketSections && (
+          <>
+            {/* ===== NEW LISTINGS ===== */}
+            <StampListingsGallery
+              subTitle="LISTINGS"
+              initialData={newListingsData}
+            />
 
-        {/* ===== RECENT SALES ===== */}
-        <StampSalesGallery
-          subTitle="RECENT SALES"
-          initialData={recentSalesData}
-        />
+            {/* ===== RECENT SALES ===== */}
+            <StampSalesGallery
+              subTitle="RECENT SALES"
+              initialData={recentSalesData}
+            />
+          </>
+        )}
       </div>
     </div>
   );

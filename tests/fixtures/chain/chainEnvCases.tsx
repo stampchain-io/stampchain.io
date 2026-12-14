@@ -21,6 +21,9 @@ const { default: App } = await import("../../../routes/_app.tsx");
 const { handler: rootMiddleware } = await import(
   "../../../routes/_middleware.ts"
 );
+const { handler: sitemapHandler } = await import(
+  "../../../routes/sitemap.xml.ts"
+);
 const { MetaTags } = await import("$components/layout/MetaTags.tsx");
 const { getPageMetadata } = await import("$lib/utils/pageMetadata.ts");
 const { brandPageMetadata } = await import("$lib/utils/chain/brand.ts");
@@ -41,6 +44,47 @@ const amountBaseline = JSON.parse(
 const CHAIN = Deno.env.get("CHAIN");
 const isEcx = CHAIN === "ecx";
 const mode = `CHAIN ${CHAIN ?? "unset"}`;
+
+async function sitemapXml(): Promise<string> {
+  const get = sitemapHandler.GET;
+  if (!get) throw new Error("sitemap has no GET");
+  const res = await get(
+    new Request("http://localhost/sitemap.xml"),
+    { state: {} } as never,
+  );
+  return await res.text();
+}
+
+async function pageThrough(path: string): Promise<{
+  status: number;
+  nextCalled: boolean;
+  notFound: boolean;
+  timing: string | null;
+}> {
+  let nextCalled = false;
+  let notFound = false;
+  const ctx = {
+    state: {},
+    next: () => {
+      nextCalled = true;
+      return Promise.resolve(new Response("ok", { status: 200 }));
+    },
+    renderNotFound: () => {
+      notFound = true;
+      return Promise.resolve(new Response("missing", { status: 404 }));
+    },
+  };
+  const res = await rootMiddleware(
+    new Request(`http://localhost${path}`),
+    ctx as never,
+  );
+  return {
+    status: res.status,
+    nextCalled,
+    notFound,
+    timing: res.headers.get("Server-Timing"),
+  };
+}
 
 if (!isEcx) {
   Deno.test({
@@ -119,6 +163,34 @@ if (!isEcx) {
       await rootMiddleware(new Request("http://localhost/explorer"), ctx);
       assert(!("chainLabel" in ctx.state));
       assertEquals(clientChain.getClientChain(), null);
+    },
+  });
+
+  Deno.test({
+    ...opts,
+    name: `${mode}: gated pages stay reachable and stay in the sitemap`,
+    async fn() {
+      const market = await pageThrough("/marketplace");
+      assert(market.nextCalled);
+      assert(!market.notFound);
+      assertEquals(market.status, 200);
+      const xml = await sitemapXml();
+      for (
+        const path of [
+          "/marketplace",
+          "/leaderboard",
+          "/howto",
+          "/howto/stamp",
+          "/create/posh",
+          "/faq",
+          "/media",
+          "/explorer",
+          "/create/classic",
+          "/about",
+        ]
+      ) {
+        assert(xml.includes(`https://stampchain.io${path}</loc>`), path);
+      }
     },
   });
 } else {
@@ -215,6 +287,60 @@ if (!isEcx) {
         ECX_FIRST_STAMP: 1_507_458,
       });
       clientChain.setClientChain(null);
+    },
+  });
+
+  Deno.test({
+    ...opts,
+    name: `${mode}: gated pages 404 and leave the sitemap; details stay`,
+    async fn() {
+      try {
+        for (const path of ["/marketplace", "/howto/buy", "/src20", "/faq"]) {
+          const gated = await pageThrough(path);
+          assert(!gated.nextCalled, path);
+          assert(gated.notFound, path);
+          assertEquals(gated.status, 404, path);
+          assert(gated.timing?.includes("total"), path);
+        }
+        for (
+          const path of ["/leaderboard", "/src20/PEPE", "/collection/posh", "/create/classic"]
+        ) {
+          const open = await pageThrough(path);
+          assert(open.nextCalled, path);
+          assert(!open.notFound, path);
+          assertEquals(open.status, 200, path);
+        }
+        const xml = await sitemapXml();
+        const origin = "https://ecx.stampchain.io";
+        for (
+          const path of [
+            "/",
+            "/explorer",
+            "/leaderboard",
+            "/create/classic",
+            "/about",
+          ]
+        ) {
+          assert(xml.includes(`${origin}${path}</loc>`), path);
+        }
+        for (
+          const path of [
+            "/marketplace",
+            "/collection",
+            "/src20",
+            "/create/posh",
+            "/create/recursive",
+            "/media",
+            "/faq",
+            "/howto",
+            "/howto/stamp",
+          ]
+        ) {
+          assert(!xml.includes(`${origin}${path}</loc>`), path);
+        }
+      } finally {
+        clientChain.setClientChain(null);
+      }
     },
   });
 }

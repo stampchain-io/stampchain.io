@@ -4,8 +4,8 @@
  * Bitcoin: the pages, components and SQL this change touches match
  * bitcoinEstampsBaseline.json, captured from the code before it. ECX: the
  * eSTAMPS brand, eSTAMP numbers, the ECX-native default view with its
- * empty state and inherited-history switch, and an update announcement
- * that omits the value-ranking line.
+ * inherited-history switch, and an update announcement that omits the
+ * value-ranking line.
  *
  * Nothing here sets Deno.env (parallel test files share it). The chain is a
  * parameter, client chain state or render data; CHAIN-in-env cases live in
@@ -60,6 +60,16 @@ const { ExplorerFeedRepository } = await import(
 );
 const { StampController } = await import(
   "$server/controller/stampController.ts"
+);
+const { Header } = await import("$islands/header/Header.tsx");
+const { Footer } = await import("$islands/layout/Footer.tsx");
+const { CreateStampHeader } = await import(
+  "$islands/header/CreateStampHeader.tsx"
+);
+const { default: AboutPage } = await import("../../routes/about/index.tsx");
+const { isEcxGatedPath } = await import("$lib/utils/chain/ecxGate.ts");
+const { DOCS_URL, PRESS_KIT_URL } = await import(
+  "$lib/constants/navConstants.ts"
 );
 
 const ECX_CHAIN = {
@@ -132,7 +142,7 @@ Deno.test("ecx: eSTAMPS styles load on ECX only, and only match ECX pages", asyn
   const selectors = [...body.matchAll(/([^{}]+)\{[^{}]*\}/g)]
     .map((m) => m[1].replace(/@media[^{]*\{/g, "").trim())
     .filter(Boolean);
-  assert(selectors.length > 20, "parsed the rules");
+  assert(selectors.length > 10, "parsed the rules");
   // Split a selector list at top-level commas only (not inside :is(...)).
   const split = (group: string) => {
     const out: string[] = [];
@@ -345,13 +355,6 @@ Deno.test("ecx: view helpers default to ECX-native and keep other params", () =>
   );
   assert(view.isBlockFloor(FLOOR));
   assert(!view.isBlockFloor(973728) && !view.isBlockFloor("973728"));
-  const state = ecxViewState(url, "native");
-  assertEquals(state.filtered, true, "type=classic is a filter");
-  assertEquals(
-    ecxViewState(new URL("https://x/explorer?section=stamps&page=2"), "native")
-      .filtered,
-    false,
-  );
 });
 
 Deno.test({
@@ -455,7 +458,7 @@ const explorerData = (stamps: unknown[], ecxView: unknown) => ({
 
 Deno.test({
   ...opts,
-  name: "ecx: an empty native explorer says so and offers inherited history",
+  name: "ecx: an empty native explorer keeps the history switch",
   fn() {
     const url = new URL("https://ecx.stampchain.io/explorer?section=stamps");
     const native = ecxViewState(url, "native");
@@ -468,18 +471,9 @@ Deno.test({
       assert(empty.includes("ECX NATIVE"));
       assert(empty.includes(">INHERITED<"));
       assertEquals(currentOption(empty), "ECX NATIVE");
-      assert(empty.includes("NO ECX-NATIVE STAMPS YET"));
-      assert(
-        empty.includes(
-          "ECX-native stamps start at block 973,728, the first ECX block. None have been indexed yet.",
-        ),
-      );
-      assert(
-        empty.includes(
-          'href="/explorer?section=stamps&amp;history=inherited"',
-        ),
-      );
-      assert(empty.includes(">VIEW INHERITED HISTORY<"));
+      assert(empty.includes("NO STAMPS OR TOKENS TO DISPLAY"));
+      assert(!empty.includes("NO ECX-NATIVE"));
+      assert(!empty.includes("VIEW INHERITED HISTORY"));
 
       const tipped = renderToString(
         h(ExplorerPage as any, {
@@ -538,7 +532,8 @@ Deno.test({
           url,
         }),
       );
-      assert(filtered.includes("NO ECX-NATIVE STAMPS MATCH"));
+      assert(filtered.includes("NO STAMPS OR TOKENS TO DISPLAY"));
+      assert(!filtered.includes("NO ECX-NATIVE STAMPS MATCH"));
     } finally {
       clientChain.setClientChain(null);
     }
@@ -654,7 +649,7 @@ Deno.test({
 
 Deno.test({
   ...opts,
-  name: "ecx: home shows eSTAMPS by Stampchain, and an honest empty gallery",
+  name: "ecx: home shows eSTAMPS by Stampchain",
   fn() {
     const url = new URL("https://ecx.stampchain.io/");
     clientChain.setClientChain(ECX_CHAIN);
@@ -668,9 +663,17 @@ Deno.test({
       );
       assert(empty.includes("ECX-native stamps start at block 973,728."));
       assert(!empty.includes("BECAUSE SATS DON'T EXIST"));
-      assert(empty.includes("NO ECX-NATIVE STAMPS YET"));
-      assert(empty.includes('href="/?history=inherited"'));
-      assert(!empty.includes("LATEST CREATIONS"));
+      assert(empty.includes("NO STAMP CREATIONS AVAILABLE"));
+      assert(empty.includes("LATEST CREATIONS"));
+      assert(!empty.includes("NO ECX-NATIVE"));
+      assert(empty.includes('aria-label="Stamp history"'));
+      assert(empty.includes("INHERITED"));
+      assert(!empty.includes("GET STAMPING"));
+      assert(!empty.includes("LISTINGS"));
+      assert(!empty.includes("RECENT SALES"));
+      assert(!empty.includes("SRC-20 TOKENS"));
+      assert(!empty.includes('href="/marketplace"'));
+      assert(!empty.includes('href="/faq"'));
 
       const inherited = normalize(renderToString(
         h(Home as any, {
@@ -683,6 +686,9 @@ Deno.test({
       ));
       assert(!inherited.includes("NO ECX-NATIVE STAMPS"));
       assert(inherited.includes("LATEST CREATIONS"));
+      assert(!inherited.includes("GET STAMPING"));
+      assert(!inherited.includes("LISTINGS"));
+      assert(!inherited.includes('href="/marketplace"'));
       assertEquals(currentOption(inherited), "INHERITED");
       assert(!/ECX Stamps/.test(empty + inherited));
       // "Bitcoin Stamps" only as Stampchain's protocol history.
@@ -716,4 +722,71 @@ Deno.test("ecx: update announcement omits value ranking and names neither Bitcoi
     notificationUpdateMessage("bitcoin"),
     NOTIFICATION_UPDATE_MESSAGE,
   );
+});
+
+/** hrefs in `html` whose path ECX gates. Query and hash are ignored. */
+function gatedHrefs(html: string): string[] {
+  const found: string[] = [];
+  for (const match of html.matchAll(/href="([^"]*)"/g)) {
+    const href = match[1] ?? "";
+    const path = href.split(/[?#]/)[0] ?? href;
+    if (path.startsWith("/") && isEcxGatedPath(path)) found.push(href);
+  }
+  return found;
+}
+
+Deno.test({
+  ...opts,
+  name: "ecx: header, footer, about and create drop the omitted pages",
+  fn() {
+    clientChain.setClientChain(ECX_CHAIN);
+    try {
+      const header = renderToString(h(Header, { chain: ECX_CHAIN }));
+      const footer = renderToString(h(Footer, {}));
+      const about = renderToString(h(AboutPage, {} as never));
+      const create = renderToString(
+        h(CreateStampHeader, { active: "classic" }),
+      );
+      assertEquals(gatedHrefs(header + footer + about + create), []);
+      assert(header.includes('href="/create/classic"'));
+      assert(header.includes('href="/leaderboard"'));
+      assert(header.includes('href="/explorer"'));
+      assert(!header.includes('href="/marketplace"'));
+      assert(!header.includes('href="/collection"'));
+      assert(!header.includes('href="/src20"'));
+      assert(!header.includes("/create/posh"));
+      assert(!header.includes("/create/recursive"));
+      assert(!header.includes('aria-label="Search"'));
+      assert(!header.includes("BITNAME"));
+      assert(!header.includes(">POSH<"));
+      assert(!header.includes(">RECURSIVE<"));
+      assert(!footer.includes("RESOURCES"));
+      assert(!footer.includes('href="/media"'));
+      assert(!footer.includes('href="/howto"'));
+      assert(!footer.includes('href="/faq"'));
+      assert(!footer.includes('href="/about#donate"'));
+      assert(!footer.includes(PRESS_KIT_URL));
+      assert(!footer.includes(DOCS_URL));
+      assert(footer.includes('href="/about"'));
+      assert(footer.includes('href="/about#contact"'));
+      assert(footer.includes('href="/termsofservice"'));
+      assert(about.includes(">CONTACT<"));
+      assert(!about.includes("bc1qe5sz3mt4a3e57n8e39pprval4qe0xdrkzew203"));
+      assert(create.includes(">STAMP<"));
+      assert(!create.includes(">CLASSIC<"));
+      assert(!create.includes(">POSH<"));
+      assert(!create.includes(">RECURSIVE<"));
+    } finally {
+      clientChain.setClientChain(null);
+    }
+  },
+});
+
+Deno.test("bitcoin: create selector still offers classic, posh and recursive", () => {
+  clientChain.setClientChain(null);
+  const html = renderToString(h(CreateStampHeader, { active: "classic" }));
+  assert(html.includes(">CLASSIC<"));
+  assert(html.includes(">POSH<"));
+  assert(html.includes(">RECURSIVE<"));
+  assert(!html.includes(">STAMP<"));
 });

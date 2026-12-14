@@ -1,4 +1,6 @@
 import { Icon } from "$icon";
+import { getClientChainId } from "$lib/utils/chain/clientChain.ts";
+import { ECX_HIDDEN_TOOL_GROUPS } from "$lib/utils/chain/ecxGate.ts";
 import { logger } from "$lib/utils/logger.ts";
 import { showToast } from "$lib/utils/ui/notifications/toastSignal.ts";
 import {
@@ -87,6 +89,10 @@ export function ToolsButton(
   { onOpenDrawer, onSelectTool }: ToolsButtonProps,
 ) {
   const [currentPath, setCurrentPath] = useState<string | null>(null);
+  // Bitcoin keeps toolGroups itself. ECX drops BITNAME.
+  const groups = getClientChainId() === "ecx"
+    ? toolGroups.filter((group) => !ECX_HIDDEN_TOOL_GROUPS.has(group.heading))
+    : toolGroups;
 
   /* ===== PATH TRACKING EFFECT ===== */
   useEffect(() => {
@@ -172,7 +178,7 @@ export function ToolsButton(
   const tools = () => {
     return (
       <div class="flex flex-col w-full">
-        {toolGroups.map((group, index) => (
+        {groups.map((group, index) => (
           <div key={group.heading} class="flex flex-col space-y-3">
             <h6
               class={`${eyebrowNeutral} ${
@@ -208,7 +214,7 @@ export function ToolsButton(
     // The tools dropdown content (without container) - single column
     dropdown: (
       <div class="flex flex-col space-y-2.5 text-left">
-        {toolGroups.map((group) => (
+        {groups.map((group) => (
           <div key={group.heading} class="flex flex-col space-y-1">
             <h6 class={`${eyebrowNeutral} -my-0.5`}>
               {group.heading}
