@@ -95,23 +95,19 @@ The text system uses the app-wide **neutral / primary / secondary** color palett
 
 Colors are defined in **two formats** within `tailwind.config.ts`:
 
-1. **Tailwind Color Classes** - Object notation for direct use in JSX
+1. **Tailwind utilities** — primary and hover read CSS variables, so ECX can restyle them. Neutral, secondary, red, green, and orange stay hex so `/opacity` keeps working. See [Layout System Documentation](mdc:components/layout/doc.md#tailwind-color-system).
    ```typescript
-   colors: {
-     color: {
-       primary: {
-         300: "#F0ABFC",
-         400: "#E879F9",
-         600: "#C026D3",
-       },
-       hover: {
-         DEFAULT: "#E879F9", // primary-400
-       },
-     }
-   }
+   primary: {
+     300: "var(--color-primary-300)",
+     400: "var(--color-primary-400)",
+     600: "var(--color-primary-600)",
+   },
+   hover: {
+     DEFAULT: "var(--color-primary-400)",
+   },
    ```
 
-2. **CSS Variables** - For gradients and dynamic styling
+2. **CSS variables** — `:root` holds the fuchsia hexes. `CHAIN=ecx` overrides them with amber in `static/estamps.css` (`--color-primary-400` becomes `#FBBF24`). Gradients and `color-hover` follow.
    ```css
    ":root": {
      "--color-primary-300": "#F0ABFC",
@@ -143,10 +139,10 @@ color-neutral-500  // #737373 - labels, dark values
 color-neutral-600  // #525252 - gradient stop
 color-neutral-700  // #404040 - headings
 
-// Primary (fuchsia, brand accent)
-color-primary-300  // #F0ABFC - subtitles, gradient stop
-color-primary-400  // #E879F9 - hover color (== color-hover), gradient stop
-color-primary-600  // #C026D3 - gradient stop
+// Primary (fuchsia on Bitcoin, amber on ECX)
+color-primary-300  // Bitcoin #F0ABFC, ECX #FCD34D - subtitles, gradient stop
+color-primary-400  // Bitcoin #E879F9, ECX #FBBF24 - hover (== color-hover)
+color-primary-600  // Bitcoin #C026D3, ECX #D97706 - gradient stop
 
 // Secondary (orange)
 color-secondary-300  // #FDBA74 - subtitles
@@ -164,7 +160,7 @@ Gradient headings use three direction-agnostic gradient utilities defined as CSS
 | Gradient Utility | Color Stops | Usage |
 |----------|-----------|-------|
 | **color-neutral-gradient** | `neutral-300 → neutral-400 → neutral-600` | Grey gradient headings (paired with `bg-gradient-to-r`/`bg-gradient-to-l`) |
-| **color-primary-gradient** | `primary-300 → primary-400 → primary-600` | Purple gradient headings (team banner) |
+| **color-primary-gradient** | `primary-300 → primary-400 → primary-600` | Primary gradient headings (fuchsia on Bitcoin, amber on ECX) |
 | **color-gradient-hover** | Transitions all stops to solid `primary-400` on hover/`.group:hover` | Interactive gradient headings/links |
 
 ### Hover Effects
@@ -173,11 +169,13 @@ Gradient headings use three direction-agnostic gradient utilities defined as CSS
 |--------|---------------|----------|
 | **color-gradient-hover** | Gradient stops transition to solid `color-primary-400` on hover | Interactive gradient headings (`headingNeutralGradientLink`) |
 | **transitionColors** | 200ms color transition | Smooth hover animations on solid-color text |
-| **group-hover:text-color-hover** | Solid color swap on hover | Nav links, card text (hover color = `color-primary-400` / #E879F9) |
+| **group-hover:text-color-hover** | Solid color swap on hover | Nav links, card text (`color-hover` is `var(--color-primary-400)`) |
 | **link-neutral-200-bold** | Growing underline animation | Text links (`textLinkUnderline`) |
 | **cursor-pointer** | Pointer cursor on hover | Clickable elements |
 
 ## Style Categories
+
+Hex comments below are the Bitcoin values. `color-primary-*` and `#E879F9` hover notes follow `--color-primary-400`, which is amber `#FBBF24` on ECX.
 
 ### Logo Styles (2 variants)
 

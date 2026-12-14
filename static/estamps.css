@@ -2,14 +2,32 @@
 /*
  * Loaded by routes/_app.tsx only under CHAIN=ecx, and every rule is scoped
  * to html[data-chain="ecx"], so Bitcoin pages neither load nor match it.
- * Plain CSS on purpose: no new Tailwind utilities, so the shared
- * styles.css build is unchanged.
+ * Plain CSS on purpose: no new Tailwind utilities. Primary colors are
+ * already var(--color-primary-*), so overriding them here restyles ECX
+ * without a second Tailwind build.
  */
 
 html[data-chain="ecx"] {
-  --estamps-amber: #f5b13d;
-  --estamps-amber-strong: #f59e0b;
-  --estamps-amber-soft: rgba(245, 177, 61, 0.12);
+  /* Amber 50-950. Overrides the fuchsia --color-primary-* on :root, so
+     every primary utility, gradient, focus ring and hover follows. */
+  --color-primary-50: #FFFBEB;
+  --color-primary-100: #FEF3C7;
+  --color-primary-200: #FDE68A;
+  --color-primary-300: #FCD34D;
+  --color-primary-400: #FBBF24;
+  --color-primary-500: #F59E0B;
+  --color-primary-600: #D97706;
+  --color-primary-700: #B45309;
+  --color-primary-800: #92400E;
+  --color-primary-900: #78350F;
+  --color-primary-950: #451A03;
+  --estamps-amber: var(--color-primary-400);
+  --estamps-amber-strong: var(--color-primary-500);
+  --estamps-amber-soft: color-mix(
+    in srgb,
+    var(--color-primary-400) 12%,
+    transparent
+  );
   --estamps-ink: #0a0a0a;
   --estamps-mat-from: #24221f;
   --estamps-mat-to: #161513;

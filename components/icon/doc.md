@@ -56,7 +56,7 @@ Both `iconHover` and `iconButton` render the `<svg>` wrapped in an `<a>` element
 
 ### Color Palettes
 
-Color values come from CSS variables defined in `tailwind.config.ts`, using the `neutral`/`primary` numbered scale directly (the old `grey`/`purple` legacy aliases, marked "refactor and delete" in `tailwind.config.ts`, are no longer referenced by the Icon system). Unlike older revisions, interactive icons of every color transition to a single shared `color-hover` value (`#E879F9`, aliasing `primary-400`) rather than a same-hue "light" variant. See [Layout System Documentation](mdc:components/layout/doc.md#tailwind-color-system) for the complete color palette.
+Color values use the `neutral`/`primary` scale (the old `grey`/`purple` aliases are no longer referenced by the Icon system). Interactive icons of every color transition to `color-hover`, which is `var(--color-primary-400)`: fuchsia `#E879F9` on Bitcoin, amber `#FBBF24` on ECX. See [Layout System Documentation](mdc:components/layout/doc.md#tailwind-color-system).
 
 Colors are listed light → dark. `fill-stroke` paths (see [Fill-Stroke Paths](#fill-stroke-paths-two-tone-icons)) are filled by complete Tailwind class literals on the parent SVG in `iconStyles` (`[&_path[class*='fill-stroke']]:fill-color-*`, plus `hover:` / `group-hover:` variants on interactive types). `IconBase.tsx`'s `renderPaths()` also copies stroke color onto the path as `fill-color-*`, but those strings are built at runtime so JIT will not emit them unless the same class appears as a literal (as it does in `styles.ts`).
 
@@ -67,7 +67,7 @@ stroke: color-neutral-400 (#A3A3A3)
 fill: none
 
 /* Interactive (iconButton/iconHover type) */
-stroke: color-neutral-400 → color-hover (#E879F9)
+stroke: color-neutral-400 → color-hover (primary-400)
 hover/group-hover: color-hover
 cursor: pointer
 ```
@@ -79,7 +79,7 @@ stroke: color-neutral-500 (#737373)
 fill: none
 
 /* Interactive (iconButton/iconHover type) */
-stroke: color-neutral-500 → color-hover (#E879F9)
+stroke: color-neutral-500 → color-hover (primary-400)
 hover/group-hover: color-hover
 cursor: pointer
 ```
@@ -91,7 +91,7 @@ stroke: color-neutral-600 (#525252)
 fill: none
 
 /* Interactive (iconButton/iconHover type) */
-stroke: color-neutral-600 → color-hover (#E879F9)
+stroke: color-neutral-600 → color-hover (primary-400)
 hover/group-hover: color-hover
 cursor: pointer
 ```
@@ -99,11 +99,11 @@ cursor: pointer
 #### primary400
 ```css
 /* Static (icon type) */
-stroke: color-primary-400 (#E879F9)
+stroke: color-primary-400 (Bitcoin #E879F9, ECX #FBBF24)
 fill: none
 
 /* Interactive (iconButton/iconHover type) */
-stroke: color-primary-400 → color-hover (#E879F9)
+stroke: color-primary-400 → color-hover (primary-400)
 hover/group-hover: color-hover
 cursor: pointer
 ```
@@ -111,11 +111,11 @@ cursor: pointer
 #### primary500
 ```css
 /* Static (icon type) */
-stroke: color-primary-500 (#D946EF)
+stroke: color-primary-500 (Bitcoin #D946EF, ECX #F59E0B)
 fill: none
 
 /* Interactive (iconButton/iconHover type) */
-stroke: color-primary-500 → color-hover (#E879F9)
+stroke: color-primary-500 → color-hover (primary-400)
 hover/group-hover: color-hover
 cursor: pointer
 ```
@@ -123,11 +123,11 @@ cursor: pointer
 #### primary600
 ```css
 /* Static (icon type) */
-stroke: color-primary-600 (#C026D3)
+stroke: color-primary-600 (Bitcoin #C026D3, ECX #D97706)
 fill: none
 
 /* Interactive (iconButton/iconHover type) */
-stroke: color-primary-600 → color-hover (#E879F9)
+stroke: color-primary-600 → color-hover (primary-400)
 hover/group-hover: color-hover
 cursor: pointer
 ```

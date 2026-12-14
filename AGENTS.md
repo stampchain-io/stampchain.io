@@ -138,7 +138,14 @@ Use `deno task dev:safe` to clean up before running the dev server.
 - Comprehensive unit and integration tests are required for new
   optimizations.
 
-## 14. Commit and Pull Request Guidelines
+## 14. Colors and ECX
+
+- Primary utilities and `color-hover` read `var(--color-primary-N)`. `:root` in `tailwind.config.ts` is fuchsia. `CHAIN=ecx` overrides those variables with amber in `static/estamps.css`, scoped to `html[data-chain="ecx"]`. Bitcoin does not load that file.
+- Keep using `color-primary-*`. Do not add a parallel tertiary palette or branch class names on the chain.
+- Neutral, secondary, red, green, and orange stay hex in the Tailwind theme. A raw `var()` drops `/opacity` (`from-color-neutral-800/40` would paint solid).
+- The background topology and holders chart read the computed primary variables. Full scale and the amber table: [components/layout/doc.md](components/layout/doc.md#tailwind-color-system).
+
+## 15. Commit and Pull Request Guidelines
 - Run `deno task check:lint` and `deno task check:fmt` and relevant tests before committing.
 - Ensure OpenAPI schema (`schema.yml`) stays in sync with API changes.
 - Provide clear commit messages and reference related tasks or issues

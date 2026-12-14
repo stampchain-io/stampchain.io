@@ -29,8 +29,8 @@ export default {
         montserrat: ['"Montserrat"', "sans-serif"],
         "courier-prime": ['"Courier Prime"', "sans-serif"],
       },
-      colors: { // color hue defs are calculated using HSL values - decreasing lightness by 8% for each step (grey hues are estimations)
-        color: { // colors are also defined as CSS variables further down in the file - PieChart and ChartWidget use hardcoded color values
+      colors: {
+        color: { // hexes are duplicated as CSS variables further down. primary utilities read those variables so ECX can override them.
           neutral: {
             0: "#FFFFFF",
             50: "#FAFAFA",
@@ -46,18 +46,18 @@ export default {
             950: "#0A0A0A",
             1000: "#000000",
           },
-          primary: { // Fuchsia
-            50: "#FDF4FF",
-            100: "#FAE8FF",
-            200: "#F5D0FE",
-            300: "#F0ABFC",
-            400: "#E879F9",
-            500: "#D946EF",
-            600: "#C026D3",
-            700: "#A21CAF",
-            800: "#86198F",
-            900: "#701A75",
-            950: "#4A044E",
+          primary: { // Fuchsia via --color-primary-*. ECX overrides them.
+            50: "var(--color-primary-50)",
+            100: "var(--color-primary-100)",
+            200: "var(--color-primary-200)",
+            300: "var(--color-primary-300)",
+            400: "var(--color-primary-400)",
+            500: "var(--color-primary-500)",
+            600: "var(--color-primary-600)",
+            700: "var(--color-primary-700)",
+            800: "var(--color-primary-800)",
+            900: "var(--color-primary-900)",
+            950: "var(--color-primary-950)",
           },
           secondary: { // Orange
             50: "#FFF7ED",
@@ -73,7 +73,7 @@ export default {
             950: "#431407",
           },
           hover: {
-            DEFAULT: "#E879F9", /* primary-400 */
+            DEFAULT: "var(--color-primary-400)",
           },
           red: {
             50: "#FEF2F2",
