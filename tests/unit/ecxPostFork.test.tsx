@@ -233,7 +233,7 @@ Deno.test({
     try {
       // The sale's block_index does not matter, nor does stamp_block_index.
       const native = row({ stamp: 1507460 });
-      assertStringIncludes(native, "eSTAMP #</span>2<");
+      assertStringIncludes(native, ">e</span>2<");
       assert(!native.includes(">1507460<"));
       const inherited = row({ stamp: 1507457, stamp_block_index: 973731 });
       assert(!inherited.includes("eSTAMP"));

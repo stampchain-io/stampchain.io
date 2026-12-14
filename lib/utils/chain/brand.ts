@@ -27,7 +27,7 @@ export type BrandChain = "bitcoin" | "ecx";
  * islands get it from getClientChain().
  */
 export const ECX_FIRST_STAMP_DEFAULT = 1_507_458;
-export const ESTAMP_NUMBER_PREFIX = "eSTAMP #";
+export const ESTAMP_NUMBER_PREFIX = "e";
 
 /**
  * A stamp's eSTAMP number, or null: on Bitcoin (`firstStamp` null), for an
@@ -50,7 +50,7 @@ export function estampNumber(
   return n - firstStamp;
 }
 
-/** "eSTAMP #" for a stamp with an eSTAMP number; "#" otherwise. */
+/** "e" for a stamp with an eSTAMP number; "#" otherwise. */
 export function stampNumberPrefix(
   stamp: number | string | null | undefined,
   firstStamp: number | null = null,
@@ -58,7 +58,7 @@ export function stampNumberPrefix(
   return estampNumber(stamp, firstStamp) === null ? "#" : ESTAMP_NUMBER_PREFIX;
 }
 
-/** "#4242", or "eSTAMP #0" for an ECX-native stamp on ECX. */
+/** "#4242", or "e0" for an ECX-native stamp on ECX. */
 export function formatStampNumber(
   stamp: number | string | null | undefined,
   firstStamp: number | null = null,
@@ -71,8 +71,8 @@ export function formatStampNumber(
 
 /**
  * Page title for a stamp: "Bitcoin Stamp #4242" on Bitcoin. On ECX an
- * ECX-native stamp is "eSTAMP #0"; an inherited one is "Stamp #4242", not
- * "eSTAMP #4242", which would name a different, ECX-native stamp.
+ * ECX-native stamp is "e0"; an inherited one is "Stamp #4242", not "e4242",
+ * which would name a different, ECX-native stamp.
  */
 export function stampTitle(
   stamp: number | string | null | undefined,
@@ -95,8 +95,6 @@ export interface ChainBrand {
   logo: { lead: string; tail: string };
   /** Mobile drawer title. */
   drawerTitle: string;
-  /** Who runs the site, shown next to the logo; null on Bitcoin. */
-  attribution: string | null;
 }
 
 const BITCOIN_BRAND: ChainBrand = {
@@ -104,7 +102,6 @@ const BITCOIN_BRAND: ChainBrand = {
   productName: "Bitcoin Stamps",
   logo: { lead: "STAMP", tail: "CHAIN" },
   drawerTitle: "STAMPCHAIN",
-  attribution: null,
 };
 
 /** The ECX product is eSTAMPS, built and run by Stampchain. */
@@ -113,20 +110,10 @@ const ECX_BRAND: ChainBrand = {
   productName: "eSTAMPS",
   logo: { lead: "e", tail: "STAMPS" },
   drawerTitle: "eSTAMPS",
-  attribution: "by Stampchain",
 };
 
 export function getChainBrand(chain: BrandChain = "bitcoin"): ChainBrand {
   return chain === "ecx" ? ECX_BRAND : BITCOIN_BRAND;
-}
-
-/**
- * Extra stylesheet for the chain's presentation, or null. ECX loads the
- * eSTAMPS styles (static/estamps.css, every rule scoped to
- * html[data-chain="ecx"]); Bitcoin loads nothing extra.
- */
-export function chainStylesheet(chain: BrandChain = "bitcoin"): string | null {
-  return chain === "ecx" ? "/estamps.css" : null;
 }
 
 /**

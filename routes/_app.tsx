@@ -12,7 +12,7 @@ import { NotificationUpdate } from "$islands/Toast/NotificationUpdate.tsx";
 import { ToastProvider } from "$islands/Toast/ToastProvider.tsx";
 import WebVitalsReporter from "$islands/WebVitalsReporter.tsx";
 import { Footer, NavigatorProvider } from "$layout";
-import { brandPageMetadata, chainStylesheet } from "$lib/utils/chain/brand.ts";
+import { brandPageMetadata } from "$lib/utils/chain/brand.ts";
 import { getPageMetadata, isNoIndexPath } from "$lib/utils/pageMetadata.ts";
 import { getClientConfig } from "$server/config/config.ts";
 import { getClientChainInfo } from "$server/services/chain/chainLabel.ts";
@@ -42,7 +42,6 @@ export default function App({ Component, state, url }: PageProps<unknown>) {
   /* Off Bitcoin, Header gets the chain as a prop so islands in the browser
     know it. On Bitcoin the prop is absent and the markup is unchanged. */
   const clientChain = getClientChainInfo(chain);
-  const chainCss = chainStylesheet(chain);
 
   /* Chain marker for browser code that cannot read the server env (the
     broadcast guard in lib/utils/bitcoin/minting/broadcast.ts). Undefined under
@@ -93,11 +92,6 @@ export default function App({ Component, state, url }: PageProps<unknown>) {
         <link rel="stylesheet" href={asset("/modal.css")} />
         <link rel="preload" href={asset("/slick.css")} as="style" />
         <link rel="stylesheet" href={asset("/slick.css")} />
-        {
-          /* eSTAMPS presentation, ECX only. Every rule in it is scoped to
-            html[data-chain="ecx"], and Bitcoin pages do not load it. */
-        }
-        {chainCss && <link rel="stylesheet" href={asset(chainCss)} />}
 
         {/* ===== FONT LOADING ===== */}
         {

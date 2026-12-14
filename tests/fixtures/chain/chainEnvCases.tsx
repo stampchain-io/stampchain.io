@@ -270,13 +270,10 @@ if (!isEcx) {
         assert(!html.includes("data-chain-status"), path);
         assert(!html.includes("estamps-banner"), path);
         assert(html.includes("e</span>STAMPS"), path);
-        assert(
-          html.includes('class="estamps-attribution">by Stampchain</span>'),
-          path,
-        );
+        assert(!html.includes("by Stampchain"), path);
         assert(!html.includes("STAMP</span>CHAIN"), path);
         assert(!/ECX STAMPS|ECX Stamps/.test(html), path);
-        assert(html.includes("IMMORTALISED ART STORED ON ECX"), path);
+        assert(html.includes("IMMORTALISED ART STORED ON ECASH"), path);
         assert(!html.includes("STORED ON BITCOIN"), path);
       }
       // _app passed the chain to the Header island as a prop (Fresh

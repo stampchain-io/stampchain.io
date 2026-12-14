@@ -154,7 +154,6 @@ Deno.test("ecx: brand helpers say eSTAMPS by Stampchain", () => {
   assertEquals(brand.chainLabel, "ECX");
   assertEquals(brand.drawerTitle, "eSTAMPS");
   assertEquals(brand.logo, { lead: "e", tail: "STAMPS" });
-  assertEquals(brand.attribution, "by Stampchain");
   assertEquals(brandText("Bitcoin Stamps", "ecx"), "eSTAMPS");
   assertEquals(brandText("BITCOIN STAMPS", "ecx"), "eSTAMPS");
   assertEquals(brandText("Bitcoin Stamp", "ecx"), "eSTAMP");
@@ -332,7 +331,7 @@ Deno.test({
         }),
       );
       assert(html.includes("e</span>STAMPS"));
-      assert(html.includes('class="estamps-attribution">by Stampchain</span>'));
+      assert(!html.includes("by Stampchain"));
       assert(!html.includes("STAMP</span>CHAIN"));
       assert(!/ECX STAMPS|ECX Stamps/.test(html));
       assertEquals(clientChain.getClientChainId(), "ecx");

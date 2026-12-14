@@ -1,9 +1,9 @@
 /* ===== FOOTER COMPONENT ===== */
 import { Icon } from "$icon";
+import { containerBackground } from "$layout";
 import { DOCS_URL, PRESS_KIT_URL } from "$lib/constants/navConstants.ts";
 import { getClientChainId } from "$lib/utils/chain/clientChain.ts";
 import { navForChain } from "$lib/utils/chain/ecxGate.ts";
-import { containerBackground } from "$layout";
 import {
   copyright,
   eyebrowNeutral,
@@ -148,7 +148,7 @@ export function Footer() {
             </h5>
             <h6 class={tagline}>
               {getClientChainId() === "ecx"
-                ? "IMMORTALISED ART STORED ON ECX"
+                ? "IMMORTALISED ART STORED ON ECASH"
                 : "IMMORTALISED ART STORED ON BITCOIN"}
             </h6>
           </div>

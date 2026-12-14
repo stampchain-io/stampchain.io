@@ -10,6 +10,7 @@ import {
   showMarketData,
   stampNumberText,
   stampPrefix,
+  stampPrefixClass,
 } from "$lib/utils/chain/clientChain.ts";
 import { unicodeEscapeToEmoji } from "$lib/utils/ui/formatting/emojiUtils.ts";
 import { abbreviateAddress } from "$lib/utils/ui/formatting/formatUtils.ts";
@@ -239,7 +240,9 @@ export function SRC20Card(
       <div class="mt-2 flex justify-center gap-3">
         {src20.stamp != null && (
           <div class={`${cardStampNumber}`}>
-            <span class="font-light">{stampPrefix(src20.stamp)}</span>
+            <span class={stampPrefixClass(src20.stamp)}>
+              {stampPrefix(src20.stamp)}
+            </span>
             {stampNumberText(src20.stamp).toLocaleString()}
           </div>
         )}
@@ -480,7 +483,9 @@ export function SRC20Card(
           {src20.stamp != null && (
             <div class="flex justify-center">
               <div class={cardStampNumber}>
-                <span class="font-light">{stampPrefix(src20.stamp)}</span>
+                <span class={stampPrefixClass(src20.stamp)}>
+              {stampPrefix(src20.stamp)}
+            </span>
                 {stampNumberText(src20.stamp).toLocaleString()}
               </div>
             </div>
