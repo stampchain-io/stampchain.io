@@ -83,6 +83,10 @@ Deno.test("MetaTags: ECX origin moves canonical and site links", () => {
     html,
     '<link rel="canonical" href="https://ecx.stampchain.io/stamp/1507458"',
   );
+  assertStringIncludes(
+    html,
+    'property="og:image" content="https://ecx.stampchain.io/img/logo/opengraph-ecash-1200x630.png"',
+  );
   assertStringIncludes(html, `href="${origin}/llms.txt"`);
   assertStringIncludes(html, `"target":"${origin}/stamp/{search_term_string}"`);
   // The Organization block still names Stampchain at its own site.
