@@ -604,8 +604,6 @@ Do not add a second stylesheet or a `color-tertiary-*` class to recolor ECX. Add
 
 Canvas code cannot see Tailwind classes. [BackgroundTopology.tsx](mdc:islands/layout/BackgroundTopology.tsx) and [HoldersPieChart.tsx](mdc:islands/table/HoldersPieChart.tsx) read the computed `--color-primary-*` values and fall back to the fuchsia hexes when a value is missing or not `#rrggbb`.
 
-These stay fuchsia on both chains: `.text-stroke-glow-*` (`#80C` / `#A0F` in `tailwind.config.ts`) and the press-kit swatches. `/presskit` is unbranded on ECX.
-
 #### Other palettes stay hex
 
 Neutral, secondary, red, green, and orange are hex strings in the theme. Tailwind turns a hex into `rgb(R G B / var(--tw-*-opacity))`, so `/40` and `/90` work. A raw `var()` cannot be split that way: the opacity modifier is ignored and the color paints solid. Those palettes use opacity throughout containers, cards, notifications, and fades (`from-color-neutral-800/40`, `from-color-red-950/90`, `from-color-secondary-400/30`). Leave them as hex unless a chain override is required. The form that keeps opacity and still allows an override is `rgb(var(--color-neutral-800-rgb) / <alpha-value>)`, with a matching `R G B` custom property.

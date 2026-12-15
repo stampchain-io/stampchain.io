@@ -329,6 +329,7 @@ if (!isEcx) {
             "/create/recursive",
             "/media",
             "/faq",
+            "/presskit",
             "/howto",
             "/howto/stamp",
           ]
