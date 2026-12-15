@@ -484,8 +484,8 @@ export function SRC20Card(
             <div class="flex justify-center">
               <div class={cardStampNumber}>
                 <span class={stampPrefixClass(src20.stamp)}>
-              {stampPrefix(src20.stamp)}
-            </span>
+                  {stampPrefix(src20.stamp)}
+                </span>
                 {stampNumberText(src20.stamp).toLocaleString()}
               </div>
             </div>

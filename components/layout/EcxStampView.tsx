@@ -4,10 +4,7 @@
  * SelectorButtons control in the explorer and home headers. Only ECX
  * routes render it; Bitcoin pages carry no extra markup.
  */
-import {
-  type EcxStampView,
-  ecxViewHref,
-} from "$lib/utils/chain/ecxView.ts";
+import { type EcxStampView, ecxViewHref } from "$lib/utils/chain/ecxView.ts";
 
 export interface EcxViewState {
   view: EcxStampView;
