@@ -205,6 +205,9 @@ Deno.test("ecx: MetaTags carry the ECX brand in title, OG and site name", () => 
   );
   assert(html.includes('property="og:title" content="eSTAMPS: Unprunable'));
   assert(html.includes('property="og:site_name" content="eSTAMPS"'));
+  assert(html.includes(
+    'property="og:image" content="https://stampchain.io/img/logo/opengraph-ecash-1200x630.png"',
+  ));
   assert(html.includes('content="stampchain.io — eSTAMPS block explorer"'));
   assert(html.includes('"name":"eSTAMPS"'));
   assert(html.includes("transactions on the ECX blockchain"));
