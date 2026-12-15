@@ -212,8 +212,8 @@ Deno.test("ecx: ECX-native stamps read e<n>, inherited keep their number", () =>
     clientChain.stampPrefixClass(ESTAMP0, ECX_CHAIN),
     "font-light text-color-primary-400 mr-0.5",
   );
-  assertEquals(brand.stampTitle(ESTAMP0, "ecx", ESTAMP0), "e0");
-  assertEquals(brand.stampTitle(ESTAMP0 + 12, "ecx", ESTAMP0), "e12");
+  assertEquals(brand.stampTitle(ESTAMP0, "ecx", ESTAMP0), "eStamp #0");
+  assertEquals(brand.stampTitle(ESTAMP0 + 12, "ecx", ESTAMP0), "eStamp #12");
   // inherited, cursed and missing numbers: what Bitcoin shows
   for (const n of [ESTAMP0 - 1, 4242, 0, -5, null, undefined]) {
     assertEquals(brand.stampNumberPrefix(n, ESTAMP0), "#");
@@ -222,7 +222,7 @@ Deno.test("ecx: ECX-native stamps read e<n>, inherited keep their number", () =>
     assertStrictEquals(clientChain.stampNumberText(n, ECX_CHAIN), n);
     assertEquals(clientChain.stampPrefixClass(n, ECX_CHAIN), "font-light");
   }
-  // An inherited stamp's title is not "e12": that is a native stamp.
+  // An inherited stamp's title keeps its stamp number.
   assertEquals(brand.stampTitle(12, "ecx", ESTAMP0), "Stamp #12");
   assertEquals(brand.stampTitle(12, "ecx"), "Stamp #12");
 });

@@ -70,9 +70,9 @@ export function formatStampNumber(
 }
 
 /**
- * Page title for a stamp: "Bitcoin Stamp #4242" on Bitcoin. On ECX an
- * ECX-native stamp is "e0"; an inherited one is "Stamp #4242", not "e4242",
- * which would name a different, ECX-native stamp.
+ * Page title for a stamp: "Bitcoin Stamp #4242" on Bitcoin. On ECX a
+ * native stamp is "eStamp #0" (the eSTAMP number). An inherited stamp
+ * is "Stamp #4242". Cards keep the short "e" mark; this string does not.
  */
 export function stampTitle(
   stamp: number | string | null | undefined,
@@ -81,9 +81,7 @@ export function stampTitle(
 ): string {
   if (chain !== "ecx") return `Bitcoin Stamp #${stamp ?? ""}`;
   const estamp = estampNumber(stamp, firstStamp);
-  return estamp === null
-    ? `Stamp #${stamp ?? ""}`
-    : `${ESTAMP_NUMBER_PREFIX}${estamp}`;
+  return estamp === null ? `Stamp #${stamp ?? ""}` : `eStamp #${estamp}`;
 }
 
 export interface ChainBrand {

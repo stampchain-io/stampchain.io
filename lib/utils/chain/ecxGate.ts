@@ -24,6 +24,7 @@ export const ECX_GATED_EXACT: ReadonlySet<string> = new Set([
   "/create/recursive",
   "/media",
   "/faq",
+  "/presskit",
 ]);
 
 /** Prefixes that 404 on ECX, including the path itself (`/howto` and `/howto/buy`). */
