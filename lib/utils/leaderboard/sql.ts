@@ -3,6 +3,11 @@
  * `StampTableV4` is unique on (cpid, stamp), so every join goes through
  * one row per CPID (the earliest stamp) and a reissue cannot multiply
  * a holder's quantity.
+ *
+ * `blockFrom` keeps a CPID only when that earliest row was issued at or
+ * after the block. ECX passes the fork block so inherited Bitcoin stamps
+ * stay out of counts and thumbnails. Bitcoin omits it, and the SQL is
+ * then unchanged.
  */
 import {
   BURN_ADDRESSES,
@@ -14,7 +19,14 @@ export interface SqlQuery {
   params: unknown[];
 }
 
-const ONE_STAMP = `
+function blockFloorParams(blockFrom?: number): number[] {
+  return blockFrom == null ? [] : [blockFrom];
+}
+
+/** Floor sits on the outer row: the first issuance must itself be in range. */
+function oneStamp(blockFrom?: number): string {
+  const floor = blockFrom == null ? "" : "\n  WHERE s.block_index >= ?";
+  return `
   SELECT s.cpid, s.stamp, s.ident, s.divisible,
          s.stamp_url, s.stamp_mimetype
   FROM StampTableV4 s
@@ -24,8 +36,9 @@ const ONE_STAMP = `
     WHERE ident IN ('STAMP', 'SRC-721')
       AND cpid IS NOT NULL AND cpid <> ''
     GROUP BY cpid
-  ) one_cpid ON one_cpid.cpid = s.cpid AND one_cpid.stamp = s.stamp
-`;
+  ) one_cpid
+    ON one_cpid.cpid = s.cpid AND one_cpid.stamp = s.stamp${floor}`;
+}
 
 const QTY = `
   CASE
@@ -39,7 +52,8 @@ function placeholders(count: number): string {
   return Array.from({ length: count }, () => "?").join(", ");
 }
 
-export function src721BodiesQuery(): SqlQuery {
+export function src721BodiesQuery(blockFrom?: number): SqlQuery {
+  const floor = blockFrom == null ? "" : "\n      WHERE st.block_index >= ?";
   return {
     sql: `
       SELECT st.cpid AS cpid, st.stamp_base64 AS stamp_base64
@@ -49,25 +63,29 @@ export function src721BodiesQuery(): SqlQuery {
         FROM StampTableV4
         WHERE ident = 'SRC-721' AND cpid IS NOT NULL AND cpid <> ''
         GROUP BY cpid
-      ) one_cpid ON one_cpid.cpid = st.cpid AND one_cpid.stamp = st.stamp
+      ) one_cpid
+        ON one_cpid.cpid = st.cpid AND one_cpid.stamp = st.stamp${floor}
     `,
-    params: [],
+    params: blockFloorParams(blockFrom),
   };
 }
 
-export function stampFlagsQuery(): SqlQuery {
+export function stampFlagsQuery(blockFrom?: number): SqlQuery {
   return {
     sql: `
       SELECT st.cpid AS cpid, st.divisible AS divisible,
              m.floor_price_btc AS floor_price_btc
-      FROM (${ONE_STAMP}) st
+      FROM (${oneStamp(blockFrom)}) st
       LEFT JOIN stamp_market_data m ON m.cpid = st.cpid
     `,
-    params: [],
+    params: blockFloorParams(blockFrom),
   };
 }
 
-export function aggregateQuery(excluded: string[]): SqlQuery {
+export function aggregateQuery(
+  excluded: string[],
+  blockFrom?: number,
+): SqlQuery {
   const excludeSql = excluded.length
     ? `AND st.cpid NOT IN (${placeholders(excluded.length)})`
     : "";
@@ -77,35 +95,43 @@ export function aggregateQuery(excluded: string[]): SqlQuery {
              COUNT(DISTINCT h.cpid) AS stamp_count,
              SUM((${QTY}) * COALESCE(m.floor_price_btc, 0)) AS floor_value
       FROM stamp_holder_cache h
-      INNER JOIN (${ONE_STAMP}) st ON st.cpid = h.cpid
+      INNER JOIN (${oneStamp(blockFrom)}) st ON st.cpid = h.cpid
       LEFT JOIN stamp_market_data m ON m.cpid = h.cpid
       WHERE h.address IS NOT NULL AND h.address <> ''
         AND h.address NOT IN (${placeholders(BURN_ADDRESSES.length)})
         ${excludeSql}
       GROUP BY h.address
     `,
-    params: [...BURN_ADDRESSES, ...excluded],
+    params: [...blockFloorParams(blockFrom), ...BURN_ADDRESSES, ...excluded],
   };
 }
 
-export function holdingsByCpidQuery(cpids: string[]): SqlQuery {
+export function holdingsByCpidQuery(
+  cpids: string[],
+  blockFrom?: number,
+): SqlQuery {
   return {
     sql: `
       SELECT h.address AS address, h.cpid AS cpid,
              h.quantity AS quantity, st.divisible AS divisible
       FROM stamp_holder_cache h
-      INNER JOIN (${ONE_STAMP}) st ON st.cpid = h.cpid
+      INNER JOIN (${oneStamp(blockFrom)}) st ON st.cpid = h.cpid
       WHERE h.cpid IN (${placeholders(cpids.length)})
         AND h.address IS NOT NULL AND h.address <> ''
         AND h.address NOT IN (${placeholders(BURN_ADDRESSES.length)})
     `,
-    params: [...cpids, ...BURN_ADDRESSES],
+    params: [
+      ...blockFloorParams(blockFrom),
+      ...cpids,
+      ...BURN_ADDRESSES,
+    ],
   };
 }
 
 export function holdingsByAddressQuery(
   addresses: string[],
   excluded: string[],
+  blockFrom?: number,
 ): SqlQuery {
   const excludeSql = excluded.length
     ? `AND st.cpid NOT IN (${placeholders(excluded.length)})`
@@ -115,17 +141,22 @@ export function holdingsByAddressQuery(
       SELECT h.address AS address, h.cpid AS cpid,
              h.quantity AS quantity, st.divisible AS divisible
       FROM stamp_holder_cache h
-      INNER JOIN (${ONE_STAMP}) st ON st.cpid = h.cpid
+      INNER JOIN (${oneStamp(blockFrom)}) st ON st.cpid = h.cpid
       WHERE h.address IN (${placeholders(addresses.length)})
         ${excludeSql}
     `,
-    params: [...addresses, ...excluded],
+    params: [
+      ...blockFloorParams(blockFrom),
+      ...addresses,
+      ...excluded,
+    ],
   };
 }
 
 export function imagesByAddressQuery(
   addresses: string[],
   excluded: string[],
+  blockFrom?: number,
 ): SqlQuery {
   const excludeSql = excluded.length
     ? `AND st.cpid NOT IN (${placeholders(excluded.length)})`
@@ -145,7 +176,7 @@ export function imagesByAddressQuery(
                           m.floor_price_btc DESC, st.stamp DESC
                ) AS rn
         FROM stamp_holder_cache h
-        INNER JOIN (${ONE_STAMP}) st ON st.cpid = h.cpid
+        INNER JOIN (${oneStamp(blockFrom)}) st ON st.cpid = h.cpid
         LEFT JOIN stamp_market_data m ON m.cpid = h.cpid
         WHERE h.address IN (${placeholders(addresses.length)})
           AND (
@@ -157,21 +188,29 @@ export function imagesByAddressQuery(
       ) ranked
       WHERE rn <= 16
     `,
-    params: [...addresses, ...THUMBNAIL_MIMETYPES, ...excluded],
+    params: [
+      ...blockFloorParams(blockFrom),
+      ...addresses,
+      ...THUMBNAIL_MIMETYPES,
+      ...excluded,
+    ],
   };
 }
 
-export function stampImagesByCpidQuery(cpids: string[]): SqlQuery {
+export function stampImagesByCpidQuery(
+  cpids: string[],
+  blockFrom?: number,
+): SqlQuery {
   return {
     sql: `
       SELECT st.cpid AS cpid, st.stamp_url AS stamp_url,
              st.stamp AS stamp, st.stamp_mimetype AS stamp_mimetype,
              m.floor_price_btc AS floor_price_btc
-      FROM (${ONE_STAMP}) st
+      FROM (${oneStamp(blockFrom)}) st
       LEFT JOIN stamp_market_data m ON m.cpid = st.cpid
       WHERE st.cpid IN (${placeholders(cpids.length)})
     `,
-    params: [...cpids],
+    params: [...blockFloorParams(blockFrom), ...cpids],
   };
 }
 
