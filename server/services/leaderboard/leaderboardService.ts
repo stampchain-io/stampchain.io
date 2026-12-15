@@ -3,13 +3,6 @@
  * Soft TTL is checked here. The Redis TTL is only a backstop, because a
  * query cached through executeQueryWithCache would be invalidated every block.
  */
-import type {
-  LeaderboardMetric,
-  LeaderboardPageData,
-  LeaderboardSnapshot,
-  LeaderboardSort,
-  LeaderboardWallet,
-} from "$types/leaderboard.d.ts";
 import {
   adjustForDispenserFloors,
   BURN_ADDRESSES,
@@ -20,7 +13,6 @@ import {
   failureAction,
   floorsFromDispensers,
   HARD_TTL_SECONDS,
-  THUMBNAIL_MIMETYPES,
   intersectCpids,
   LEADERBOARD_PAGE_SIZE,
   mergeThumbnails,
@@ -28,23 +20,30 @@ import {
   presentLeaderboard,
   rankWallets,
   recomputeSeller,
+  THUMBNAIL_MIMETYPES,
   usableDispensers,
   type Thumb,
   type WalletTotal,
 } from "$lib/utils/leaderboard/rank.ts";
+import { leaderboardScope } from "$lib/utils/leaderboard/scope.ts";
 import { dbManager } from "$server/database/databaseManager.ts";
 import {
   LeaderboardRepository,
   type HoldingRow,
   type StampFlagRow,
 } from "$server/database/leaderboardRepository.ts";
+import { getChainId } from "$server/services/chain/chainProfile.ts";
 import {
   DispenserFetchError,
   fetchOpenDispensers,
 } from "$server/services/leaderboard/openDispensers.ts";
-
-const CACHE_KEY = "btc:stamps:leaderboard:v1";
-const RETRY_KEY = "btc:stamps:leaderboard:v1:escrow-retry";
+import type {
+  LeaderboardMetric,
+  LeaderboardPageData,
+  LeaderboardSnapshot,
+  LeaderboardSort,
+  LeaderboardWallet,
+} from "$types/leaderboard.d.ts";
 
 const THUMBNAIL_TYPES = new Set(THUMBNAIL_MIMETYPES);
 const BURN = new Set(BURN_ADDRESSES);
@@ -73,8 +72,9 @@ export async function refreshLeaderboard(): Promise<LeaderboardSnapshot> {
 }
 
 async function getSnapshot(): Promise<LeaderboardSnapshot> {
-  const cached = await dbManager.getCacheValue<LeaderboardSnapshot>(CACHE_KEY);
-  const retryHold = (await dbManager.getCacheValue<number>(RETRY_KEY)) != null;
+  const { cacheKey, retryKey } = leaderboardScope(getChainId());
+  const cached = await dbManager.getCacheValue<LeaderboardSnapshot>(cacheKey);
+  const retryHold = (await dbManager.getCacheValue<number>(retryKey)) != null;
   const ageMs = cached ? Date.now() - cached.generated_at : 0;
   const decision = cacheDecision({
     hasCached: cached != null,
@@ -101,9 +101,16 @@ function rebuild(): Promise<LeaderboardSnapshot> {
 }
 
 async function storeBuild(): Promise<LeaderboardSnapshot> {
+  const { cacheKey, retryKey } = leaderboardScope(getChainId());
   try {
     const snapshot = await assemble(true);
-    await dbManager.setCacheValue(CACHE_KEY, snapshot, HARD_TTL_SECONDS);
+    const ttl = snapshot.by_stamps.length === 0
+      ? PARTIAL_TTL_SECONDS
+      : HARD_TTL_SECONDS;
+    if (snapshot.by_stamps.length === 0) {
+      log("empty board, caching for the short TTL");
+    }
+    await dbManager.setCacheValue(cacheKey, snapshot, ttl);
     return snapshot;
   } catch (error) {
     const action = failureAction(
@@ -112,30 +119,39 @@ async function storeBuild(): Promise<LeaderboardSnapshot> {
     );
     if (action === "throw") throw error;
     const previous = await dbManager.getCacheValue<LeaderboardSnapshot>(
-      CACHE_KEY,
+      cacheKey,
     );
     const withPrevious = failureAction(
       previous?.escrow_included === true,
       true,
     );
     if (withPrevious === "keep" && previous) {
-      await dbManager.setCacheValue(RETRY_KEY, Date.now(), PARTIAL_TTL_SECONDS);
-      log(`dispenser fetch failed, keeping the previous board: ${errorMessage(error)}`);
+      await dbManager.setCacheValue(retryKey, Date.now(), PARTIAL_TTL_SECONDS);
+      log(
+        `dispenser fetch failed, keeping the previous board: ${
+          errorMessage(error)
+        }`,
+      );
       return previous;
     }
-    log(`dispenser fetch failed, publishing without escrow: ${errorMessage(error)}`);
+    log(
+      `dispenser fetch failed, publishing without escrow: ${
+        errorMessage(error)
+      }`,
+    );
     const partial = await assemble(false);
     partial.escrow_included = false;
-    await dbManager.setCacheValue(CACHE_KEY, partial, PARTIAL_TTL_SECONDS);
+    await dbManager.setCacheValue(cacheKey, partial, PARTIAL_TTL_SECONDS);
     return partial;
   }
 }
 
 async function assemble(includeEscrow: boolean): Promise<LeaderboardSnapshot> {
   const started = Date.now();
+  const { blockFrom } = leaderboardScope(getChainId());
   const [bodies, flags, lastBlock] = await Promise.all([
-    LeaderboardRepository.getSrc721Bodies(),
-    LeaderboardRepository.getStampFlags(),
+    LeaderboardRepository.getSrc721Bodies(blockFrom),
+    LeaderboardRepository.getStampFlags(blockFrom),
     LeaderboardRepository.getLastBlock(),
   ]);
   const flagByCpid = new Map<string, StampFlagRow>();
@@ -146,7 +162,10 @@ async function assemble(includeEscrow: boolean): Promise<LeaderboardSnapshot> {
   const excluded = [...intersectCpids(excludedCpidsFromBodies(bodies), known)];
   const excludedSet = new Set(excluded);
 
-  const aggregates = await LeaderboardRepository.getAggregates(excluded);
+  const aggregates = await LeaderboardRepository.getAggregates(
+    excluded,
+    blockFrom,
+  );
   const totals = new Map<string, WalletTotal>();
   for (const row of aggregates) {
     if (!row.address || BURN.has(row.address)) continue;
@@ -183,6 +202,7 @@ async function assemble(includeEscrow: boolean): Promise<LeaderboardSnapshot> {
     if (adjustCpids.length > 0) {
       const holdings = await LeaderboardRepository.getHoldingsForCpids(
         adjustCpids,
+        blockFrom,
       );
       adjustForDispenserFloors(
         totals,
@@ -197,6 +217,7 @@ async function assemble(includeEscrow: boolean): Promise<LeaderboardSnapshot> {
       escrowBySeller,
       excluded,
       (cpid) => effectiveFloor(cpid, dispenserFloors, storedFloors),
+      blockFrom,
     );
   }
 
@@ -211,6 +232,7 @@ async function assemble(includeEscrow: boolean): Promise<LeaderboardSnapshot> {
     escrowBySeller,
     dispenserFloors,
     storedFloors,
+    blockFrom,
   );
   const names = await LeaderboardRepository.getCreatorNames(rankedAddresses);
   const wallets: Record<string, LeaderboardWallet> = {};
@@ -248,12 +270,14 @@ async function replaceSellers(
   escrowBySeller: Map<string, Map<string, number>>,
   excluded: string[],
   floorOf: (cpid: string) => number,
+  blockFrom: number | undefined,
 ): Promise<void> {
   const sellers = [...escrowBySeller.keys()];
   if (sellers.length === 0) return;
   const holdings = await LeaderboardRepository.getHoldingsForAddresses(
     sellers,
     excluded,
+    blockFrom,
   );
   const heldByAddress = new Map<string, HoldingRow[]>();
   for (const holding of holdings) {
@@ -281,12 +305,14 @@ async function imagesFor(
   escrowBySeller: Map<string, Map<string, number>>,
   dispenserFloors: Map<string, number>,
   storedFloors: Map<string, number | null>,
+  blockFrom: number | undefined,
 ): Promise<Map<string, string[]>> {
   const out = new Map<string, string[]>();
   if (addresses.length === 0) return out;
   const heldRows = await LeaderboardRepository.getImagesForAddresses(
     addresses,
     excluded,
+    blockFrom,
   );
   const held = new Map<string, Thumb[]>();
   for (const row of heldRows) {
@@ -303,7 +329,10 @@ async function imagesFor(
   }
   const imageByCpid = new Map<string, Thumb>();
   if (escrowCpids.size > 0) {
-    const rows = await LeaderboardRepository.getStampImages([...escrowCpids]);
+    const rows = await LeaderboardRepository.getStampImages(
+      [...escrowCpids],
+      blockFrom,
+    );
     for (const row of rows) {
       if (!row.url || !THUMBNAIL_TYPES.has(row.mimetype)) continue;
       const floor = effectiveFloor(row.cpid, dispenserFloors, storedFloors);

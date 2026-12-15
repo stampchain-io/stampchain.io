@@ -1,12 +1,23 @@
-import { brandText, getChainBrand } from "$lib/utils/chain/brand.ts";
+import {
+  type BrandChain,
+  brandText,
+  getChainBrand,
+} from "$lib/utils/chain/brand.ts";
 import type { MetaTagsProps } from "$types/ui.d.ts";
 
-const OPENGRAPH_IMAGE = "https://stampchain.io/img/logo/opengraph-1200x630.png";
+const OPENGRAPH_FILE: Record<BrandChain, string> = {
+  bitcoin: "opengraph-bitcoin-1200x630.png",
+  ecx: "opengraph-ecash-1200x630.png",
+};
+
+function openGraphImage(chain: BrandChain, origin: string): string {
+  return `${origin}/img/logo/${OPENGRAPH_FILE[chain]}`;
+}
 
 export function MetaTags({
   title,
   description = "Unprunable UTXO Art, Because Sats Don't Exist",
-  image = OPENGRAPH_IMAGE,
+  image,
   skipImage = false,
   skipTitle = false,
   skipDescription = false,
@@ -27,6 +38,7 @@ export function MetaTags({
     : "stampchain.io";
   const resolvedCanonical = canonicalUrl || origin;
   const resolvedOgUrl = ogUrl || resolvedCanonical;
+  const shareImage = image ?? openGraphImage(chain, origin);
   const robots = `${noindex ? "noindex" : "index"}, ${
     nofollow ? "nofollow" : "follow"
   }`;
@@ -126,10 +138,10 @@ export function MetaTags({
       {/* Conditionally add og:image - skip if page has its own */}
       {!skipImage && (
         <>
-          <meta property="og:image" content={image} key="og:image" />
+          <meta property="og:image" content={shareImage} key="og:image" />
           <meta
             property="og:image:type"
-            content={getImageType(image)}
+            content={getImageType(shareImage)}
             key="og:image:type"
           />
           <meta property="og:image:width" content="1200" key="og:image:width" />
@@ -186,7 +198,7 @@ export function MetaTags({
       )}
       {/* Conditionally add twitter:image - skip if page has its own */}
       {!skipImage && (
-        <meta name="twitter:image" content={image} key="twitter:image" />
+        <meta name="twitter:image" content={shareImage} key="twitter:image" />
       )}
       {!skipDescription && (
         <meta

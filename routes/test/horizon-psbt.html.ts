@@ -76,7 +76,7 @@ export const handler: Handlers = {
 
         .log-area {
             background: #1a1a1a;
-            color: var(--color-green-light);
+            color: var(--color-green-300);
             padding: 15px;
             border-radius: 6px;
             font-family: 'Courier New', monospace;

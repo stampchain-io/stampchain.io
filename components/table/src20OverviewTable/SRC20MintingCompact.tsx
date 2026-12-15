@@ -37,7 +37,7 @@ export function SRC20MintingCompact({
   ];
 
   return (
-    <div class="overflow-x-auto tablet:overflow-x-visible scrollbar-hide -my-3">
+    <div class="overflow-x-auto desktop-sm:overflow-x-visible scrollbar-hide -my-3">
       <table
         class={`w-full border-separate border-spacing-y-3 ${textXs}`}
       >
@@ -45,23 +45,23 @@ export function SRC20MintingCompact({
           {colGroup([
             {
               width:
-                "min-w-[130px] max-w-[130px] w-auto sticky left-0 mobileLg:static tablet:min-w-[130px] min-[1090px]:min-w-[140px]",
+                "min-w-[130px] max-w-[130px] w-auto sticky left-0 tablet-sm:static desktop-sm:min-w-[130px] desktop-md:min-w-[140px]",
             }, // TOKEN
             {
               width:
-                "min-w-[100px] w-auto tablet:hidden min-[1280px]:table-cell min-[1280px]:min-w-[80px]",
+                "min-w-[100px] w-auto desktop-sm:hidden desktop-lg:table-cell desktop-lg:min-w-[80px]",
             }, // MINTS
             {
               width:
-                "min-w-[150px] w-auto tablet:min-w-[110px] min-[1090px]:min-w-[120px]",
+                "min-w-[150px] w-auto desktop-sm:min-w-[110px] desktop-md:min-w-[120px]",
             }, // PROGRESS
             {
               width:
-                "min-w-[100px] w-auto tablet:min-w-[80px] min-[1090px]:min-w-[100px]",
+                "min-w-[100px] w-auto desktop-sm:min-w-[80px] desktop-md:min-w-[100px]",
             }, // HOLDERS
             {
               width:
-                "min-w-[80px] w-auto tablet:min-w-[70px] min-[1090px]:min-w-[80px]",
+                "min-w-[80px] w-auto desktop-sm:min-w-[70px] desktop-md:min-w-[80px]",
             }, // MINT button
           ]).map((col) => <col key={col.key} class={col.className} />)}
         </colgroup>
@@ -81,7 +81,7 @@ export function SRC20MintingCompact({
                 <th
                   key={header}
                   class={`${labelXxs} py-1.5 !px-3 ${rowClass} ${
-                    i === 1 ? "tablet:hidden min-[1280px]:table-cell" : ""
+                    i === 1 ? "desktop-sm:hidden desktop-lg:table-cell" : ""
                   } ${isFirst ? cellStickyLeft : ""}`}
                 >
                   {header}
@@ -176,7 +176,7 @@ export function SRC20MintingCompact({
                     </td>
                     {/* MINTS */}
                     <td
-                      class={`${cellCenterL2Card} tablet:hidden min-[1280px]:table-cell`}
+                      class={`${cellCenterL2Card} desktop-sm:hidden desktop-lg:table-cell`}
                     >
                       {src20.mint_progress?.total_mints || src20.mint_count ||
                         <span class="text-color-neutral-500">N/A</span>}
@@ -186,7 +186,7 @@ export function SRC20MintingCompact({
                       class={cellCenterL2Card}
                     >
                       <div class="flex items-center justify-center w-full gap-2">
-                        <div class="flex flex-row items-center w-[90px] min-[420px]:w-[100px] mobileMd:w-[120px] mobileLg:w-[150px] tablet:w-[110px] desktop:w-[140px] gap-3">
+                        <div class="flex flex-row items-center w-[90px] mobile-sm:w-[100px] mobile-lg:w-[120px] tablet-sm:w-[150px] desktop-sm:w-[110px] desktop-xl:w-[140px] gap-3">
                           <div class="relative flex-1 h-1.5 bg-color-neutral-800 rounded-full">
                             <div
                               class="absolute left-0 top-0 h-1.5 bg-gradient-to-r from-color-primary-500 via-color-primary-400 to-color-primary-300 rounded-full"

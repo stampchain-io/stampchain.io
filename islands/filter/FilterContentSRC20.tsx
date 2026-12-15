@@ -174,7 +174,7 @@ export const FilterContentSRC20 = ({
   };
 
   return (
-    <div class="space-y-1.5 tablet:space-y-1">
+    <div class="space-y-1.5 desktop-sm:space-y-1">
       {/* STATUS SECTION - Independent group */}
       <CollapsibleSection
         title="STATUS"

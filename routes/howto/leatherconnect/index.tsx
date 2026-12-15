@@ -34,8 +34,8 @@ const howToLd = {
 /* ===== INTRODUCTION COMPONENT ===== */
 function IntroSection() {
   return (
-    <div class="flex flex-col-reverse min-[520px]:flex-row min-[520px]:justify-between gap-5">
-      <div class="w-full min-[520px]:w-3/4">
+    <div class="flex flex-col-reverse mobile-md:flex-row mobile-md:justify-between gap-5">
+      <div class="w-full mobile-md:w-3/4">
         <p>
           <b>
             To start creating, sending, and storing Bitcoin Stamps, SRC-20s
@@ -69,7 +69,7 @@ function IntroSection() {
         name="TonyNL"
         twitter="tonynlbtc"
         website="https://linktr.ee/tonynl"
-        class="justify-end items-end w-full min-[520px]:w-1/4"
+        class="justify-end items-end w-full mobile-md:w-1/4"
       />
     </div>
   );

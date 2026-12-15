@@ -110,7 +110,7 @@ export default function CarouselGallery(props: CarouselHomeProps) {
           if (!src) {
             validated[stamp.tx_hash] = (
               <a target="_top" href={`/stamp/${stamp.tx_hash}`}>
-                <div class="object-contain cursor-pointer desktop:min-w-[408px] tablet:min-w-[269px] mobileLg:min-w-[200px] mobileMd:min-w-[242px] min-w-[150px] rounded-2xl aspect-square">
+                <div class="object-contain cursor-pointer desktop-xl:min-w-[408px] desktop-sm:min-w-[269px] tablet-sm:min-w-[200px] mobile-lg:min-w-[242px] min-w-[150px] rounded-2xl aspect-square">
                   <PlaceholderImage variant="no-image" />
                 </div>
               </a>
@@ -123,7 +123,7 @@ export default function CarouselGallery(props: CarouselHomeProps) {
           if (stamp.stamp_mimetype === "text/plain") {
             validated[stamp.tx_hash] = (
               <a target="_top" href={`/stamp/${stamp.tx_hash}`}>
-                <div class="cursor-pointer desktop:min-w-[408px] tablet:min-w-[269px] mobileLg:min-w-[200px] mobileMd:min-w-[242px] min-w-[150px] rounded-2xl aspect-square overflow-hidden">
+                <div class="cursor-pointer desktop-xl:min-w-[408px] desktop-sm:min-w-[269px] tablet-sm:min-w-[200px] mobile-lg:min-w-[242px] min-w-[150px] rounded-2xl aspect-square overflow-hidden">
                   <StampTextContent src={src} />
                 </div>
               </a>
@@ -139,7 +139,7 @@ export default function CarouselGallery(props: CarouselHomeProps) {
                   src={getStampPreviewUrl(stamp, { placeholderOnFail: true })}
                   alt={`Stamp #${stamp.stamp}`}
                   loading="lazy"
-                  class="object-contain cursor-pointer desktop:min-w-[408px] tablet:min-w-[269px] mobileLg:min-w-[200px] mobileMd:min-w-[242px] min-w-[150px] rounded-2xl aspect-square pixelart stamp-image"
+                  class="object-contain cursor-pointer desktop-xl:min-w-[408px] desktop-sm:min-w-[269px] tablet-sm:min-w-[200px] mobile-lg:min-w-[242px] min-w-[150px] rounded-2xl aspect-square pixelart stamp-image"
                   onLoad={handleLoad}
                   onError={() =>
                     handleImageError(stamp.tx_hash)}
@@ -168,7 +168,7 @@ export default function CarouselGallery(props: CarouselHomeProps) {
                           src={`/api/v2/stamp/${stamp.stamp}/preview?placeholderOnFail=true`}
                           alt={`Stamp #${stamp.stamp}`}
                           loading="lazy"
-                          class="object-contain cursor-pointer desktop:min-w-[408px] tablet:min-w-[269px] mobileLg:min-w-[200px] mobileMd:min-w-[242px] min-w-[150px] rounded-2xl pixelart stamp-image"
+                          class="object-contain cursor-pointer desktop-xl:min-w-[408px] desktop-sm:min-w-[269px] tablet-sm:min-w-[200px] mobile-lg:min-w-[242px] min-w-[150px] rounded-2xl pixelart stamp-image"
                           onLoad={handleLoad}
                           onError={() =>
                             handleImageError(stamp.tx_hash)}
@@ -241,7 +241,7 @@ export default function CarouselGallery(props: CarouselHomeProps) {
           <div class="swiper-wrapper">
             {[...Array(5)].map((_, i) => (
               <div class="swiper-slide" key={`skeleton-${i}`}>
-                <div class="loading-skeleton rounded-3xl h-full min-h-[150px] mobileMd:min-h-[242px] mobileLg:min-h-[200px] tablet:min-h-[269px] desktop:min-h-[408px]" />
+                <div class="loading-skeleton rounded-3xl h-full min-h-[150px] mobile-lg:min-h-[242px] tablet-sm:min-h-[200px] desktop-sm:min-h-[269px] desktop-xl:min-h-[408px]" />
               </div>
             ))}
           </div>
@@ -266,14 +266,14 @@ export default function CarouselGallery(props: CarouselHomeProps) {
                 >
                   <a target="_top" href={`/stamp/${stamp.tx_hash}`}>
                     <div
-                      class={`hover-gradient hover:bg-color-purple-light ${shadowGlowPurple} p-0.5 rounded-3xl`}
+                      class={`hover-gradient hover:bg-color-hover ${shadowGlowPurple} p-0.5 rounded-3xl`}
                     >
                       <div
-                        class={`relative min-h-[150px] mobileMd:min-h-[242px] mobileLg:min-h-[200px] tablet:min-h-[269px] desktop:min-h-[408px] p-[6px] mobileMd:p-[12px] desktop:p-[18px] rounded-3xl ${container2} hover:bg-black`}
+                        class={`relative min-h-[150px] mobile-lg:min-h-[242px] tablet-sm:min-h-[200px] desktop-sm:min-h-[269px] desktop-xl:min-h-[408px] p-[6px] mobile-lg:p-[12px] desktop-xl:p-[18px] rounded-3xl ${container2} hover:bg-black`}
                       >
                         {imageFailed[stamp.tx_hash]
                           ? (
-                            <div class="object-contain desktop:min-w-[408px] tablet:min-w-[269px] mobileLg:min-w-[200px] mobileMd:min-w-[242px] min-w-[150px] rounded-2xl aspect-square">
+                            <div class="object-contain desktop-xl:min-w-[408px] desktop-sm:min-w-[269px] tablet-sm:min-w-[200px] mobile-lg:min-w-[242px] min-w-[150px] rounded-2xl aspect-square">
                               <PlaceholderImage variant="no-image" />
                             </div>
                           )
@@ -283,7 +283,7 @@ export default function CarouselGallery(props: CarouselHomeProps) {
                                 stamp.stamp_url}
                               alt={`Stamp #${stamp.stamp}`}
                               loading="lazy"
-                              class="object-contain cursor-pointer desktop:min-w-[408px] tablet:min-w-[269px] mobileLg:min-w-[200px] mobileMd:min-w-[242px] min-w-[150px] rounded-2xl pixelart stamp-image"
+                              class="object-contain cursor-pointer desktop-xl:min-w-[408px] desktop-sm:min-w-[269px] tablet-sm:min-w-[200px] mobile-lg:min-w-[242px] min-w-[150px] rounded-2xl pixelart stamp-image"
                               onLoad={handleLoad}
                               onError={() => handleImageError(stamp.tx_hash)}
                             />
@@ -292,30 +292,30 @@ export default function CarouselGallery(props: CarouselHomeProps) {
                         {activeSlideIndex - 1 == index && (
                           <div
                             id="hover"
-                            class="flex items-end mobileLg:w-calc-24 w-calc-12 h-[100%] hover-dark-gradient absolute bottom-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10"
+                            class="flex items-end tablet-sm:w-calc-24 w-calc-12 h-[100%] hover-dark-gradient absolute bottom-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10"
                           >
                             <div class="w-full pb-1">
-                              <div class="desktop:hidden flex justify-center items-center w-full">
+                              <div class="desktop-xl:hidden flex justify-center items-center w-full">
                                 <h3 class="font-black text-lg bg-gradient-to-l color-neutral-gradient text-center">
-                                  <span class="font-light text-color-grey-light">
+                                  <span class="font-light text-color-neutral-200">
                                     #
                                   </span>
                                   {stamp.stamp}
                                 </h3>
                               </div>
-                              <div class="hidden mobileLg:flex justify-between items-end w-full flex-1 px-1 desktop:px-3 pb-1.5 desktop:pb-2">
-                                <h3 class="hidden desktop:block font-black text-3xl bg-gradient-to-l color-neutral-gradient desktop:text-left">
-                                  <span class="font-light text-color-grey-light">
+                              <div class="hidden tablet-sm:flex justify-between items-end w-full flex-1 px-1 desktop-xl:px-3 pb-1.5 desktop-xl:pb-2">
+                                <h3 class="hidden desktop-xl:block font-black text-3xl bg-gradient-to-l color-neutral-gradient desktop-xl:text-left">
+                                  <span class="font-light text-color-neutral-200">
                                     #
                                   </span>
                                   {stamp.stamp}
                                 </h3>
-                                <h4 class="font-medium text-sm desktop:text-base bg-gradient-to-r color-neutral-gradient text-left desktop:text-center tracking-normal mb-0.5">
+                                <h4 class="font-medium text-sm desktop-xl:text-base bg-gradient-to-r color-neutral-gradient text-left desktop-xl:text-center tracking-normal mb-0.5">
                                   {stamp.creator_name
                                     ? stamp.creator_name
                                     : abbreviateAddress(stamp.creator, 8)}
                                 </h4>
-                                <h5 class="font-bold text-base desktop:text-lg text-color-grey text-right">
+                                <h5 class="font-bold text-base desktop-xl:text-lg text-color-neutral-500 text-right">
                                   {formatEditionCount(
                                     stamp.supply,
                                     stamp.divisible,

@@ -1,3 +1,4 @@
+import { ECX_FORK_BLOCK } from "$lib/utils/chain/ecxView.ts";
 import {
   adjustForDispenserFloors,
   BURN_ADDRESSES,
@@ -16,15 +17,22 @@ import {
   mergeThumbnails,
   presentLeaderboard,
   rankWallets,
-  type RawDispenser,
   recomputeSeller,
   thumbnailUrl,
   usableDispensers,
+  type RawDispenser,
   type WalletTotal,
 } from "$lib/utils/leaderboard/rank.ts";
+import { leaderboardScope } from "$lib/utils/leaderboard/scope.ts";
 import {
   aggregateQuery,
+  holdingsByAddressQuery,
+  holdingsByCpidQuery,
   imagesByAddressQuery,
+  src721BodiesQuery,
+  stampFlagsQuery,
+  stampImagesByCpidQuery,
+  type SqlQuery,
 } from "$lib/utils/leaderboard/sql.ts";
 import type { LeaderboardSnapshot } from "$types/leaderboard.d.ts";
 import { assert, assertEquals } from "@std/assert";
@@ -382,12 +390,74 @@ Deno.test("holder aggregate joins one row per CPID", () => {
   assert(!query.sql.toLowerCase().includes("executequerywithcache"));
   assertEquals(query.params[0], BURN_ADDRESSES[0]);
   assertEquals(query.params.at(-1), "ALAYER");
+  assert(!query.sql.includes("block_index >="));
   const images = imagesByAddressQuery(["addr"], []);
   assert(images.sql.includes("ROW_NUMBER()"));
   assert(images.sql.includes("rn <= 16"));
   assert(images.sql.includes("stamp_mimetype"));
   assert(images.params.includes("text/html"));
   assert(images.params.includes("image/png"));
+  assert(!images.sql.includes("block_index >="));
+});
+
+function questionMarks(sql: string): number {
+  return sql.match(/\?/g)?.length ?? 0;
+}
+
+function assertParamParity(query: SqlQuery): void {
+  assertEquals(questionMarks(query.sql), query.params.length);
+}
+
+Deno.test("ECX block floor is the first param and Bitcoin SQL has none", () => {
+  assertEquals(ECX_FORK_BLOCK, 973728);
+  const plain = [
+    src721BodiesQuery(),
+    stampFlagsQuery(),
+    aggregateQuery(["ALAYER"]),
+    holdingsByCpidQuery(["A1"]),
+    holdingsByAddressQuery(["addr"], ["ALAYER"]),
+    imagesByAddressQuery(["addr"], []),
+    stampImagesByCpidQuery(["A1"]),
+  ];
+  for (const query of plain) {
+    assert(!query.sql.includes("block_index >="));
+    assertParamParity(query);
+  }
+
+  const floored = [
+    src721BodiesQuery(ECX_FORK_BLOCK),
+    stampFlagsQuery(ECX_FORK_BLOCK),
+    aggregateQuery(["ALAYER"], ECX_FORK_BLOCK),
+    holdingsByCpidQuery(["A1"], ECX_FORK_BLOCK),
+    holdingsByAddressQuery(["addr"], ["ALAYER"], ECX_FORK_BLOCK),
+    imagesByAddressQuery(["addr"], [], ECX_FORK_BLOCK),
+    stampImagesByCpidQuery(["A1"], ECX_FORK_BLOCK),
+  ];
+  for (const query of floored) {
+    assert(query.sql.includes("block_index >= ?"));
+    assertEquals(query.params[0], ECX_FORK_BLOCK);
+    assertParamParity(query);
+  }
+
+  const counted = aggregateQuery([], ECX_FORK_BLOCK);
+  assert(counted.sql.includes("WHERE s.block_index >= ?"));
+  assert(!counted.sql.includes("MIN(stamp) AS stamp\n    WHERE"));
+  const images = imagesByAddressQuery(["addr"], ["ALAYER"], ECX_FORK_BLOCK);
+  assertEquals(images.params[1], "addr");
+});
+
+Deno.test("leaderboard scope keeps Bitcoin keys and isolates ECX", () => {
+  const bitcoin = leaderboardScope("bitcoin");
+  assertEquals(bitcoin.blockFrom, undefined);
+  assertEquals(bitcoin.cacheKey, "btc:stamps:leaderboard:v1");
+  assertEquals(bitcoin.retryKey, "btc:stamps:leaderboard:v1:escrow-retry");
+
+  const ecx = leaderboardScope("ecx");
+  assertEquals(ecx.blockFrom, ECX_FORK_BLOCK);
+  assertEquals(ecx.cacheKey, "btc:stamps:leaderboard:ecx:v1");
+  assertEquals(ecx.retryKey, "btc:stamps:leaderboard:ecx:v1:escrow-retry");
+  assert(ecx.cacheKey !== bitcoin.cacheKey);
+  assert(ecx.retryKey !== bitcoin.retryKey);
 });
 
 Deno.test("html thumbnails use the preview route", () => {

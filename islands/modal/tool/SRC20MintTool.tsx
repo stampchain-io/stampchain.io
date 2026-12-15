@@ -77,10 +77,10 @@ const MintProgress = (
       </div>
       {/* Progress bar */}
       <div
-        class={`relative w-full h-2 tablet:h-1.5 rounded-full bg-color-neutral-800`}
+        class={`relative w-full h-2 desktop-sm:h-1.5 rounded-full bg-color-neutral-800`}
       >
         <div
-          class="absolute top-[0px] left-[0px] right-[0px] h-2 tablet:h-1.5 bg-gradient-to-r from-color-primary-500 via-color-primary-400 to-color-primary-300 rounded-full"
+          class="absolute top-[0px] left-[0px] right-[0px] h-2 desktop-sm:h-1.5 bg-gradient-to-r from-color-primary-500 via-color-primary-400 to-color-primary-300 rounded-full"
           style={{ width: progressWidth }}
         />
       </div>
@@ -539,7 +539,7 @@ export function SRC20MintTool({
               {dropdown.isOpen &&
                 searchResults.length > 0 && !isSelecting && (
                 <ul
-                  class={`${inputFieldDropdown} max-h-[148px] ${dropdown.listClass}`}
+                  class={`${inputFieldDropdown} max-h-[199px] ${dropdown.listClass}`}
                 >
                   {searchResults.map((result: SearchResult) => (
                     <li
@@ -550,7 +550,7 @@ export function SRC20MintTool({
                       }}
                       class={`${inputFieldDropdownHover}`}
                     >
-                      {result.tick}
+                      <span class="text-xs">{result.tick}</span>
                       <div class="text-xs text-color-neutral-500">
                         {(result.progress || 0).toFixed(1)}%
                       </div>

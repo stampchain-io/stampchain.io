@@ -20,11 +20,10 @@ import {
 import { StampController } from "$server/controller/stampController.ts";
 import { SRC20Service } from "$server/services/src20/index.ts";
 import {
-  EcxNativeEmpty,
-  EcxStampViewToggle,
   type EcxViewState,
   ecxViewState,
 } from "$components/layout/EcxStampView.tsx";
+import { EcxHistorySelector } from "$islands/header/ExplorerHeader.tsx";
 import { ecxBlockFloor, getEcxStampView } from "$lib/utils/chain/ecxView.ts";
 import { getChainId } from "$server/services/chain/chainProfile.ts";
 
@@ -426,9 +425,6 @@ export default function Home({ data }: PageProps<HomePageData>) {
     newListingsData,
     ecxView,
   } = data || {};
-  // ECX only: nothing to show in the ECX-native gallery yet.
-  const ecxNativeEmpty = ecxView?.view === "native" &&
-    stamps_art.length + stamps_posh.length + stamps_src721.length === 0;
 
   /* ===== RENDER ===== */
   return (
@@ -461,53 +457,60 @@ export default function Home({ data }: PageProps<HomePageData>) {
 
         {/* ===== NON-CRITICAL CONTENT ===== */
         }
-        {ecxView && <EcxStampViewToggle state={ecxView} />}
-        {ecxNativeEmpty
-          ? <EcxNativeEmpty state={ecxView!} />
-          : (
-            <div style="content-visibility: auto; contain-intrinsic-size: 0 1240px;">
-              <StampGalleryHome
-                stamps_art={stamps_art}
-                stamps_posh={stamps_posh}
-                stamps_src721={stamps_src721}
-                collectionData={collectionData}
-                recentSalesData={recentSalesData?.data || []}
-                newListingsData={newListingsData?.data || []}
-              />
-            </div>
-          )}
+        {ecxView && (
+          <div class="flex justify-center w-full">
+            <EcxHistorySelector
+              view={ecxView.view}
+              nativeHref={ecxView.nativeHref}
+              inheritedHref={ecxView.inheritedHref}
+            />
+          </div>
+        )}
+        <div style="content-visibility: auto; contain-intrinsic-size: 0 1240px;">
+          <StampGalleryHome
+            stamps_art={stamps_art}
+            stamps_posh={stamps_posh}
+            stamps_src721={stamps_src721}
+            collectionData={collectionData}
+            recentSalesData={recentSalesData?.data || []}
+            newListingsData={newListingsData?.data || []}
+            hideMarketSections={!!ecxView}
+          />
+        </div>
 
         {/* ===== BELOW FOLD CONTENT - LAZY LOAD ===== */}
-        <div style="content-visibility: auto; contain-intrinsic-size: 0 360px;">
-          <div class="mb-5 mobileLg:mb-7.5">
-            <GetStampingCta />
-          </div>
+        {!ecxView && (
+          <div style="content-visibility: auto; contain-intrinsic-size: 0 360px;">
+            <div class="mb-5 tablet-sm:mb-7.5">
+              <GetStampingCta />
+            </div>
 
-          <div
-            class={`flex flex-col tablet:flex-row ${containerBackground} ${containerGap}`}
-          >
-            <div class="w-full tablet:w-1/2">
-              <SRC20Gallery
-                title="SRC-20 TOKENS"
-                subTitle="TOP TICKERS"
-                viewType="minted"
-                fromPage="home"
-                {...(src20Data?.minted && { serverData: src20Data.minted })}
-                timeframe="24H"
-              />
-            </div>
-            <div class="w-full tablet:w-1/2">
-              <SRC20Gallery
-                title="SRC-20 TOKENS"
-                subTitle="TRENDING MINTS"
-                viewType="minting"
-                fromPage="home"
-                {...(src20Data?.minting && { serverData: src20Data.minting })}
-                timeframe="24H"
-              />
+            <div
+              class={`flex flex-col desktop-sm:flex-row ${containerBackground} ${containerGap}`}
+            >
+              <div class="w-full desktop-sm:w-1/2">
+                <SRC20Gallery
+                  title="SRC-20 TOKENS"
+                  subTitle="TOP TICKERS"
+                  viewType="minted"
+                  fromPage="home"
+                  {...(src20Data?.minted && { serverData: src20Data.minted })}
+                  timeframe="24H"
+                />
+              </div>
+              <div class="w-full desktop-sm:w-1/2">
+                <SRC20Gallery
+                  title="SRC-20 TOKENS"
+                  subTitle="TRENDING MINTS"
+                  viewType="minting"
+                  fromPage="home"
+                  {...(src20Data?.minting && { serverData: src20Data.minting })}
+                  timeframe="24H"
+                />
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         <div>
           <StampchainContactCta />

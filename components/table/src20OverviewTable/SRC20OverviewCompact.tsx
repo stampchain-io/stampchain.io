@@ -81,12 +81,13 @@ export function SRC20OverviewCompact({
   const market = showMarketData();
   const headers = withoutMarketColumns(allHeaders, allHeaders);
 
-  // VOLUME is last visible col on tablet (MARKETCAP hidden); center on desktop
+  // VOLUME is the last visible column at desktop-sm (MARKETCAP hidden)
+  // and is centered again at desktop-xl.
   const cellVolume =
-    `${cellCenterL2Card} tablet:rounded-r-2xl tablet:border-r-[1px] tablet:!pr-3 tablet:text-right desktop:rounded-r-none desktop:border-r-0 desktop:text-center`;
+    `${cellCenterL2Card} desktop-sm:rounded-r-2xl desktop-sm:border-r-[1px] desktop-sm:!pr-3 desktop-sm:text-right desktop-xl:rounded-r-none desktop-xl:border-r-0 desktop-xl:text-center`;
 
   return (
-    <div class="overflow-x-auto tablet:overflow-x-visible scrollbar-hide -my-3">
+    <div class="overflow-x-auto desktop-sm:overflow-x-visible scrollbar-hide -my-3">
       <table
         class={`w-full border-separate border-spacing-y-3 ${textXs}`}
       >
@@ -96,7 +97,7 @@ export function SRC20OverviewCompact({
               ? [
                 {
                   width:
-                    "min-w-[130px] max-w-[130px] w-auto sticky left-0 mobileLg:static",
+                    "min-w-[130px] max-w-[130px] w-auto sticky left-0 tablet-sm:static",
                 }, // TOKEN
                 {
                   width: "min-w-[100px] w-auto",
@@ -112,28 +113,28 @@ export function SRC20OverviewCompact({
                 }, // VOLUME
                 {
                   width:
-                    "min-w-[100px] w-auto tablet:hidden desktop:table-cell",
+                    "min-w-[100px] w-auto desktop-sm:hidden desktop-xl:table-cell",
                 }, // MARKETCAP
               ]
               : [
                 {
                   width:
-                    "min-w-[140px] max-w-[160px] w-auto sticky left-0 mobileLg:static tablet:min-w-[125px] min-[1090px]:min-w-[140px]",
+                    "min-w-[140px] max-w-[160px] w-auto sticky left-0 tablet-sm:static desktop-sm:min-w-[125px] desktop-md:min-w-[140px]",
                 }, // TOKEN
                 {
                   width:
-                    "min-w-[120px] w-auto tablet:min-w-[110px] min-[1090px]:min-w-[120px]",
+                    "min-w-[120px] w-auto desktop-sm:min-w-[110px] desktop-md:min-w-[120px]",
                 }, // PRICE
                 {
                   width:
-                    "min-w-[100px] w-auto tablet:min-w-[60px] min-[1090px]:min-w-[100px]",
+                    "min-w-[100px] w-auto desktop-sm:min-w-[60px] desktop-md:min-w-[100px]",
                 }, // CHANGE
                 {
                   width: "min-w-[110px]",
                 }, // VOLUME
                 {
                   width:
-                    "min-w-[110px] w-auto tablet:hidden desktop:table-cell",
+                    "min-w-[110px] w-auto desktop-sm:hidden desktop-xl:table-cell",
                 }, // MARKETCAP
               ],
             allHeaders,
@@ -163,7 +164,7 @@ export function SRC20OverviewCompact({
                   key={header}
                   class={`${labelXxs} py-1.5 !px-3 ${rowClass} ${
                     header === "MARKETCAP"
-                      ? "tablet:hidden desktop:table-cell"
+                      ? "desktop-sm:hidden desktop-xl:table-cell"
                       : ""
                   } ${isFirst ? cellStickyLeft : ""}`}
                 >
@@ -356,7 +357,7 @@ export function SRC20OverviewCompact({
                         {/* MARKETCAP */}
                         <td
                           class={`${cellRightL2Card} !pr-3
-                      tablet:hidden desktop:table-cell
+                      desktop-sm:hidden desktop-xl:table-cell
                     `}
                         >
                           {(() => {

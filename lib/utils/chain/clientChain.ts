@@ -76,7 +76,7 @@ export function addressExplorerUrl(address: string): string | null {
 /**
  * Block link by hash or height, or null on a chain with no configured
  * explorer. `info` defaults to the published chain; server code that renders
- * before the Header island (the chain banner) passes it explicitly.
+ * before the Header island passes it explicitly.
  */
 export function blockExplorerUrl(
   block: string | number,
@@ -157,9 +157,9 @@ export function clientEstampNumber(
 }
 
 /**
- * Mark in front of a displayed stamp number: "eSTAMP #" for an ECX-native
- * stamp on ECX. Otherwise what Bitcoin shows: "#", or "Stamp #" with a
- * label. Pair it with stampNumberText(), which swaps in the eSTAMP number.
+ * Mark in front of a displayed stamp number: "e" for an ECX-native stamp
+ * on ECX. Otherwise what Bitcoin shows: "#", or "Stamp #" with a label.
+ * Pair it with stampNumberText(), which swaps in the eSTAMP number.
  * Display only; links, API data and database values keep the stamp number.
  */
 export function stampPrefix(
@@ -189,9 +189,7 @@ export function stampNumberText<T>(
 
 /**
  * Class for the mark before a card's stamp number. On ECX a native stamp's
- * "eSTAMP #" is set as a small label above the number (static/estamps.css)
- * so long numbers are not cut off in narrow cards. Everything else keeps
- * "font-light".
+ * "e" is the amber mark beside the number. Everything else keeps "font-light".
  */
 export function stampPrefixClass(
   stamp: number | string | null | undefined,
@@ -199,5 +197,5 @@ export function stampPrefixClass(
 ): string {
   return clientEstampNumber(stamp, info) === null
     ? "font-light"
-    : "font-light estamps-num-prefix";
+    : "font-light text-color-primary-400 mr-0.5";
 }

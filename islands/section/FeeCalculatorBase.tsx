@@ -664,7 +664,7 @@ export function FeeCalculatorBase({
             ? (
               <>
                 {!feeDetails.hasExactFees && (
-                  <span class="hidden min-[420px]:inline pl-2.5">~</span>
+                  <span class="hidden mobile-sm:inline pl-2.5">~</span>
                 )}
                 {(() => {
                   const estimateTotal = feeDetails.totalValue;
@@ -672,7 +672,7 @@ export function FeeCalculatorBase({
                   return coinType === "BTC"
                     ? (
                       <>
-                        <span class="font-bold pl-2.5 min-[420px]:pl-1.5">
+                        <span class="font-bold pl-2.5 mobile-sm:pl-1.5">
                           {formatSatoshisToBTC(estimateTotal, {
                             includeSymbol: false,
                           })}

@@ -151,9 +151,12 @@ function hexToRgba(hex: string, alpha: number): string {
 
 /* ===== VISUAL COLORS (defaults) ===== */
 /* color: single accent (kept for API parity; rendering uses colorPalette). */
+/* Defaults to primary-400. The constructor reads --color-primary-400 when  */
+/* that variable is a hex, so ECX amber replaces this fuchsia.               */
 /* backgroundColor: canvas backdrop. */
-/* colorPalette: symmetric fuchsia gradient interspersed with black;        */
-/* each particle is randomly assigned one color at creation.               */
+/* colorPalette: accent gradient interspersed with black. Fuchsia below is  */
+/* the Bitcoin fallback; ECX overrides --color-primary-* and accentPalette  */
+/* reads those stops. Each particle is assigned one color at creation.      */
 const DEFAULTS = {
   color: "#E879F9",
   backgroundColor: "#000000",
@@ -181,6 +184,48 @@ const DEFAULTS = {
     "#000000",
   ],
 };
+
+/* Same weights as DEFAULTS.colorPalette: 200 once, 300/400/500 three times, */
+/* then 600-900 once, then black. Any unreadable stop keeps the fallback.    */
+const PALETTE_STEPS = [
+  "200",
+  "300",
+  "300",
+  "300",
+  "400",
+  "400",
+  "400",
+  "500",
+  "500",
+  "500",
+  "600",
+  "700",
+  "800",
+  "900",
+];
+const PALETTE_BLACK_COUNT = 7;
+
+function readCssHex(name: string): string | null {
+  if (typeof document === "undefined") return null;
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
+  return /^#[a-f\d]{6}$/i.test(value) ? value : null;
+}
+
+function accentColor(): string {
+  return readCssHex("--color-primary-400") ?? DEFAULTS.color;
+}
+
+function accentPalette(): string[] {
+  const stops: string[] = [];
+  for (const step of PALETTE_STEPS) {
+    const hex = readCssHex(`--color-primary-${step}`);
+    if (!hex) return DEFAULTS.colorPalette;
+    stops.push(hex);
+  }
+  return stops.concat(Array(PALETTE_BLACK_COUNT).fill("#000000"));
+}
 
 /* ===== ANIMATION TUNING ===== */
 const PARTICLE_COUNT = 1000; // how many particles to render
@@ -238,9 +283,9 @@ class Topology {
   constructor(options: TopologyOptions) {
     this.options = {
       el: options.el,
-      color: options.color ?? DEFAULTS.color,
+      color: options.color ?? accentColor(),
       backgroundColor: options.backgroundColor ?? DEFAULTS.backgroundColor,
-      colorPalette: options.colorPalette ?? DEFAULTS.colorPalette,
+      colorPalette: options.colorPalette ?? accentPalette(),
     };
     const el = options.el;
 

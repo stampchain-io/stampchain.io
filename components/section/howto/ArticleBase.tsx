@@ -25,7 +25,7 @@ export function Article(
             src={headerImage}
             width="100%"
             alt="Screenshot"
-            class="pt-2 pb-5 mobileMd:pb-7.5 rounded-2xl"
+            class="pt-2 pb-5 mobile-lg:pb-7.5 rounded-2xl"
           />
 
           {/* ===== CONTENT ===== */}
@@ -36,8 +36,8 @@ export function Article(
           {/* ===== IMPORTANT NOTES SECTION ===== */}
           {importantNotes?.length > 0 && (
             <div>
-              <h6 class={`${subtitleNeutral}`}>
-                <span class="font-black text-color-neutral-400 pr-1">
+              <h6 class={`${subtitleNeutral} !font-black`}>
+                <span class="text-color-neutral-500 pr-1.5">
                   !
                 </span>IMPORTANT
               </h6>

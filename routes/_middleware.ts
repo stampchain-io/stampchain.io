@@ -8,6 +8,7 @@ import {
   withChainHeaders,
 } from "$server/services/chain/chainLabel.ts";
 import { setClientChain } from "$lib/utils/chain/clientChain.ts";
+import { isEcxGatedPath } from "$lib/utils/chain/ecxGate.ts";
 
 // Route configuration constants
 const ROUTE_CONFIG = {
@@ -150,16 +151,18 @@ export async function handler(
     ctx.state.skipAppLayout = true;
   }
 
-  // Off Bitcoin, hand _app.tsx the chain label for the page header, and make
-  // the chain visible to islands rendered on the server (the browser gets it
-  // through the Header island's props).
+  // Off Bitcoin, publish the chain for server-rendered islands (the browser
+  // gets it through the Header island's props) and leave the indexed tip on
+  // state for the explorer title pill.
   if (chain !== "bitcoin" && !ctx.state.skipAppLayout) {
     setClientChain(getClientChainInfo(chain));
     ctx.state.chainLabel = await getChainLabel(chain);
   }
 
-  // Process request and add final timing
-  const response = await ctx.next();
+  // ECX omits whole pages (see ecxGate.ts). The 404 still renders the ECX
+  // header and footer, and the timing header below still applies.
+  const gated = chain === "ecx" && isEcxGatedPath(url.pathname);
+  const response = gated ? await ctx.renderNotFound() : await ctx.next();
   const endTime = performance.now();
   const existingTiming = response.headers.get("Server-Timing") || "";
 

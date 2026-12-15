@@ -4,6 +4,8 @@ import {
   CREATE_NAV_HREF,
   CREATE_NAV_LINKS,
 } from "$lib/constants/navConstants.ts";
+import { getClientChainId } from "$lib/utils/chain/clientChain.ts";
+import { navForChain } from "$lib/utils/chain/ecxGate.ts";
 import {
   labelXs,
   navLinkActiveMobile,
@@ -69,6 +71,11 @@ const subNavLinks: NavLink[] = [
 
 export function MenuButton({ onOpenDrawer }: MenuButtonProps) {
   const [currentPath, setCurrentPath] = useState<string | null>(null);
+  // Bitcoin returns the module arrays themselves. ECX drops gated links
+  // and turns Create into a plain link to /create/classic.
+  const chain = getClientChainId();
+  const links = navForChain(navLinks, chain);
+  const subs = navForChain(subNavLinks, chain);
 
   /* ===== PATH TRACKING EFFECT ===== */
   useEffect(() => {
@@ -101,7 +108,7 @@ export function MenuButton({ onOpenDrawer }: MenuButtonProps) {
   const navigation = () => {
     return (
       <>
-        {navLinks.map((link) => (
+        {links.map((link) => (
           <div key={link.title} class="relative group w-full">
             <a
               href={link.href}
@@ -156,7 +163,7 @@ export function MenuButton({ onOpenDrawer }: MenuButtonProps) {
   const subnavigation = () => {
     return (
       <div class="flex flex-col gap-2">
-        {subNavLinks.map((link) => (
+        {subs.map((link) => (
           <a
             key={link.title}
             href={link.href}

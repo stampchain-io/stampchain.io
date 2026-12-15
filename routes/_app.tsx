@@ -1,5 +1,4 @@
 /* ===== ROOT APP LAYOUT ROUTE ===== */
-import { ChainBanner } from "$components/layout/ChainBanner.tsx";
 import { MetaTags } from "$components/layout/MetaTags.tsx";
 import { ResourceHints } from "$components/layout/PerformanceUtils.tsx";
 import { asset, Head, Partial } from "$fresh/runtime.ts";
@@ -13,19 +12,11 @@ import { NotificationUpdate } from "$islands/Toast/NotificationUpdate.tsx";
 import { ToastProvider } from "$islands/Toast/ToastProvider.tsx";
 import WebVitalsReporter from "$islands/WebVitalsReporter.tsx";
 import { Footer, NavigatorProvider } from "$layout";
-import { brandPageMetadata, chainStylesheet } from "$lib/utils/chain/brand.ts";
-import { ECX_FORK_BLOCK } from "$lib/utils/chain/ecxView.ts";
+import { brandPageMetadata } from "$lib/utils/chain/brand.ts";
 import { getPageMetadata, isNoIndexPath } from "$lib/utils/pageMetadata.ts";
 import { getClientConfig } from "$server/config/config.ts";
-import {
-  type ChainLabel,
-  getClientChainInfo,
-} from "$server/services/chain/chainLabel.ts";
-import {
-  chainEnv,
-  getChainId,
-  siteOrigin,
-} from "$server/services/chain/chainProfile.ts";
+import { getClientChainInfo } from "$server/services/chain/chainLabel.ts";
+import { getChainId, siteOrigin } from "$server/services/chain/chainProfile.ts";
 
 /* ===== ROOT COMPONENT ===== */
 export default function App({ Component, state, url }: PageProps<unknown>) {
@@ -48,13 +39,9 @@ export default function App({ Component, state, url }: PageProps<unknown>) {
     url.pathname,
     chain,
   );
-  /* Off Bitcoin only: routes/_middleware.ts puts the indexed tip in state,
-    and Header gets the chain as a prop so islands in the browser know it.
-    On Bitcoin both are absent and the markup is unchanged. */
-  const chainLabel = (state as { chainLabel?: ChainLabel | null } | undefined)
-    ?.chainLabel;
+  /* Off Bitcoin, Header gets the chain as a prop so islands in the browser
+    know it. On Bitcoin the prop is absent and the markup is unchanged. */
   const clientChain = getClientChainInfo(chain);
-  const chainCss = chainStylesheet(chain);
 
   /* Chain marker for browser code that cannot read the server env (the
     broadcast guard in lib/utils/bitcoin/minting/broadcast.ts). Undefined under
@@ -105,11 +92,6 @@ export default function App({ Component, state, url }: PageProps<unknown>) {
         <link rel="stylesheet" href={asset("/modal.css")} />
         <link rel="preload" href={asset("/slick.css")} as="style" />
         <link rel="stylesheet" href={asset("/slick.css")} />
-        {
-          /* eSTAMPS presentation, ECX only. Every rule in it is scoped to
-            html[data-chain="ecx"], and Bitcoin pages do not load it. */
-        }
-        {chainCss && <link rel="stylesheet" href={asset(chainCss)} />}
 
         {/* ===== FONT LOADING ===== */}
         {
@@ -290,22 +272,9 @@ export default function App({ Component, state, url }: PageProps<unknown>) {
             <NavigatorProvider>
               <div class="flex flex-col min-h-screen">
                 {/* ===== LAYOUT STRUCTURE ===== */}
-                {chainLabel && (
-                  <ChainBanner
-                    label={chainLabel.label}
-                    height={chainLabel.height}
-                    blockHash={chainLabel.blockHash}
-                    chain={clientChain}
-                    forkBlock={ECX_FORK_BLOCK}
-                    transactionsOpen={chainEnv().get(
-                      "ECX_BROADCAST_ENABLED",
-                    ) ===
-                      "true"}
-                  />
-                )}
                 {clientChain ? <Header chain={clientChain} /> : <Header />}
                 <main
-                  class="flex flex-col flex-grow w-full max-w-desktop mx-auto px-shell-mobile mobileLg:px-shell-tablet tablet:px-shell-desktop"
+                  class="flex flex-col flex-grow w-full max-w-desktop mx-auto px-shell-mobile tablet-sm:px-shell-tablet desktop-sm:px-shell-desktop"
                   f-client-nav
                 >
                   <Partial name="body">
