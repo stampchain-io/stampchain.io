@@ -21,7 +21,9 @@ Please clear browser cache and refresh the page for all updates to take effect.`
 /**
  * ECX has no valuation ranking, so the "or by value" line is omitted.
  */
-export const NOTIFICATION_UPDATE_MESSAGE_ECX = `New Leaderboard Page
+export const NOTIFICATION_UPDATE_MESSAGE_ECX =
+  `New Amber color palette and Leaderboard Page
+• New Amber color palette for eCash stamps.
 • Leaderboard with top 500 ranking wallets and top 3 stamp whale collectors.
 • Check out your [ranking](https://ecx.stampchain.io/leaderboard/).
 
