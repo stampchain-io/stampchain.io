@@ -25,6 +25,7 @@ import {
 } from "$layout";
 import { useInputfieldDropdown } from "$lib/hooks/useInputfieldDropdown.ts";
 import { useTransactionConstructionService } from "$lib/hooks/useTransactionConstructionService.ts";
+import { stampNumberText, stampPrefix } from "$lib/utils/chain/clientChain.ts";
 import {
   getStampImageSrc,
   handleImageError,
@@ -35,7 +36,6 @@ import { labelXs, valueSm } from "$text";
 import type { StampRow } from "$types/stamp.d.ts";
 import type { JSX, TargetedEvent } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import { stampNumberText, stampPrefix } from "$lib/utils/chain/clientChain.ts";
 
 /* ===== OPENER ===== */
 export function openStampSendTool() {
@@ -581,7 +581,7 @@ export function StampSendTool() {
               {/* Dropdown list */}
               {dropdown.isOpen && stamps.data.length > 0 && (
                 <ul
-                  class={`${inputFieldDropdown} max-h-[199px] ${dropdown.listClass}`}
+                  class={`${inputFieldDropdown} max-h-[198px] ${dropdown.listClass}`}
                 >
                   {stamps.data.map((stamp) => (
                     <li
