@@ -4,8 +4,8 @@
  * Bitcoin: the pages, components and SQL this change touches match
  * bitcoinEstampsBaseline.json, captured from the code before it. ECX: the
  * eSTAMPS brand, eSTAMP numbers, the ECX-native default view with its
- * empty state and inherited-history switch, the chain banner and an
- * update announcement that omits the value-ranking line.
+ * inherited-history switch, and an update announcement that omits the
+ * value-ranking line.
  *
  * Nothing here sets Deno.env (parallel test files share it). The chain is a
  * parameter, client chain state or render data; CHAIN-in-env cases live in
@@ -38,12 +38,11 @@ const clientChain = await import("$lib/utils/chain/clientChain.ts");
 const brand = await import("$lib/utils/chain/brand.ts");
 const view = await import("$lib/utils/chain/ecxView.ts");
 const { ecxViewState } = await import("$components/layout/EcxStampView.tsx");
-const { ChainBanner, indexStatus } = await import(
-  "$components/layout/ChainBanner.tsx"
-);
 const { HomeHeader } = await import("$components/header/HomeHeader.tsx");
 const { default: Home } = await import("../../routes/index.tsx");
-const { ExplorerPage } = await import("../../routes/explorer/index.tsx");
+const { ExplorerPage, resolveExplorerIndexedBlock } = await import(
+  "../../routes/explorer/index.tsx"
+);
 const {
   notificationUpdateMessage,
   NOTIFICATION_UPDATE_MESSAGE,
@@ -61,6 +60,16 @@ const { ExplorerFeedRepository } = await import(
 );
 const { StampController } = await import(
   "$server/controller/stampController.ts"
+);
+const { Header } = await import("$islands/header/Header.tsx");
+const { Footer } = await import("$islands/layout/Footer.tsx");
+const { CreateStampHeader } = await import(
+  "$islands/header/CreateStampHeader.tsx"
+);
+const { default: AboutPage } = await import("../../routes/about/index.tsx");
+const { isEcxGatedPath } = await import("$lib/utils/chain/ecxGate.ts");
+const { DOCS_URL, PRESS_KIT_URL } = await import(
+  "$lib/constants/navConstants.ts"
 );
 
 const ECX_CHAIN = {
@@ -111,7 +120,7 @@ Deno.test("bitcoin: update announcement, prefixes and brand are unchanged", () =
     assertEquals(brand.stampTitle(n), `Bitcoin Stamp #${n}`);
     assertEquals(brand.stampTitle(n, "bitcoin"), `Bitcoin Stamp #${n}`);
   }
-  assertEquals(brand.getChainBrand("bitcoin").attribution, null);
+  assertEquals(brand.getChainBrand("bitcoin").drawerTitle, "STAMPCHAIN");
   // HomeHeader's default and explicit Bitcoin forms are the same markup
   assertEquals(
     renderToString(h(HomeHeader, { chain: "bitcoin" })),
@@ -120,42 +129,49 @@ Deno.test("bitcoin: update announcement, prefixes and brand are unchanged", () =
 });
 
 /* ===== ECX: STYLES ===== */
-Deno.test("ecx: eSTAMPS styles load on ECX only, and only match ECX pages", async () => {
-  assertEquals(brand.chainStylesheet(), null);
-  assertEquals(brand.chainStylesheet("bitcoin"), null);
-  assertEquals(brand.chainStylesheet("ecx"), "/estamps.css");
-  const css = await Deno.readTextFile(
-    new URL("../../static/estamps.css", import.meta.url),
+Deno.test("ecx: amber primary variables are scoped to data-chain=ecx", async () => {
+  const config = await Deno.readTextFile(
+    new URL("../../tailwind.config.ts", import.meta.url),
   );
-  // Every selector in every rule (inside @media too) starts with the ECX
-  // scope, so the file is inert on a page without data-chain="ecx".
-  const body = css.replace(/\/\*[\s\S]*?\*\//g, "");
-  const selectors = [...body.matchAll(/([^{}]+)\{[^{}]*\}/g)]
-    .map((m) => m[1].replace(/@media[^{]*\{/g, "").trim())
-    .filter(Boolean);
-  assert(selectors.length > 20, "parsed the rules");
-  // Split a selector list at top-level commas only (not inside :is(...)).
-  const split = (group: string) => {
-    const out: string[] = [];
-    let depth = 0, cur = "";
-    for (const ch of group) {
-      if (ch === "(" || ch === "[") depth++;
-      if (ch === ")" || ch === "]") depth--;
-      if (ch === "," && depth === 0) {
-        out.push(cur);
-        cur = "";
-      } else cur += ch;
-    }
-    return [...out, cur];
-  };
-  for (const group of selectors) {
-    for (const sel of split(group)) {
-      assert(
-        sel.trim().startsWith('html[data-chain="ecx"]'),
-        `unscoped selector: ${sel.trim()}`,
-      );
-    }
+  const rootAt = config.indexOf('":root"');
+  const ecxAt = config.indexOf('html[data-chain="ecx"]');
+  assert(rootAt > 0 && ecxAt > rootAt, "amber override follows fuchsia :root");
+  const root = config.slice(rootAt, ecxAt);
+  const amber = config.slice(ecxAt, ecxAt + 800);
+  assert(root.includes('"--color-primary-400": "#E879F9"'));
+  assert(root.includes('"--color-primary-500": "#D946EF"'));
+  const stops: Array<[string, string]> = [
+    ["50", "#FFFBEB"],
+    ["100", "#FEF3C7"],
+    ["200", "#FDE68A"],
+    ["300", "#FCD34D"],
+    ["400", "#FBBF24"],
+    ["500", "#F59E0B"],
+    ["600", "#D97706"],
+    ["700", "#B45309"],
+    ["800", "#92400E"],
+    ["900", "#78350F"],
+    ["950", "#451A03"],
+  ];
+  for (const [stop, hex] of stops) {
+    assert(
+      amber.includes(`"--color-primary-${stop}": "${hex}"`),
+      `missing ${stop} ${hex}`,
+    );
   }
+  let gone = false;
+  try {
+    await Deno.stat(new URL("../../static/estamps.css", import.meta.url));
+  } catch (err) {
+    gone = err instanceof Deno.errors.NotFound;
+    if (!gone) throw err;
+  }
+  assert(gone, "static/estamps.css is gone");
+  const app = await Deno.readTextFile(
+    new URL("../../routes/_app.tsx", import.meta.url),
+  );
+  assert(!app.includes("estamps.css"));
+  assert(!app.includes("chainStylesheet"));
 });
 
 /* ===== ECX: BRAND AND STAMP NUMBERS ===== */
@@ -177,27 +193,27 @@ Deno.test("estampNumber: counts from ECX_FIRST_STAMP, null before it and on Bitc
   assertEquals(brand.estampNumber(9, 10), null);
 });
 
-Deno.test("ecx: ECX-native stamps read eSTAMP #<n>, inherited keep their number", () => {
-  // native: eSTAMP #0 is stamp 1507458
-  assertEquals(brand.stampNumberPrefix(ESTAMP0, ESTAMP0), "eSTAMP #");
-  assertEquals(brand.formatStampNumber(ESTAMP0, ESTAMP0), "eSTAMP #0");
-  assertEquals(brand.formatStampNumber(ESTAMP0 + 1, ESTAMP0), "eSTAMP #1");
+Deno.test("ecx: ECX-native stamps read e<n>, inherited keep their number", () => {
+  // native: e0 is stamp 1507458
+  assertEquals(brand.stampNumberPrefix(ESTAMP0, ESTAMP0), "e");
+  assertEquals(brand.formatStampNumber(ESTAMP0, ESTAMP0), "e0");
+  assertEquals(brand.formatStampNumber(ESTAMP0 + 1, ESTAMP0), "e1");
   assertEquals(
     clientChain.stampPrefix(ESTAMP0, "Stamp", ECX_CHAIN),
-    "eSTAMP #",
+    "e",
   );
   assertEquals(
     clientChain.stampPrefix(String(ESTAMP0), "", ECX_CHAIN),
-    "eSTAMP #",
+    "e",
   );
   assertEquals(clientChain.stampNumberText(ESTAMP0 + 3, ECX_CHAIN), 3);
   assertEquals(clientChain.clientEstampNumber(ESTAMP0, ECX_CHAIN), 0);
   assertEquals(
     clientChain.stampPrefixClass(ESTAMP0, ECX_CHAIN),
-    "font-light estamps-num-prefix",
+    "font-light text-color-primary-400 mr-0.5",
   );
-  assertEquals(brand.stampTitle(ESTAMP0, "ecx", ESTAMP0), "eSTAMP #0");
-  assertEquals(brand.stampTitle(ESTAMP0 + 12, "ecx", ESTAMP0), "eSTAMP #12");
+  assertEquals(brand.stampTitle(ESTAMP0, "ecx", ESTAMP0), "eStamp #0");
+  assertEquals(brand.stampTitle(ESTAMP0 + 12, "ecx", ESTAMP0), "eStamp #12");
   // inherited, cursed and missing numbers: what Bitcoin shows
   for (const n of [ESTAMP0 - 1, 4242, 0, -5, null, undefined]) {
     assertEquals(brand.stampNumberPrefix(n, ESTAMP0), "#");
@@ -206,7 +222,7 @@ Deno.test("ecx: ECX-native stamps read eSTAMP #<n>, inherited keep their number"
     assertStrictEquals(clientChain.stampNumberText(n, ECX_CHAIN), n);
     assertEquals(clientChain.stampPrefixClass(n, ECX_CHAIN), "font-light");
   }
-  // An inherited stamp's title is not "eSTAMP #12": that is a native stamp.
+  // An inherited stamp's title keeps its stamp number.
   assertEquals(brand.stampTitle(12, "ecx", ESTAMP0), "Stamp #12");
   assertEquals(brand.stampTitle(12, "ecx"), "Stamp #12");
 });
@@ -251,17 +267,19 @@ async function renderWithStampNumbers(numbers: (i: number) => number) {
 Deno.test({
   ...opts,
   name:
-    "ecx: native stamps show eSTAMP #<n> in cards, tables and the detail view",
+    "ecx: native stamps show e<n> in cards, tables and the detail view",
   async fn() {
-    // eSTAMP #40 and up: no other number in the fixtures starts with 4x.
+    // e40 and up: no other number in the fixtures starts with 4x.
     const { ecx, btc } = await renderWithStampNumbers((i) => ESTAMP0 + 40 + i);
+    const showsE = (html: string) =>
+      />e<\/span>/.test(html) || />e\s*\d+/.test(html);
     for (const name of NUMBERED) {
-      assert(ecx[name].includes("eSTAMP #"), `${name} shows no eSTAMP #`);
-      assert(!btc[name].includes("eSTAMP"), `${name}: Bitcoin says eSTAMP`);
+      assert(showsE(ecx[name]), `${name} shows no e`);
+      assert(!showsE(btc[name]), `${name}: Bitcoin says e`);
       assert(!ecx[name].includes("ECX #"), `${name} still says ECX #`);
     }
     // The number shown is the eSTAMP number, not the stamp number.
-    assert(ecx.StampOverviewRow.includes("eSTAMP #</span>43<"));
+    assert(ecx.StampOverviewRow.includes(">e</span>43<"));
     assert(!ecx.StampOverviewRow.includes(`>${ESTAMP0 + 43}<`));
     assert(btc.StampOverviewRow.includes(`>#</span>${ESTAMP0 + 43}<`));
     // Links are untouched: they never use the eSTAMP number.
@@ -270,17 +288,16 @@ Deno.test({
     // The detail view shows the stamp number as secondary text.
     assert(ecx.StampInfo.includes(`>Stamp #${ESTAMP0 + 40}</h6>`));
     assert(!btc.StampInfo.includes(">Stamp #"));
-    // In cards the mark is a small label above the number, so long
-    // numbers are not cut off; tables keep it inline.
+    // In cards the mark is an amber "e" beside the number; tables keep it inline.
     for (const name of NUMBERED.filter((n) => n.startsWith("StampCard."))) {
       assert(
         ecx[name].includes(
-          '<span class="font-light estamps-num-prefix">eSTAMP #</span>',
+          '<span class="font-light text-color-primary-400 mr-0.5">e</span>',
         ),
-        `${name}: eSTAMP # is not the card label`,
+        `${name}: e is not the card label`,
       );
     }
-    assert(!ecx.StampOverviewRow.includes("estamps-num-prefix"));
+    assert(!ecx.StampOverviewRow.includes("text-color-primary-400 mr-0.5"));
   },
 });
 
@@ -295,8 +312,8 @@ Deno.test({
       )]
         .length;
     for (const name of NUMBERED) {
-      assert(!ecx[name].includes("eSTAMP #"), `${name}: eSTAMP # on inherited`);
-      assert(!ecx[name].includes("estamps-num-prefix"), name);
+      assert(!ecx[name].includes(">e</span>"), `${name}: e on inherited`);
+      assert(!ecx[name].includes("text-color-primary-400 mr-0.5"), name);
       assert(marks(btc[name]) > 0, `${name}: no # on Bitcoin, test is vacuous`);
       assertEquals(marks(ecx[name]), marks(btc[name]), name);
     }
@@ -346,13 +363,6 @@ Deno.test("ecx: view helpers default to ECX-native and keep other params", () =>
   );
   assert(view.isBlockFloor(FLOOR));
   assert(!view.isBlockFloor(973728) && !view.isBlockFloor("973728"));
-  const state = ecxViewState(url, "native");
-  assertEquals(state.filtered, true, "type=classic is a filter");
-  assertEquals(
-    ecxViewState(new URL("https://x/explorer?section=stamps&page=2"), "native")
-      .filtered,
-    false,
-  );
 });
 
 Deno.test({
@@ -385,7 +395,8 @@ Deno.test({
     assertEquals(feed.length, 2);
     for (const q of feed) {
       assert(q.query.includes("st.block_index >= ?"), q.query);
-      assert(q.query.includes("src20.block_index >= ?"), q.query);
+      // Token rows follow the deploy block, not this stamp floor.
+      assert(!q.query.includes("src20.block_index >= ?"), q.query);
     }
 
     await StampController.getStamps({
@@ -428,9 +439,16 @@ Deno.test({
   },
 });
 
-/** The view option marked as the current page. */
-const currentOption = (html: string) =>
-  html.match(/<a [^>]*aria-current="page"[^>]*>([^<]*)<\/a>/)?.[1];
+/** The history option selected in the pill selector. */
+const currentOption = (html: string) => {
+  const checked = html.match(
+    /<input[^>]*value="(native|inherited)"[^>]*\schecked|<input[^>]*\schecked[^>]*value="(native|inherited)"/,
+  );
+  const value = checked?.[1] ?? checked?.[2];
+  if (value === "native") return "ECX NATIVE";
+  if (value === "inherited") return "INHERITED";
+  return undefined;
+};
 
 const explorerData = (stamps: unknown[], ecxView: unknown) => ({
   stamps,
@@ -448,7 +466,7 @@ const explorerData = (stamps: unknown[], ecxView: unknown) => ({
 
 Deno.test({
   ...opts,
-  name: "ecx: an empty native explorer says so and offers inherited history",
+  name: "ecx: an empty native explorer keeps the history switch",
   fn() {
     const url = new URL("https://ecx.stampchain.io/explorer?section=stamps");
     const native = ecxViewState(url, "native");
@@ -458,18 +476,50 @@ Deno.test({
         h(ExplorerPage as any, { data: explorerData([], native), url }),
       );
       assert(empty.includes('aria-label="Stamp history"'));
-      assertEquals(currentOption(empty), "ECX-NATIVE");
-      assert(empty.includes("NO ECX-NATIVE STAMPS YET"));
-      assert(
-        empty.includes(
-          "ECX-native stamps start at block 973,728, the first ECX block. None have been indexed yet.",
-        ),
+      assert(empty.includes("ECX NATIVE"));
+      assert(empty.includes(">INHERITED<"));
+      assertEquals(currentOption(empty), "ECX NATIVE");
+      assert(empty.includes("NO STAMPS OR TOKENS TO DISPLAY"));
+      assert(!empty.includes("NO ECX-NATIVE"));
+      assert(!empty.includes("VIEW INHERITED HISTORY"));
+
+      const tipped = renderToString(
+        h(ExplorerPage as any, {
+          data: explorerData([], native),
+          url,
+          state: {
+            chainLabel: {
+              chain: "ecx",
+              label: "ECX",
+              height: 973_800,
+              blockHash: TIP.block_hash,
+            },
+          },
+        }),
       );
-      assert(
-        empty.includes(
-          'href="/explorer?section=stamps&amp;history=inherited" class="estamps-button">VIEW INHERITED HISTORY',
-        ),
+      assert(tipped.includes('aria-label="bitcoinBlock"'));
+      assert(!tipped.includes("INDEXED BLOCK"));
+      assert(!tipped.includes("UNAVAILABLE"));
+      assert(tipped.includes("973,800"));
+      assert(tipped.includes(`href="https://explorer.ecash.ninja/block/973800"`));
+      assert(!tipped.includes("FORK BLOCK"));
+      assert(!tipped.includes("TRANSACTIONS"));
+      const missing = renderToString(
+        h(ExplorerPage as any, {
+          data: explorerData([], native),
+          url,
+          state: {
+            chainLabel: {
+              chain: "ecx",
+              label: "ECX",
+              height: null,
+              blockHash: null,
+            },
+          },
+        }),
       );
+      assert(missing.includes(">N/A<"));
+      assert(!missing.includes("UNAVAILABLE"));
 
       const inherited = renderToString(
         h(ExplorerPage as any, {
@@ -477,9 +527,9 @@ Deno.test({
           url,
         }),
       );
-      assertEquals(currentOption(inherited), "INHERITED HISTORY");
+      assertEquals(currentOption(inherited), "INHERITED");
       assert(!inherited.includes("NO ECX-NATIVE STAMPS"));
-      assert(inherited.includes('href="/explorer?section=stamps"'));
+      assert(inherited.includes("ECX NATIVE"));
 
       const filtered = renderToString(
         h(ExplorerPage as any, {
@@ -490,7 +540,75 @@ Deno.test({
           url,
         }),
       );
-      assert(filtered.includes("NO ECX-NATIVE STAMPS MATCH"));
+      assert(filtered.includes("NO STAMPS OR TOKENS TO DISPLAY"));
+      assert(!filtered.includes("NO ECX-NATIVE STAMPS MATCH"));
+    } finally {
+      clientChain.setClientChain(null);
+    }
+  },
+});
+
+const ecxLabel = (height: number | null) => ({
+  chain: "ecx" as const,
+  label: "ECX",
+  height,
+  blockHash: height == null ? null : TIP.block_hash,
+});
+
+Deno.test({
+  ...opts,
+  name: "explorer pill: ECX uses the indexer label, Bitcoin uses the tip",
+  async fn() {
+    clientChain.setClientChain(ECX_CHAIN);
+    try {
+      let reads = 0;
+      const readBitcoinTip = () => {
+        reads += 1;
+        return Promise.resolve(900_000);
+      };
+      const labelled = {
+        chainLabel: ecxLabel(973_800),
+      };
+      const ecx = await resolveExplorerIndexedBlock(labelled, {
+        chain: "ecx",
+        readBitcoinTip,
+      });
+      assertEquals(reads, 0);
+      assertEquals(ecx, {
+        height: 973_800,
+        href: "https://explorer.ecash.ninja/block/973800",
+      });
+      const missing = await resolveExplorerIndexedBlock(
+        { chainLabel: ecxLabel(null) },
+        { chain: "ecx", readBitcoinTip },
+      );
+      assertEquals(reads, 0);
+      assertEquals(missing, { height: null, href: null });
+
+      const bitcoin = await resolveExplorerIndexedBlock(labelled, {
+        chain: "bitcoin",
+        readBitcoinTip,
+      });
+      assertEquals(reads, 1);
+      assertEquals(bitcoin, {
+        height: 900_000,
+        href: "https://mempool.space/block/900000",
+      });
+
+      const failed = await resolveExplorerIndexedBlock(labelled, {
+        chain: "bitcoin",
+        readBitcoinTip: () => Promise.reject(new Error("down")),
+      });
+      assertEquals(failed, { height: null, href: null });
+
+      const started = Date.now();
+      const late = await resolveExplorerIndexedBlock(undefined, {
+        chain: "bitcoin",
+        budgetMs: 30,
+        readBitcoinTip: () => new Promise<number | null>(() => {}),
+      });
+      assertEquals(late, { height: null, href: null });
+      assert(Date.now() - started < 500);
     } finally {
       clientChain.setClientChain(null);
     }
@@ -499,7 +617,47 @@ Deno.test({
 
 Deno.test({
   ...opts,
-  name: "ecx: home shows eSTAMPS by Stampchain, and an honest empty gallery",
+  name: "bitcoin: explorer pill shows the passed confirmed block",
+  fn() {
+    const url = new URL("https://stampchain.io/explorer");
+    clientChain.setClientChain(ECX_CHAIN);
+    try {
+      const html = renderToString(
+        h(ExplorerPage as any, {
+          data: {
+            stamps: [stamp],
+            page: 1,
+            totalPages: 1,
+            total: 1,
+            sortBy: "DESC",
+            selectedTab: "all",
+            filterBy: [],
+            src20DataCard: { data: [], total: 0, page: 1, totalPages: 1 },
+            section: "all",
+            cardView: "cardVertical",
+            indexedBlock: {
+              height: 900_000,
+              href: "https://mempool.space/block/900000",
+            },
+          },
+          url,
+          state: { chainLabel: ecxLabel(973_800) },
+        }),
+      );
+      assert(html.includes('aria-label="bitcoinBlock"'));
+      assert(html.includes("900,000"));
+      assert(html.includes('href="https://mempool.space/block/900000"'));
+      assert(!html.includes("explorer.ecash.ninja"));
+      assert(!html.includes("973,800"));
+    } finally {
+      clientChain.setClientChain(null);
+    }
+  },
+});
+
+Deno.test({
+  ...opts,
+  name: "ecx: home shows eSTAMPS by Stampchain",
   fn() {
     const url = new URL("https://ecx.stampchain.io/");
     clientChain.setClientChain(ECX_CHAIN);
@@ -507,15 +665,23 @@ Deno.test({
       const empty = normalize(renderToString(
         h(Home as any, { data: { ecxView: ecxViewState(url, "native") }, url }),
       ));
-      assert(empty.includes('<span class="estamps-hero__e">e</span>STAMPS'));
-      assert(
-        empty.includes('<span class="estamps-hero__by">by Stampchain</span>'),
-      );
+      assert(empty.includes(">e</span>STAMPS"));
+      assert(empty.includes("by Stampchain"));
+      assert(empty.includes("from-color-neutral-950/95"));
+      assert(!empty.includes("estamps-hero"));
       assert(empty.includes("ECX-native stamps start at block 973,728."));
       assert(!empty.includes("BECAUSE SATS DON'T EXIST"));
-      assert(empty.includes("NO ECX-NATIVE STAMPS YET"));
-      assert(empty.includes('href="/?history=inherited"'));
-      assert(!empty.includes("LATEST CREATIONS"));
+      assert(empty.includes("NO STAMP CREATIONS AVAILABLE"));
+      assert(empty.includes("LATEST CREATIONS"));
+      assert(!empty.includes("NO ECX-NATIVE"));
+      assert(empty.includes('aria-label="Stamp history"'));
+      assert(empty.includes("INHERITED"));
+      assert(!empty.includes("GET STAMPING"));
+      assert(!empty.includes("LISTINGS"));
+      assert(!empty.includes("RECENT SALES"));
+      assert(!empty.includes("SRC-20 TOKENS"));
+      assert(!empty.includes('href="/marketplace"'));
+      assert(!empty.includes('href="/faq"'));
 
       const inherited = normalize(renderToString(
         h(Home as any, {
@@ -528,7 +694,10 @@ Deno.test({
       ));
       assert(!inherited.includes("NO ECX-NATIVE STAMPS"));
       assert(inherited.includes("LATEST CREATIONS"));
-      assertEquals(currentOption(inherited), "INHERITED HISTORY");
+      assert(!inherited.includes("GET STAMPING"));
+      assert(!inherited.includes("LISTINGS"));
+      assert(!inherited.includes('href="/marketplace"'));
+      assertEquals(currentOption(inherited), "INHERITED");
       assert(!/ECX Stamps/.test(empty + inherited));
       // "Bitcoin Stamps" only as Stampchain's protocol history.
       assert(
@@ -541,45 +710,6 @@ Deno.test({
       clientChain.setClientChain(null);
     }
   },
-});
-
-/* ===== ECX: CHAIN BANNER ===== */
-Deno.test("ecx: banner separates indexed block, fork block and readiness", () => {
-  const banner = (props: Record<string, unknown>) =>
-    renderToString(
-      h(ChainBanner, {
-        label: "ECX",
-        height: 973_800,
-        blockHash: TIP.block_hash,
-        chain: ECX_CHAIN,
-        forkBlock: FORK,
-        ...props,
-      } as any),
-    );
-  const live = banner({ transactionsOpen: false });
-  assert(live.includes('INDEXED BLOCK <span class="font-mono">973,800</span>'));
-  assert(live.includes('FORK BLOCK <span class="font-mono">973,728</span>'));
-  assert(live.includes("TRANSACTIONS NOT OPEN YET"));
-  assert(live.includes('data-chain-status="indexing"'));
-  assert(!live.includes("BEFORE FORK BLOCK"));
-  assert(banner({ transactionsOpen: true }).includes(">TRANSACTIONS OPEN<"));
-  assert(!banner({}).includes("TRANSACTIONS"), "unknown readiness is omitted");
-
-  const down = banner({ height: null, blockHash: null });
-  assert(down.includes("INDEXED BLOCK UNAVAILABLE"));
-  assert(down.includes('data-chain-status="unavailable"'));
-  assert(down.includes("FORK BLOCK"), "the fork block is not a tip claim");
-  assert(!down.includes("data-chain-height"));
-  assert(!/INDEXED BLOCK <span/.test(down));
-
-  const early = banner({ height: 973_000 });
-  assert(early.includes("BEFORE FORK BLOCK"));
-  assert(early.includes('data-chain-status="before-fork"'));
-
-  assertEquals(indexStatus(null, FORK), "unavailable");
-  assertEquals(indexStatus(FORK - 1, FORK), "before-fork");
-  assertEquals(indexStatus(FORK, FORK), "indexing");
-  assertEquals(indexStatus(FORK, undefined), null);
 });
 
 /* ===== ECX: UPDATE ANNOUNCEMENT ===== */
@@ -600,4 +730,71 @@ Deno.test("ecx: update announcement omits value ranking and names neither Bitcoi
     notificationUpdateMessage("bitcoin"),
     NOTIFICATION_UPDATE_MESSAGE,
   );
+});
+
+/** hrefs in `html` whose path ECX gates. Query and hash are ignored. */
+function gatedHrefs(html: string): string[] {
+  const found: string[] = [];
+  for (const match of html.matchAll(/href="([^"]*)"/g)) {
+    const href = match[1] ?? "";
+    const path = href.split(/[?#]/)[0] ?? href;
+    if (path.startsWith("/") && isEcxGatedPath(path)) found.push(href);
+  }
+  return found;
+}
+
+Deno.test({
+  ...opts,
+  name: "ecx: header, footer, about and create drop the omitted pages",
+  fn() {
+    clientChain.setClientChain(ECX_CHAIN);
+    try {
+      const header = renderToString(h(Header, { chain: ECX_CHAIN }));
+      const footer = renderToString(h(Footer, {}));
+      const about = renderToString(h(AboutPage, {} as never));
+      const create = renderToString(
+        h(CreateStampHeader, { active: "classic" }),
+      );
+      assertEquals(gatedHrefs(header + footer + about + create), []);
+      assert(header.includes('href="/create/classic"'));
+      assert(header.includes('href="/leaderboard"'));
+      assert(header.includes('href="/explorer"'));
+      assert(!header.includes('href="/marketplace"'));
+      assert(!header.includes('href="/collection"'));
+      assert(!header.includes('href="/src20"'));
+      assert(!header.includes("/create/posh"));
+      assert(!header.includes("/create/recursive"));
+      assert(!header.includes('aria-label="Search"'));
+      assert(!header.includes("BITNAME"));
+      assert(!header.includes(">POSH<"));
+      assert(!header.includes(">RECURSIVE<"));
+      assert(!footer.includes("RESOURCES"));
+      assert(!footer.includes('href="/media"'));
+      assert(!footer.includes('href="/howto"'));
+      assert(!footer.includes('href="/faq"'));
+      assert(!footer.includes('href="/about#donate"'));
+      assert(!footer.includes(PRESS_KIT_URL));
+      assert(!footer.includes(DOCS_URL));
+      assert(footer.includes('href="/about"'));
+      assert(footer.includes('href="/about#contact"'));
+      assert(footer.includes('href="/termsofservice"'));
+      assert(about.includes(">CONTACT<"));
+      assert(!about.includes("bc1qe5sz3mt4a3e57n8e39pprval4qe0xdrkzew203"));
+      assert(create.includes(">STAMP<"));
+      assert(!create.includes(">CLASSIC<"));
+      assert(!create.includes(">POSH<"));
+      assert(!create.includes(">RECURSIVE<"));
+    } finally {
+      clientChain.setClientChain(null);
+    }
+  },
+});
+
+Deno.test("bitcoin: create selector still offers classic, posh and recursive", () => {
+  clientChain.setClientChain(null);
+  const html = renderToString(h(CreateStampHeader, { active: "classic" }));
+  assert(html.includes(">CLASSIC<"));
+  assert(html.includes(">POSH<"));
+  assert(html.includes(">RECURSIVE<"));
+  assert(!html.includes(">STAMP<"));
 });

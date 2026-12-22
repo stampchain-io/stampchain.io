@@ -8,22 +8,29 @@ export default {
   ],
 
   theme: {
+    // Override, not extend: drops Tailwind's sm/md/lg/xl/2xl screens.
+    // 480px and 640px stay arbitrary (min-[480px]: / min-[640px]:).
+    // 360px is JS-only (BREAKPOINTS.mobileXs), not a screen.
+    screens: {
+      "mobile-sm": "420px",
+      "mobile-md": "520px",
+      "mobile-lg": "580px",
+      "tablet-sm": "768px",
+      "tablet-md": "880px",
+      "tablet-lg": "940px",
+      "desktop-sm": "1024px",
+      "desktop-md": "1080px",
+      "desktop-lg": "1280px",
+      "desktop-xl": "1440px",
+    },
     extend: {
-      screens: {
-        "mobileSm": "360px", // Custom
-        // "mobile-568": " // UNUSED - USE mobileSm
-        "mobileMd": "568px", // Custom
-        "mobileLg": "768px", // Custom
-        "tablet": "1024px", // Same as Tailwind's 'lg' (1024px)
-        "desktop": "1440px", // Same as Tailwind's 'xl' (1440px)
-      },
       fontFamily: {
         sans: ['"Montserrat"', "sans-serif"],
         montserrat: ['"Montserrat"', "sans-serif"],
         "courier-prime": ['"Courier Prime"', "sans-serif"],
       },
-      colors: { // color hue defs are calculated using HSL values - decreasing lightness by 8% for each step (grey hues are estimations)
-        color: { // colors are also defined as CSS variables further down in the file - PieChart and ChartWidget use hardcoded color values
+      colors: {
+        color: { // hexes are duplicated as CSS variables further down. primary utilities read those variables so ECX can override them.
           neutral: {
             0: "#FFFFFF",
             50: "#FAFAFA",
@@ -39,18 +46,18 @@ export default {
             950: "#0A0A0A",
             1000: "#000000",
           },
-          primary: { // Fuchsia
-            50: "#FDF4FF",
-            100: "#FAE8FF",
-            200: "#F5D0FE",
-            300: "#F0ABFC",
-            400: "#E879F9",
-            500: "#D946EF",
-            600: "#C026D3",
-            700: "#A21CAF",
-            800: "#86198F",
-            900: "#701A75",
-            950: "#4A044E",
+          primary: { // Fuchsia via --color-primary-*. ECX overrides them.
+            50: "var(--color-primary-50)",
+            100: "var(--color-primary-100)",
+            200: "var(--color-primary-200)",
+            300: "var(--color-primary-300)",
+            400: "var(--color-primary-400)",
+            500: "var(--color-primary-500)",
+            600: "var(--color-primary-600)",
+            700: "var(--color-primary-700)",
+            800: "var(--color-primary-800)",
+            900: "var(--color-primary-900)",
+            950: "var(--color-primary-950)",
           },
           secondary: { // Orange
             50: "#FFF7ED",
@@ -66,21 +73,7 @@ export default {
             950: "#431407",
           },
           hover: {
-            DEFAULT: "#E879F9", /* primary-400 */
-          },
-          purple: {
-            dark: "#A21CAF", /* "#43005c", 700 */
-            semidark: "#C026D3", /* "#610085", 600 */
-            DEFAULT: "#D946EF", /* "#7f00ad", 500 */
-            semilight: "#E879F9", /* "#9d00d6", 400 */
-            light: "#F0ABFC", /* "#BB00FF", 300*/
-          },
-          grey: {
-            dark: "#404040", /* "#585552", */
-            semidark: "#525252", /* "#817e78", */
-            DEFAULT: "#737373", /* "#a8a39d", */
-            semilight: "#A3A3A3", /* "#d1cbc3", */
-            light: "#D4D4D4", /* "#f9f2e9", */
+            DEFAULT: "var(--color-primary-400)",
           },
           red: {
             50: "#FEF2F2",
@@ -94,11 +87,6 @@ export default {
             800: "#991B1B",
             900: "#7F1D1D",
             950: "#450A0A",
-            dark: "#5c0000",
-            semidark: "#850000",
-            DEFAULT: "#ad0000",
-            semilight: "#d60000",
-            light: "#ff0000",
           },
           green: {
             50: "#F0FDF4",
@@ -112,11 +100,6 @@ export default {
             800: "#166534",
             900: "#14532D",
             950: "#052E16",
-            dark: "#005c00",
-            semidark: "#008500",
-            DEFAULT: "#00ad00",
-            semilight: "#00d600",
-            light: "#00ff00",
           },
           orange: {
             50: "#FFF7ED",
@@ -130,11 +113,6 @@ export default {
             800: "#9A3412",
             900: "#7C2D12",
             950: "#431407",
-            dark: "#5c2b00",
-            semidark: "#853e00",
-            DEFAULT: "#ad5100",
-            semilight: "#d66400",
-            light: "#ff7700",
           },
           background: {
             DEFAULT: "#0A0A0A", /* neutral-950 */
@@ -203,6 +181,7 @@ export default {
         "9.5": "38px",
         "17": "68px",
         "18": "72px",
+        "30": "120px",
 
         // PAGE SHELL - horizontal gutter and vertical padding from screen edges to header, footer and horisontal gutter for body containers
         "shell-mobile": "12px", // updated breakpoint naming convention
@@ -257,20 +236,6 @@ export default {
         /* ===== CSS VARIABLES ===== */
         /* Duplicates of the color scheme defined above, but in CSS variables format */
         ":root": {
-          /* Purple: refactor and delete. */
-          // Purple color palette
-          "--color-purple-dark": "#A21CAF", // was #43005c
-          "--color-purple-semidark": "#C026D3", // was #610085
-          "--color-purple": "#D946EF", // was #7f00ad
-          "--color-purple-semilight": "#E879F9", // was #9d00d6
-          "--color-purple-light": "#F0ABFC", // was #BB00FF
-          /* Grey: Refactor and delete. */
-          // Grey color palette
-          "--color-grey-dark": "#404040", // was #585552
-          "--color-grey-semidark": "#525252", // was #817e78
-          "--color-grey": "#737373", // was #a8a39d
-          "--color-grey-semilight": "#A3A3A3", // was #d1cbc3
-          "--color-grey-light": "#D4D4D4", // was #f9f2e9
           // Red color palette
           "--color-red-50": "#FEF2F2",
           "--color-red-100": "#FEE2E2",
@@ -283,11 +248,6 @@ export default {
           "--color-red-800": "#991B1B",
           "--color-red-900": "#7F1D1D",
           "--color-red-950": "#450A0A",
-          "--color-red-dark": "#5c0000",
-          "--color-red-semidark": "#850000",
-          "--color-red": "#ad0000",
-          "--color-red-semilight": "#d60000",
-          "--color-red-light": "#ff0000",
           // Green color palette
           "--color-green-50": "#F0FDF4",
           "--color-green-100": "#DCFCE7",
@@ -300,11 +260,6 @@ export default {
           "--color-green-800": "#166534",
           "--color-green-900": "#14532D",
           "--color-green-950": "#052E16",
-          "--color-green-dark": "#005c00",
-          "--color-green-semidark": "#008500",
-          "--color-green": "#00ad00",
-          "--color-green-semilight": "#00d600",
-          "--color-green-light": "#00ff00",
           // Orange color palette
           "--color-orange-50": "#FFF7ED",
           "--color-orange-100": "#FFEDD5",
@@ -317,11 +272,6 @@ export default {
           "--color-orange-800": "#9A3412",
           "--color-orange-900": "#7C2D12",
           "--color-orange-950": "#431407",
-          "--color-orange-dark": "#5c2b00",
-          "--color-orange-semidark": "#853e00",
-          "--color-orange": "#ad5100",
-          "--color-orange-semilight": "#d66400",
-          "--color-orange-light": "#ff7700",
 
           // Neutral color palette
           "--color-neutral-0": "#FFFFFF",
@@ -365,6 +315,23 @@ export default {
           // Conic gradient
           "--conic-pattern":
             "repeating-conic-gradient(rgba(128, 128, 128, 0.2) 0% 25%, rgba(128, 128, 128, 0.1) 25% 50%)",
+        },
+
+        /* Amber 50-950. Overrides the fuchsia --color-primary-* on :root
+           when html has data-chain="ecx" (CHAIN=ecx). The selector has no
+           class, so Tailwind always emits it. Bitcoin pages never match. */
+        'html[data-chain="ecx"]': {
+          "--color-primary-50": "#FFFBEB",
+          "--color-primary-100": "#FEF3C7",
+          "--color-primary-200": "#FDE68A",
+          "--color-primary-300": "#FCD34D",
+          "--color-primary-400": "#FBBF24",
+          "--color-primary-500": "#F59E0B",
+          "--color-primary-600": "#D97706",
+          "--color-primary-700": "#B45309",
+          "--color-primary-800": "#92400E",
+          "--color-primary-900": "#78350F",
+          "--color-primary-950": "#451A03",
         },
 
         /* Focus visible styles */

@@ -10,6 +10,44 @@ interface Holder {
   percentage: number;
 }
 
+interface Rgb {
+  r: number;
+  g: number;
+  b: number;
+}
+
+/* Fuchsia primary-500 / 400 / 300. Used when the CSS variables are absent */
+/* (server render) or not #rrggbb. ECX overrides those variables to amber.  */
+const FUCHSIA_STOPS: Rgb[] = [
+  { r: 0xd9, g: 0x46, b: 0xef },
+  { r: 0xe8, g: 0x79, b: 0xf9 },
+  { r: 0xf0, g: 0xab, b: 0xfc },
+];
+
+function hexToRgb(hex: string): Rgb | null {
+  const match = /^#([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex.trim());
+  if (!match) return null;
+  return {
+    r: parseInt(match[1], 16),
+    g: parseInt(match[2], 16),
+    b: parseInt(match[3], 16),
+  };
+}
+
+function primaryStops(): Rgb[] {
+  if (typeof document === "undefined") return FUCHSIA_STOPS;
+  const style = getComputedStyle(document.documentElement);
+  const stops: Rgb[] = [];
+  for (const step of ["500", "400", "300"]) {
+    const stop = hexToRgb(
+      style.getPropertyValue(`--color-primary-${step}`),
+    );
+    if (!stop) return FUCHSIA_STOPS;
+    stops.push(stop);
+  }
+  return stops;
+}
+
 /* ===== COMPONENT ===== */
 export const HoldersPieChart = ({ holders: rawHolders }: PieChartProps) => {
   // Transform HolderRow[] to Holder[]
@@ -25,12 +63,7 @@ export const HoldersPieChart = ({ holders: rawHolders }: PieChartProps) => {
 
   /* ===== HELPER FUNCTIONS ===== */
   const generateColors = (count: number) => {
-    // Primary fuchsia stops from tailwind.config.ts: primary.500 (#D946EF), primary.400 (#E879F9), primary.300 (#F0ABFC)
-    const palette = [
-      { r: 0xd9, g: 0x46, b: 0xef },
-      { r: 0xe8, g: 0x79, b: 0xf9 },
-      { r: 0xf0, g: 0xab, b: 0xfc },
-    ];
+    const palette = primaryStops();
 
     return Array(count).fill(0).map((_, index) => {
       const factor = count === 1 ? 0 : index / (count - 1);
@@ -117,7 +150,7 @@ export const HoldersPieChart = ({ holders: rawHolders }: PieChartProps) => {
 
     /* ===== RENDER ===== */
     return (
-      <div class="flex items-center justify-center w-[290px] h-[290px] tablet:pt-1">
+      <div class="flex items-center justify-center w-[290px] h-[290px] desktop-sm:pt-1">
         <Chart {...DoughnutConfig} />
       </div>
     );

@@ -29,10 +29,11 @@ export const PaginationButtonsSSRSafe = ({
   ${container2} ${container2Hover}
   !rounded-full !backdrop-blur-md`;
   const navArrow = `${navBase} group
-  w-10 h-10 tablet:w-9 tablet:h-9`;
+  w-10 h-10 desktop-sm:w-9 desktop-sm:h-9`;
   const navContent = `${navBase} group
-  h-10 px-[16px] tablet:h-9 tablet:px-[14px]
-  font-light text-sm text-color-grey-semidark hover:text-color-grey leading-[16.5px]`;
+  h-10 px-[16px] desktop-sm:h-9 desktop-sm:px-[14px]
+  font-light text-sm text-color-neutral-400 hover:text-color-hover
+  leading-[16.5px]`;
 
   const handlePageChange = (newPage: number) => {
     if (onPageChange) {
@@ -55,7 +56,7 @@ export const PaginationButtonsSSRSafe = ({
     const baseClass = iconName ? navArrow : navContent;
     const buttonClass = isCurrentPage
       ? `${baseClass} !bg-color-border/15 !border-color-border
-       !text-color-grey hover:!text-color-grey font-medium
+       !text-color-primary-400 font-medium
        hover:!bg-color-border/15 hover:!border-color-border`
       : `${baseClass}`;
 
@@ -74,7 +75,7 @@ export const PaginationButtonsSSRSafe = ({
               weight="bold"
               size="md"
               color="custom"
-              className="stroke-color-grey-semidark group-hover:stroke-color-grey"
+              className="stroke-color-neutral-400 group-hover:stroke-color-hover"
             />
           )
           : <span>{pageNum}</span>}

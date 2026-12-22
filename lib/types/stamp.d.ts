@@ -782,11 +782,11 @@ export interface StampFilters {
  * Display count breakpoints for responsive design
  */
 export interface DisplayCountBreakpoints {
-  "mobileSm": number; // 360px+
-  "mobileMd"?: number; // 568
-  "mobileLg": number; // 768px+
-  "tablet": number; // 1024px+
-  "desktop": number; // 1440px+
+  "mobileXs": number; // 360px+
+  "mobileLg"?: number; // 580px+
+  "tabletSm": number; // 768px+
+  "desktopSm": number; // 1024px+
+  "desktopXl": number; // 1440px+
 }
 
 /**
@@ -2336,6 +2336,8 @@ export interface StampGalleryHomeProps {
   collectionData?: CollectionRow[];
   recentSalesData?: Array<any>;
   newListingsData?: Array<any>;
+  /** ECX home: skip listings and recent sales (they link to /marketplace). */
+  hideMarketSections?: boolean;
 }
 
 /**

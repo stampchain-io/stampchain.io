@@ -74,6 +74,16 @@ export class SRC20Repository {
   }
 
   /**
+   * Operations whose tick was deployed at or after `from`. SRC20Valid has
+   * one valid DEPLOY per tick, so this keeps that token's deploy, mint and
+   * transfer rows and drops ticks deployed earlier.
+   */
+  private static deployedFromClause(): string {
+    return `src20.tick IN (SELECT deploy.tick FROM ${SRC20_TABLE} deploy ` +
+      `WHERE deploy.op = 'DEPLOY' AND deploy.block_index >= ?)`;
+  }
+
+  /**
    * Builds a minimal, ordering-only SELECT fragment (tx_hash, block_index,
    * tx_index, kind) over SRC20Valid for the unified explorer feed. Used by
    * `ExplorerFeedRepository` as one branch of a `UNION ALL` with the
@@ -89,8 +99,18 @@ export class SRC20Repository {
     amtMax?: number | string | undefined;
     /** Only operations in this block or later (ECX-native view). */
     blockFloor?: { from: number } | undefined;
+    /** Only ticks deployed in this block or later (ECX explorer tokens). */
+    tokenDeployFrom?: number | undefined;
   }): { subquery: string; params: (string | number)[] } {
-    const { op, tick, stampMin, stampMax, amtMax, blockFloor } = options;
+    const {
+      op,
+      tick,
+      stampMin,
+      stampMax,
+      amtMax,
+      blockFloor,
+      tokenDeployFrom,
+    } = options;
     const whereConditions: string[] = [];
     const queryParams: (string | number)[] = [];
     let needsStampJoin = false;
@@ -139,6 +159,11 @@ export class SRC20Repository {
       queryParams.push(blockFloor.from);
     }
 
+    if (tokenDeployFrom != null) {
+      whereConditions.push(this.deployedFromClause());
+      queryParams.push(tokenDeployFrom);
+    }
+
     const joinClause = needsStampJoin
       ? `LEFT JOIN ${STAMP_TABLE} st ON st.tx_hash = src20.tx_hash`
       : "";
@@ -172,6 +197,7 @@ export class SRC20Repository {
       stampMax,
       amtMax,
       blockFrom,
+      deployBlockFrom,
     } = params;
 
     const queryParams = [];
@@ -208,6 +234,11 @@ export class SRC20Repository {
     if (blockFrom != null) {
       whereConditions.push(`src20.block_index >= ?`);
       queryParams.push(blockFrom);
+    }
+
+    if (deployBlockFrom != null) {
+      whereConditions.push(this.deployedFromClause());
+      queryParams.push(deployBlockFrom);
     }
 
     if (address !== null) {
@@ -302,6 +333,7 @@ export class SRC20Repository {
       stampMax,
       amtMax,
       blockFrom,
+      deployBlockFrom,
     } = params;
 
     const queryParams = [];
@@ -315,6 +347,11 @@ export class SRC20Repository {
     if (blockFrom != null) {
       whereClauses.push(`src20.block_index >= ?`);
       queryParams.push(blockFrom);
+    }
+
+    if (deployBlockFrom != null) {
+      whereClauses.push(this.deployedFromClause());
+      queryParams.push(deployBlockFrom);
     }
 
     if (tick != null) {

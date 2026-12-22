@@ -136,8 +136,8 @@ export const RangeSlider = ({
   return (
     <div class={`w-full ${className ?? ""}`}>
       {formatValue && (
-        <div class="flex w-full justify-center pb-1.5 tablet:pb-1">
-          <div class="flex items-center text-sm tablet:text-xs font-regular">
+        <div class="flex w-full justify-center pb-1.5 desktop-sm:pb-1">
+          <div class="flex items-center text-sm desktop-sm:text-xs font-regular">
             <div class="text-center text-color-red-800 select-none">
               {displayValue}
             </div>

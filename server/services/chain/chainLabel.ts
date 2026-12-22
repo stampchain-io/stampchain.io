@@ -1,9 +1,9 @@
 /**
  * Chain label for pages and API responses.
  *
- * Under CHAIN=ecx every page header and every /api response says which chain
- * the data comes from, at what indexed height and block hash. Under Bitcoin
- * nothing here runs: callers check `getChainId()` first, or call
+ * Under CHAIN=ecx the explorer title pill and every /api response say which
+ * chain the data comes from, at what indexed height and block hash. Under
+ * Bitcoin nothing here runs: callers check `getChainId()` first, or call
  * `withChainHeaders`, which returns its input untouched.
  */
 import { BlockRepository } from "$server/database/blockRepository.ts";

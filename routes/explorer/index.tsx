@@ -19,6 +19,7 @@ import {
   DATA_PLACEHOLDER_PROD_EXPLORER_OVERVIEW_PAGE,
 } from "$lib/utils/dataPlaceholderProd.ts";
 import { ErrorHandlingUtils } from "$lib/utils/errorHandling.ts";
+import { getCurrentBlock, MAX_RETRIES } from "$lib/utils/mempool.ts";
 import { StampController } from "$server/controller/stampController.ts";
 import { ExplorerFeedRepository } from "$server/database/explorerFeedRepository.ts";
 import { CollectionService } from "$server/services/core/collectionService.ts";
@@ -27,13 +28,27 @@ import type { StampPageProps } from "$types/api.d.ts";
 import type { StampRow } from "$types/stamp.d.ts";
 import type { SRC20Row } from "$types/src20.d.ts";
 import {
-  EcxNativeEmpty,
-  EcxStampViewToggle,
   type EcxViewState,
   ecxViewState,
 } from "$components/layout/EcxStampView.tsx";
-import { ecxBlockFloor, getEcxStampView } from "$lib/utils/chain/ecxView.ts";
-import { getChainId } from "$server/services/chain/chainProfile.ts";
+import {
+  blockExplorerUrl,
+  getClientChain,
+} from "$lib/utils/chain/clientChain.ts";
+import {
+  ECX_FORK_BLOCK,
+  ecxBlockFloor,
+  getEcxStampView,
+} from "$lib/utils/chain/ecxView.ts";
+import {
+  type ChainLabel,
+  getClientChainInfo,
+  TIP_BUDGET_MS,
+} from "$server/services/chain/chainLabel.ts";
+import {
+  type ChainId,
+  getChainId,
+} from "$server/services/chain/chainProfile.ts";
 
 /* ===== CONSTANTS ===== */
 const MAX_PAGE_SIZE = 120;
@@ -109,22 +124,34 @@ export const handler: Handlers = {
       | "stamps"
       | "tokens";
 
-    /* ECX only: stamp and token lists default to ECX-native rows (block
-      973728 and later); ?history=inherited shows everything. On Bitcoin both
-      stay undefined, so queries and render data are unchanged. */
+    /* ECX only: stamp lists default to ECX-native rows (block 973728 and
+      later); ?history=inherited shows every stamp. Token rows are always
+      ticks deployed on ECX, and the tokens section ignores that switch.
+      On Bitcoin both stay undefined, so queries and render data are
+      unchanged. */
+    const tokenSection = section === "tokens";
     const ecxView = getChainId() === "ecx"
       ? ecxViewState(
         url,
-        getEcxStampView(url),
-        section === "tokens" ? "tokens" : "stamps",
+        tokenSection ? "native" : getEcxStampView(url),
       )
       : undefined;
-    const floorFrom = ecxView ? ecxBlockFloor(ecxView.view) : undefined;
+    const floorFrom = ecxView && !tokenSection
+      ? ecxBlockFloor(ecxView.view)
+      : undefined;
     const blockFloor = floorFrom !== undefined
       ? { from: floorFrom }
       : undefined;
-    const withEcxView = <T extends Record<string, unknown>>(data: T) =>
-      ecxView ? { ...data, ecxView } : data;
+    const tokenDeployFrom = getChainId() === "ecx" && section !== "stamps"
+      ? ECX_FORK_BLOCK
+      : undefined;
+    const indexedBlock = await resolveExplorerIndexedBlock(
+      ctx.state as { chainLabel?: ChainLabel | null },
+    );
+    const withEcxView = <T extends Record<string, unknown>>(data: T) => ({
+      ...(ecxView ? { ...data, ecxView } : data),
+      indexedBlock,
+    });
 
     // Read card view mode — "sales" is handled separately via recentSales
     const viewParam = url.searchParams.get("view");
@@ -413,6 +440,7 @@ export const handler: Handlers = {
               stampMax,
               amtMax,
               ...(blockFloor && { blockFloor }),
+              ...(tokenDeployFrom != null && { tokenDeployFrom }),
             }),
             15000,
             "DB timeout after 15000ms",
@@ -535,7 +563,8 @@ export const handler: Handlers = {
               ...(stampMax != null && { stampMax }),
               ...(stampMin != null && { stampMin }),
               ...(amtMax && { amtMax }),
-              ...(blockFloor && { blockFrom: blockFloor.from }),
+              ...(tokenDeployFrom != null &&
+                { deployBlockFrom: tokenDeployFrom }),
             }).then(extractSrc20Rows),
             15000,
             "DB timeout after 15000ms",
@@ -607,7 +636,77 @@ export const handler: Handlers = {
 };
 
 /* ===== PAGE COMPONENT ===== */
-export function ExplorerPage(props: StampPageProps) {
+export type IndexedBlock = {
+  height: number | null;
+  href: string | null;
+};
+
+/** Confirmed height for the explorer title pill.
+ * ECX reads the indexer tip on `chainLabel`. Bitcoin reads the mempool tip
+ * and never that label. A timeout or a failed lookup is a null height.
+ */
+export async function resolveExplorerIndexedBlock(
+  state: { chainLabel?: ChainLabel | null } | undefined,
+  options?: {
+    chain?: ChainId;
+    readBitcoinTip?: () => Promise<number | null>;
+    budgetMs?: number;
+  },
+): Promise<IndexedBlock> {
+  if ((options?.chain ?? getChainId()) === "ecx") {
+    return indexedBlockFrom(state) ?? { height: null, href: null };
+  }
+  const height = await bitcoinConfirmedHeight(
+    options?.readBitcoinTip ?? (() => getCurrentBlock(MAX_RETRIES)),
+    options?.budgetMs ?? TIP_BUDGET_MS,
+  );
+  return {
+    height,
+    href: height != null ? blockExplorerUrl(height, null) : null,
+  };
+}
+
+/** Mempool tip, or null when the lookup misses the short deadline. */
+async function bitcoinConfirmedHeight(
+  read: () => Promise<number | null>,
+  budgetMs: number,
+): Promise<number | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<null>((resolve) => {
+    timer = setTimeout(() => resolve(null), budgetMs);
+  });
+  try {
+    const height = await Promise.race([read(), late]);
+    return typeof height === "number" && Number.isFinite(height)
+      ? height
+      : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** ECX state fallback when the handler did not attach an indexed block. */
+function indexedBlockFrom(
+  state: { chainLabel?: ChainLabel | null } | undefined,
+): { height: number | null; href: string | null } | null {
+  const label = state?.chainLabel;
+  if (!label) return null;
+  const info = getClientChain() ?? getClientChainInfo();
+  return {
+    height: label.height,
+    href: label.height != null && info
+      ? blockExplorerUrl(label.height, info)
+      : null,
+  };
+}
+
+export function ExplorerPage(
+  props: StampPageProps & {
+    state?: { chainLabel?: ChainLabel | null };
+  },
+) {
   const {
     stamps,
     mixedItems,
@@ -624,12 +723,12 @@ export function ExplorerPage(props: StampPageProps) {
 
   const stampsArray = Array.isArray(stamps) ? stamps : [];
   const isRecentSales = selectedTab === "recent_sales";
-  /* ECX only (undefined on Bitcoin): the native/inherited switch, and an
-    empty state in place of the list when an ECX-native list is empty. */
+  /* ECX only (undefined on Bitcoin): the native/inherited switch. */
   const ecxView = (props.data as { ecxView?: EcxViewState }).ecxView;
-  const ecxNativeEmpty = ecxView?.view === "native" && !isRecentSales &&
-    stampsArray.length === 0 && (mixedItems?.length ?? 0) === 0 &&
-    (src20DataCard?.data?.length ?? 0) === 0;
+  const supplied = props.data.indexedBlock;
+  const indexedBlock = supplied !== undefined
+    ? supplied
+    : indexedBlockFrom(props.state);
 
   /* ===== RENDER ===== */
   return (
@@ -645,25 +744,23 @@ export function ExplorerPage(props: StampPageProps) {
         stampsTotal={total ?? 0}
         tokensTotal={src20DataCard?.total ?? 0}
         sortBy={sortBy as "ASC" | "DESC"}
+        {...(ecxView && section !== "tokens" ? { ecxView } : {})}
+        {...(indexedBlock ? { indexedBlock } : {})}
       />
 
-      {ecxView && <EcxStampViewToggle state={ecxView} />}
-
       {/* Main Content with Pagination */}
-      {ecxNativeEmpty ? <EcxNativeEmpty state={ecxView!} /> : (
-        <ExplorerContent
-          stamps={stampsArray}
-          mixedItems={mixedItems}
-          isRecentSales={isRecentSales}
-          src20DataCard={src20DataCard ?? null}
-          section={section}
-          viewMode={cardView}
-          pagination={{
-            page,
-            totalPages,
-          }}
-        />
-      )}
+      <ExplorerContent
+        stamps={stampsArray}
+        mixedItems={mixedItems}
+        isRecentSales={isRecentSales}
+        src20DataCard={src20DataCard ?? null}
+        section={section}
+        viewMode={cardView}
+        pagination={{
+          page,
+          totalPages,
+        }}
+      />
     </div>
   );
 }

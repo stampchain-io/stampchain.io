@@ -477,28 +477,69 @@ export interface BuyFaqItem {
   answer: string;
 }
 
-// Section A — buying a Bitcoin Stamp via a dispenser (text-only, ordered)
-export const BUY_STAMP_STEPS: string[] = [
-  "Connect your Bitcoin wallet (for example, Leather) to stampchain.io.",
-  "Find a stamp with an open dispenser — browse the stamp explorer or open a specific stamp's page. Open dispensers show the price in BTC and the remaining quantity.",
-  "Review the dispenser price and the available supply before you buy.",
-  "Send the exact BTC amount to the dispenser address. The dispenser automatically sends the stamp to your wallet.",
-  "Confirm the stamp has arrived in your wallet or on the stamp's page.",
-];
-
-export const BUY_STAMP_IMPORTANT_NOTE =
+const BUY_STAMP_IMPORTANT_NOTE =
   "Only buy from dispensers shown on the stamp's own page, and verify the stamp ID and price before sending BTC. Dispenser purchases settle on-chain and are final.";
 
-// Section B — buying an SRC-20 token on a third-party marketplace (text-only, ordered)
-export const BUY_SRC20_STEPS: string[] = [
-  "Look up the token on stampchain.io's SRC-20 explorer to confirm its ticker, supply, and mint status.",
-  "Go to a marketplace that lists SRC-20 tokens: OpenStamp (SRC-20 marketplace and listings), StampScan (SRC-20 market data and listings), or BitMart (a centralized exchange that lists select SRC-20 tokens such as KEVIN).",
-  "Follow that venue's buy flow — connect your wallet or fund your exchange account, then place the order.",
-  "Before buying, confirm the token ticker exactly matches the one shown on stampchain.io, because SRC-20 tickers can be duplicated.",
+const BUY_SRC20_IMPORTANT_NOTE =
+  "stampchain.io is a neutral explorer and does not endorse any marketplace. A decentralized exchange on stampchain is a potential future development, pending community SIPs.";
+
+export const BUY_IMPORTANT_NOTES = [
+  BUY_STAMP_IMPORTANT_NOTE,
+  BUY_SRC20_IMPORTANT_NOTE,
 ];
 
-export const BUY_SRC20_IMPORTANT_NOTE =
-  "stampchain.io is a neutral explorer and does not endorse any marketplace. A decentralized exchange on stampchain is a potential future development, pending community SIPs.";
+// Section A — buying a Bitcoin Stamp via a dispenser
+export const BUY_STAMP_STEPS: HowToStepProps[] = [
+  {
+    title: "CONNECT YOUR WALLET",
+    description:
+      "Connect your Bitcoin wallet (for example, Leather) to stampchain.io.",
+  },
+  {
+    title: "FIND AN OPEN DISPENSER",
+    description:
+      "Find a stamp with an open dispenser — browse the stamp explorer or open a specific stamp's page. Open dispensers show the price in BTC and the remaining quantity.",
+  },
+  {
+    title: "REVIEW PRICE AND SUPPLY",
+    description:
+      "Review the dispenser price and the available supply before you buy.",
+  },
+  {
+    title: "SEND THE LISTED BTC",
+    description:
+      "Send the exact BTC amount to the dispenser address. The dispenser automatically sends the stamp to your wallet.",
+  },
+  {
+    title: "CONFIRM THE STAMP",
+    description:
+      "Confirm the stamp has arrived in your wallet or on the stamp's page.",
+  },
+];
+
+// Section B — buying an SRC-20 token on a third-party marketplace
+export const BUY_SRC20_STEPS: HowToStepProps[] = [
+  {
+    title: "VERIFY THE TOKEN",
+    description:
+      "Look up the token on stampchain.io's SRC-20 explorer to confirm its ticker, supply, and mint status.",
+  },
+  {
+    title: "OPEN A MARKETPLACE",
+    description:
+      "Go to a marketplace that lists SRC-20 tokens: OpenStamp (SRC-20 marketplace and listings), StampScan (SRC-20 market data and listings), or BitMart (a centralized exchange that lists select SRC-20 tokens such as KEVIN).",
+  },
+  {
+    title: "PLACE THE ORDER",
+    description:
+      "Follow that venue's buy flow — connect your wallet or fund your exchange account, then place the order.",
+  },
+  {
+    title: "CONFIRM THE TICKER",
+    description:
+      "Before buying, confirm the token ticker exactly matches the one shown on stampchain.io, because SRC-20 tickers can be duplicated.",
+  },
+];
 
 // FAQ — drives both the visible FAQ and the FAQPage JSON-LD (single source of truth)
 export const BUY_FAQ: BuyFaqItem[] = [

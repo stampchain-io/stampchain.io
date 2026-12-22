@@ -16,7 +16,7 @@ export default function HorizonDiscoveryPage() {
         margin: "0 auto",
         fontFamily: "monospace",
         backgroundColor: "#1a1a1a",
-        color: "var(--color-green-light)",
+        color: "var(--color-green-300)",
         minHeight: "100vh",
       }}
     >
@@ -102,11 +102,11 @@ export default function HorizonDiscoveryPage() {
 
       <div
         style={{
-          background: "var(--color-green-dark)",
+          background: "var(--color-green-500)",
           padding: "15px",
           borderRadius: "8px",
           margin: "20px 0",
-          border: "1px solid var(--color-green-semidark)",
+          border: "1px solid var(--color-green-400)",
         }}
       >
         <strong>Next Steps:</strong>{" "}

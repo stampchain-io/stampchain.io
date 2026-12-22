@@ -540,9 +540,9 @@ class PerformanceDashboard {
             margin-left: 10px;
         }
 
-        .status-healthy { background: var(--color-green); color: white; }
-        .status-warning { background: var(--color-orange-light); color: white; }
-        .status-critical { background: var(--color-red); color: white; }
+        .status-healthy { background: var(--color-green-400); color: white; }
+        .status-warning { background: var(--color-orange-400); color: white; }
+        .status-critical { background: var(--color-red-400); color: white; }
 
         .dashboard-grid {
             display: grid;
@@ -609,15 +609,15 @@ class PerformanceDashboard {
             margin-bottom: 10px;
             background: #f8f9fa;
             border-radius: 8px;
-            border-left: 4px solid var(--color-green);
+            border-left: 4px solid var(--color-green-400);
         }
 
         .endpoint-item.warning {
-            border-left-color: var(--color-orange-light);
+            border-left-color: var(--color-orange-400);
         }
 
         .endpoint-item.critical {
-            border-left-color: var(--color-red);
+            border-left-color: var(--color-red-400);
         }
 
         .endpoint-info h4 {
@@ -713,12 +713,12 @@ class PerformanceDashboard {
 
         .alert-critical {
             background: #ffebee;
-            border-left-color: var(--color-red);
+            border-left-color: var(--color-red-400);
         }
 
         .alert-warning {
             background: #fff3e0;
-            border-left-color: var(--color-orange-light);
+            border-left-color: var(--color-orange-400);
         }
 
         .alert-info {

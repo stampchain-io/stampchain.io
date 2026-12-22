@@ -3,6 +3,7 @@
 import { AboutHeader } from "$header";
 import ContactCta from "$islands/section/cta/ContactCta.tsx";
 import DonateCta from "$islands/section/cta/DonateCta.tsx";
+import { getClientChainId } from "$lib/utils/chain/clientChain.ts";
 import { body, containerBackground, containerGap } from "$layout";
 import { TeamBanner } from "$section";
 
@@ -27,7 +28,7 @@ export default function AboutPage() {
       <ContactCta />
 
       {/* ===== DONATE SECTION ===== */}
-      <DonateCta />
+      {getClientChainId() !== "ecx" && <DonateCta />}
     </div>
   );
 }

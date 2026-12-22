@@ -3,7 +3,7 @@
 import { Button } from "$button";
 import { body, container1, containerBackground, containerGap } from "$layout";
 import {
-  headingGreyLDLink,
+  headingNeutralGradientLink,
   subtitleNeutral,
   text,
   textLg,
@@ -42,14 +42,14 @@ export default function MediaPage() {
       <section class={`flex flex-col ${container1} p-5`}>
         <h1 class={titleNeutral}>Interviews</h1>
         <div
-          class={`grid grid-cols-1 mobileLg:grid-cols-2 desktop:grid-cols-3 ${containerGap}`}
+          class={`grid grid-cols-1 tablet-sm:grid-cols-2 desktop-xl:grid-cols-3 ${containerGap}`}
         >
           {/* ===== RICE TVX INTERVIEW ===== */}
           <div class={`flex flex-col`}>
             <h2 class={subtitleNeutral}>Rice TVX</h2>
             <div class="relative w-full pt-[56.25%]">
               <iframe
-                class="absolute top-0 left-0 w-full h-full pb-3 mobileMd:pb-6"
+                class="absolute top-0 left-0 w-full h-full pb-3 mobile-lg:pb-6"
                 src="https://www.youtube.com/embed/zwzi0qsd3sg"
                 title="Rice TVX"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -75,7 +75,7 @@ export default function MediaPage() {
             <h2 class={subtitleNeutral}>Wage Cucking</h2>
             <div class="relative w-full pt-[56.25%]">
               <iframe
-                class="absolute top-0 left-0 w-full h-full pb-3 mobileMd:pb-6"
+                class="absolute top-0 left-0 w-full h-full pb-3 mobile-lg:pb-6"
                 src="https://www.youtube.com/embed/jJV_-EFZshU"
                 title="WAGE CUCKING"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -99,7 +99,7 @@ export default function MediaPage() {
             <h2 class={subtitleNeutral}>Universe</h2>
             <div class="relative w-full pt-[56.25%]">
               <iframe
-                class="absolute top-0 left-0 w-full h-full pb-3 mobileMd:pb-6"
+                class="absolute top-0 left-0 w-full h-full pb-3 mobile-lg:pb-6"
                 src="https://www.youtube.com/embed/y07GjM0DqYs?si=bSAG-uFvhjMsSLtc"
                 title="The Origin of Bitcoin Stamps"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -130,15 +130,15 @@ export default function MediaPage() {
           <h1 class={titleNeutral}>In the News</h1>
           <h2 class={subtitleNeutral}>Breaking Stories</h2>
           {/* ===== NEWS ARTICLES LIST ===== */}
-          <div class={`flex flex-col min-[940px]:flex-row ${containerGap}`}>
-            <div class="flex flex-col w-full min-[940px]:w-1/2">
+          <div class={`flex flex-col tablet-lg:flex-row ${containerGap}`}>
+            <div class="flex flex-col w-full tablet-lg:w-1/2">
               <p class={text}>
                 BINANCE
                 <br />
                 <a
                   href="https://academy.binance.com/en/articles/what-are-bitcoin-stamps"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   WHAT ARE BITCOIN STAMPS
                 </a>
@@ -149,7 +149,7 @@ export default function MediaPage() {
                 <a
                   href="https://finance.yahoo.com/video/project-bitcoin-stamps-renews-debate-164902188.html?guccounter=1"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   RENEWED DEBATE OVER BITCOIN NFTS
                 </a>
@@ -160,7 +160,7 @@ export default function MediaPage() {
                 <a
                   href="https://blog.bingx.com/bingx-insights/a-dive-into-bitcoin-stamps/"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   A DIVE INTO BITCOIN STAMPS
                 </a>
@@ -171,7 +171,7 @@ export default function MediaPage() {
                 <a
                   href="https://hackernoon.com/what-are-bitcoin-stamps"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   WHAT ARE BITCOIN STAMPS
                 </a>
@@ -182,65 +182,65 @@ export default function MediaPage() {
                 <a
                   href="https://coinmarketcap.com/community/articles/6554749e8f19ea588322c1ae/"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   BITCOIN STAMPS VS ORDINALS
                 </a>
               </p>
             </div>
-            <div class="flex flex-col w-full -mt-1 mobileMd:-mt-2 mobileLg:-mt-4 tablet:-mt-7 min-[940px]:mt-0
-                          min-[940px]:w-1/2 min-[940px]:justify-end min-[940px]:pt-0 min-[940px]:text-right">
-              <p class={`${text} min-[940px]:text-color-grey-semidark`}>
+            <div class="flex flex-col w-full -mt-1 mobile-lg:-mt-2 tablet-sm:-mt-4 desktop-sm:-mt-7 tablet-lg:mt-0
+                          tablet-lg:w-1/2 tablet-lg:justify-end tablet-lg:pt-0 tablet-lg:text-right">
+              <p class={`${text} tablet-lg:text-color-neutral-500`}>
                 M2
                 <br />
                 <a
                   href="https://explore.m2.com/learn/what-are-bitcoin-stamps"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   WHAT ARE BITCOIN STAMPS
                 </a>
               </p>
-              <p class={`${text} min-[940px]:text-color-grey-semidark`}>
+              <p class={`${text} tablet-lg:text-color-neutral-500`}>
                 GATE
                 <br />
                 <a
                   href="https://www.gate.io/learn/articles/what-are-bitcoin-stamps-and-src-20/1006"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   WHAT ARE BITCOIN STAMPS AND SRC-20
                 </a>
               </p>
-              <p class={`${text} min-[940px]:text-color-grey-semidark`}>
+              <p class={`${text} tablet-lg:text-color-neutral-500`}>
                 BITCOIN.COM
                 <br />
                 <a
                   href="https://news.bitcoin.com/study-src20-protocols-unmatched-data-permanence-makes-it-a-superior-choice-over-brc20-and-runes/"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   UNMATCHED DATA PERMANENCE
                 </a>
               </p>
-              <p class={`${text} min-[940px]:text-color-grey-semidark`}>
+              <p class={`${text} tablet-lg:text-color-neutral-500`}>
                 OKX
                 <br />
                 <a
                   href="https://www.okx.com/learn/what-is-src20-spurring-innovation-in-bitcoin-ecosystem"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   WHAT IS SRC-20
                 </a>
               </p>
-              <p class={`${text} min-[940px]:text-color-grey-semidark`}>
+              <p class={`${text} tablet-lg:text-color-neutral-500`}>
                 COIN CODEX
                 <br />
                 <a
                   href="https://coincodex.com/article/44872/src-20-tokens/"
                   target="_blank"
-                  class={`${headingGreyLDLink} -mt-1`}
+                  class={`${headingNeutralGradientLink} -mt-1`}
                 >
                   WHAT ARE SRC-20 TOKENS
                 </a>
@@ -253,10 +253,10 @@ export default function MediaPage() {
       {/* ===== REPORTS SECTION ===== */}
       <section class={containerBackground}>
         <h1 class={titleNeutral}>Reports</h1>
-        <div class="flex flex-col mobileLg:flex-row gap-3 mobileMd:gap-6 mobileLg:gap-9 desktop:gap-12">
+        <div class="flex flex-col tablet-sm:flex-row gap-3 mobile-lg:gap-6 tablet-sm:gap-9 desktop-xl:gap-12">
           {/* ===== SQRR DEEP DIVE ===== */}
           <div
-            class={`flex flex-col w-full mobileLg:w-2/3 ${text}`}
+            class={`flex flex-col w-full tablet-sm:w-2/3 ${text}`}
           >
             <h2 class={subtitleNeutral}>SQRR - Deep Dive</h2>
             <p>
@@ -281,7 +281,7 @@ export default function MediaPage() {
           </div>
 
           {/* ===== INSIGHTS REPORT ===== */}
-          <div class="flex flex-col w-full mobileLg:w-1/3 mobileLg:text-right">
+          <div class="flex flex-col w-full tablet-sm:w-1/3 tablet-sm:text-right">
             <h2 class={subtitleNeutral}>Insights</h2>
             <p class={text}>
               <b>Detailed monthly reports about Bitcoin Stamps.</b>
@@ -289,7 +289,7 @@ export default function MediaPage() {
               A comprehensive research into the usage of the Stamps protocol,
               with multiple stats and illustrative charts.
             </p>
-            <div class="flex justify-start mobileLg:justify-end">
+            <div class="flex justify-start tablet-sm:justify-end">
               <Button
                 variant="outline"
                 color="neutral"

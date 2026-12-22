@@ -30,7 +30,6 @@ const { ApiResponseUtil } = await import(
 );
 const label = await import("$server/services/chain/chainLabel.ts");
 const { Header } = await import("$islands/header/Header.tsx");
-const { ChainBanner } = await import("$components/layout/ChainBanner.tsx");
 const fmt = await import("$lib/utils/ui/formatting/formatUtils.ts");
 const { formatAmounts, renderAmountComponents } = await import(
   "../fixtures/chain/amountCases.tsx"
@@ -88,7 +87,8 @@ for (const chain of [undefined, "bitcoin", "ecx"]) {
       const { code, out } = await runChild(chain);
       assertEquals(code, 0, out);
       const passed = out.match(/ok \| (\d+) passed \| 0 failed/);
-      assert(passed && Number(passed[1]) === 3, out);
+      // The child file's cases, including the ECX gate and sitemap case.
+      assert(passed && Number(passed[1]) === 4, out);
     },
   });
 }
@@ -154,7 +154,6 @@ Deno.test("ecx: brand helpers say eSTAMPS by Stampchain", () => {
   assertEquals(brand.chainLabel, "ECX");
   assertEquals(brand.drawerTitle, "eSTAMPS");
   assertEquals(brand.logo, { lead: "e", tail: "STAMPS" });
-  assertEquals(brand.attribution, "by Stampchain");
   assertEquals(brandText("Bitcoin Stamps", "ecx"), "eSTAMPS");
   assertEquals(brandText("BITCOIN STAMPS", "ecx"), "eSTAMPS");
   assertEquals(brandText("Bitcoin Stamp", "ecx"), "eSTAMP");
@@ -206,6 +205,9 @@ Deno.test("ecx: MetaTags carry the ECX brand in title, OG and site name", () => 
   );
   assert(html.includes('property="og:title" content="eSTAMPS: Unprunable'));
   assert(html.includes('property="og:site_name" content="eSTAMPS"'));
+  assert(html.includes(
+    'property="og:image" content="https://stampchain.io/img/logo/opengraph-ecash-1200x630.png"',
+  ));
   assert(html.includes('content="stampchain.io — eSTAMPS block explorer"'));
   assert(html.includes('"name":"eSTAMPS"'));
   assert(html.includes("transactions on the ECX blockchain"));
@@ -332,7 +334,7 @@ Deno.test({
         }),
       );
       assert(html.includes("e</span>STAMPS"));
-      assert(html.includes('class="estamps-attribution">by Stampchain</span>'));
+      assert(!html.includes("by Stampchain"));
       assert(!html.includes("STAMP</span>CHAIN"));
       assert(!/ECX STAMPS|ECX Stamps/.test(html));
       assertEquals(clientChain.getClientChainId(), "ecx");
@@ -629,28 +631,6 @@ Deno.test({
     } finally {
       clientChain.setClientChain(null);
     }
-
-    // The banner renders before the Header island, so it takes the chain.
-    const banner = (chain: typeof ECX_CHAIN | null) =>
-      renderToString(
-        h(ChainBanner, {
-          label: "ECX",
-          height: 973_800,
-          blockHash: TIP.block_hash,
-          chain,
-        }),
-      );
-    assert(
-      banner(ECX_CHAIN).includes(
-        `href="${ECX_EXPLORER}/block/${TIP.block_hash}"`,
-      ),
-    );
-    assert(
-      !banner({ CHAIN: "ecx", EXPLORER_BASE_URL: "", ECX_FIRST_STAMP: 1_507_458 } as any).includes(
-        "href=",
-      ),
-    );
-    assert(banner(null).includes(`>${TIP.block_hash}</span>`));
   },
 });
 

@@ -16,6 +16,7 @@ import {
 } from "$lib/constants/navConstants.ts";
 import { useFees } from "$lib/hooks/useFees.ts";
 import { getChainBrand } from "$lib/utils/chain/brand.ts";
+import { navForChain } from "$lib/utils/chain/ecxGate.ts";
 import {
   type ClientChainInfo,
   setClientChain,
@@ -78,7 +79,7 @@ const desktopNavLinks: NavLink[] = [
 
 /* ===== MOBILE NAVIGATION CONFIGURATION ===== */
 // Mobile/tablet drawer nav links live in islands/button/MenuButton.tsx — not here.
-// This file only drives the desktop (mobileLg+) pill nav via renderNavLinks().
+// This file only drives the desktop (tablet-sm+) pill nav via renderNavLinks().
 
 // Toggle nav link icons on/off for the desktop pill (default: disabled)
 const NAV_ICONS = false;
@@ -97,6 +98,9 @@ export function Header({ chain }: HeaderProps = {}) {
   // chain here, during render, reaches every island hydrated after it.
   setClientChain(chain);
   const brand = getChainBrand(chain?.CHAIN);
+  // Bitcoin returns desktopNavLinks itself. ECX drops gated links and turns
+  // Create into a plain link to /create/classic (no dropdown).
+  const pillLinks = navForChain(desktopNavLinks, chain?.CHAIN);
   const [open, setOpen] = useState(false);
   const [currentPath, setCurrentPath] = useState<string | null>(null);
   const [drawerContent, setDrawerContent] = useState<
@@ -484,10 +488,10 @@ export function Header({ chain }: HeaderProps = {}) {
     return (
       <div
         ref={drawerContent === type ? drawerRef : null}
-        class={`flex tablet:hidden flex-col justify-between
-          fixed top-0 right-0 left-auto w-full min-[420px]:w-[320px] h-[100dvh] z-modal
-          min-[420px]:rounded-l-3xl min-[420px]:border-l-[1px]
-          min-[420px]:border-l-color-border/75 min-[420px]:shadow-[-12px_0_12px_-6px_rgba(8,7,8,0.75)]
+        class={`flex desktop-sm:hidden flex-col justify-between
+          fixed top-0 right-0 left-auto w-full mobile-sm:w-[320px] h-[100dvh] z-modal
+          mobile-sm:rounded-l-3xl mobile-sm:border-l-[1px]
+          mobile-sm:border-l-color-border/75 mobile-sm:shadow-[-12px_0_12px_-6px_rgba(8,7,8,0.75)]
           ${container0} ${transitionTransform}
           overflow-y-auto overflow-x-hidden scrollbar-background-overlay
           ${isActive ? "translate-x-0" : "translate-x-full"}`}
@@ -535,7 +539,7 @@ export function Header({ chain }: HeaderProps = {}) {
   };
 
   /* ===== NAVIGATION LINKS RENDERER ===== */
-  // Desktop (mobileLg+) pill nav only. Mobile/tablet drawer nav is in MenuButton.tsx.
+  // Desktop (tablet-sm+) pill nav only. The drawer nav is in MenuButton.tsx.
   const renderNavLinks = () => {
     const isActive = (href?: string) => {
       if (!href || !currentPath) return false;
@@ -555,7 +559,7 @@ export function Header({ chain }: HeaderProps = {}) {
 
     return (
       <>
-        {desktopNavLinks.map((link) => (
+        {pillLinks.map((link) => (
           <div
             key={link.title}
             class="relative group mb-[2px]"
@@ -601,25 +605,22 @@ export function Header({ chain }: HeaderProps = {}) {
       f-partial="/home"
       onClick={() => setCurrentPath("home")}
     >
-      <span class={`${logoHeader} hidden tablet:inline`}>
+      <span class={`${logoHeader} hidden desktop-sm:inline`}>
         <span class={`group-hover:text-color-hover ${transitionColors}`}>
           {brand.logo.lead}
         </span>
         {brand.logo.tail}
-        {brand.attribution && (
-          <span class="estamps-attribution">{brand.attribution}</span>
-        )}
       </span>
     </LogoIcon>
   );
 
   /* ===== COMPONENT RENDER ===== */
   return (
-    <header class="mobileLg:flex justify-between items-center max-w-desktop w-full mx-auto
-     px-shell-mobile mobileLg:px-shell-tablet tablet:px-shell-desktop
-     pt-shell-mobile mobileLg:pt-shell-tablet tablet:pt-shell-desktop pb-5">
+    <header class="tablet-sm:flex justify-between items-center max-w-desktop w-full mx-auto
+     px-shell-mobile tablet-sm:px-shell-tablet desktop-sm:px-shell-desktop
+     pt-shell-mobile tablet-sm:pt-shell-tablet desktop-sm:pt-shell-desktop pb-5">
       {/* ===== MOBILE NAVIGATION ===== */}
-      <div class="mobileLg:hidden flex items-center w-full relative z-header">
+      <div class="tablet-sm:hidden flex items-center w-full relative z-header">
         <div
           class={`flex items-center justify-between w-full py-0.5 px-5 ${container1} !rounded-full`}
         >
@@ -628,7 +629,9 @@ export function Header({ chain }: HeaderProps = {}) {
 
           {/* Right: Search, Tools, Wallet and Menu Buttons */}
           <div class="flex items-center gap-1 -mr-2">
-            <SearchButton />
+            {chain?.CHAIN === "ecx"
+              ? <SearchButton hideIcon />
+              : <SearchButton />}
             {ToolsButton({
               onOpenDrawer: openDrawer,
               onSelectTool: handleSelectTool,
@@ -643,7 +646,7 @@ export function Header({ chain }: HeaderProps = {}) {
       </div>
 
       {/* ===== TABLET/DESKTOP NAVIGATION ===== */}
-      <div class="hidden mobileLg:flex items-center w-full relative z-header">
+      <div class="hidden tablet-sm:flex items-center w-full relative z-header">
         <div
           class={`relative flex items-center justify-between w-full
              py-0.5 px-4
@@ -667,9 +670,13 @@ export function Header({ chain }: HeaderProps = {}) {
               </div>
             )}
 
-            <div class="relative group">
-              <SearchButton />
-            </div>
+            {chain?.CHAIN === "ecx"
+              ? <SearchButton hideIcon />
+              : (
+                <div class="relative group">
+                  <SearchButton />
+                </div>
+              )}
             <div
               class="relative group"
               ref={toolsButtonRef}
@@ -757,7 +764,7 @@ export function Header({ chain }: HeaderProps = {}) {
                 "[tabindex], a[href], button",
               )?.focus();
             }}
-            class={`hidden tablet:block !fixed z-dropdown min-w-[150px] px-5 py-3.5 whitespace-nowrap ${container1} ${animationClass}`}
+            class={`hidden desktop-sm:block !fixed z-dropdown min-w-[150px] px-5 py-3.5 whitespace-nowrap ${container1} ${animationClass}`}
             style={{
               top: `${dropdownState.toolsPos!.top}px`,
               left: `${dropdownState.toolsPos!.left}px`,
@@ -805,7 +812,7 @@ export function Header({ chain }: HeaderProps = {}) {
 
         return shouldRenderCreate && createPortal(
           <div
-            class={`hidden tablet:block !fixed z-dropdown min-w-[150px] px-5 py-3.5 whitespace-nowrap ${container1} ${animationClass}`}
+            class={`hidden desktop-sm:block !fixed z-dropdown min-w-[150px] px-5 py-3.5 whitespace-nowrap ${container1} ${animationClass}`}
             style={{
               top: `${dropdownState.createPos!.top}px`,
               left: `${dropdownState.createPos!.left}px`,
@@ -861,7 +868,7 @@ export function Header({ chain }: HeaderProps = {}) {
 
         return shouldRenderWallet && createPortal(
           <div
-            class={`hidden tablet:block !fixed z-dropdown min-w-[150px] px-5 py-3.5 justify-end whitespace-nowrap ${container1} ${animationClass}`}
+            class={`hidden desktop-sm:block !fixed z-dropdown min-w-[150px] px-5 py-3.5 justify-end whitespace-nowrap ${container1} ${animationClass}`}
             style={{
               top: `${dropdownState.walletPos!.top}px`,
               left: `${dropdownState.walletPos!.left}px`,

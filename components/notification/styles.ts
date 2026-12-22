@@ -60,8 +60,8 @@ export const tooltipImage = `
 // anchor's width, not the viewport - use a viewport-relative calc()
 // instead so the box is actually full-width on small screens.
 export const tooltipOverlay = `
-  absolute -top-2.5 right-0 mobileLg:left-0
-  w-[calc(100vw-2.5rem)] mobileMd:w-[400px] mobileLg:w-[380px] tablet:w-[420px]
+  absolute -top-2.5 right-0 tablet-sm:left-0
+  w-[calc(100vw-2.5rem)] mobile-lg:w-[400px] tablet-sm:w-[380px] desktop-sm:w-[420px]
   !px-5 !py-2.5 z-tooltip
   ${container3} !rounded-3xl border border-color-neutral-800
   font-normal text-sm/6 text-color-neutral-200 whitespace-normal break-words

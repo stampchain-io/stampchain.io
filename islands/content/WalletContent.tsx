@@ -469,10 +469,10 @@ export default function WalletContent({
       <div class="w-full pt-5">
         {section === "all"
           ? (
-            <div class="flex flex-col tablet:flex-row gap-5">
+            <div class="flex flex-col desktop-sm:flex-row gap-5">
               <div
                 id="tokens-panel"
-                class="w-full tablet:w-1/2 desktop:w-[37%]"
+                class="w-full desktop-sm:w-1/2 desktop-xl:w-[37%]"
               >
                 <TokensTabContent
                   tab={tokensTab}
@@ -484,7 +484,7 @@ export default function WalletContent({
               </div>
               <div
                 id="stamps-panel"
-                class="w-full tablet:w-1/2 desktop:w-[63%]"
+                class="w-full desktop-sm:w-1/2 desktop-xl:w-[63%]"
               >
                 <StampsTabContent
                   tab={stampsTab}

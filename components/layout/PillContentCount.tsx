@@ -9,18 +9,33 @@ import type { ComponentChildren } from "preact";
  * this component only owns the pill's visual style and default position. */
 export function PillContentCount({
   value,
+  label,
   class: customClass,
 }: {
   value: ComponentChildren;
+  /** Own pill, sitting to the left of `value`. Omitted: the count pill is unchanged. */
+  label?: ComponentChildren;
   class?: string;
 }) {
+  if (label == null) {
+    return (
+      <div
+        class={`absolute -top-1 right-0 ${containerPillCount} ${
+          customClass ?? ""
+        }`}
+      >
+        {value}
+      </div>
+    );
+  }
   return (
     <div
-      class={`absolute -top-1 right-0 ${containerPillCount} ${
+      class={`absolute -top-1 right-0 flex items-center gap-2 ${
         customClass ?? ""
       }`}
     >
-      {value}
+      <div class={containerPillCount}>{label}</div>
+      <div class={containerPillCount}>{value}</div>
     </div>
   );
 }

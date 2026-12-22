@@ -147,11 +147,11 @@ type RsbPanel =
   | "filters"
   | "selected";
 
-/** Offsets CollapsibleSection's `-mt-2 tablet:-mt-1` so overflow-hidden does not clip the first row. */
+/** Offsets CollapsibleSection's `-mt-2 desktop-sm:-mt-1` so overflow-hidden does not clip the first row. */
 function SectionBody(
   { children }: { children: ComponentChildren },
 ): JSX.Element {
-  return <div class="pt-2 tablet:pt-1">{children}</div>;
+  return <div class="pt-2 desktop-sm:pt-1">{children}</div>;
 }
 
 type TextAlign = "left" | "center" | "right";
@@ -1797,10 +1797,10 @@ export function CreateStampRecursiveContent(
     <div class="flex flex-col w-full pt-3">
       <style>{CANVAS_CSS}</style>
       <CreateStampRecursiveHeader />
-      <div class="flex flex-col-reverse mobileLg:flex-row w-full gap-5 pt-3">
+      <div class="flex flex-col-reverse tablet-sm:flex-row w-full gap-5 pt-3">
         <div
-          class={`w-full mobileLg:w-[320px] mobileLg:shrink-0
-            h-[700px] mobileLg:h-[640px] min-[1080px]:h-[690px]
+          class={`w-full tablet-sm:w-[320px] tablet-sm:shrink-0
+            h-[700px] tablet-sm:h-[640px] desktop-md:h-[690px]
             flex flex-col overflow-hidden p-5
             ${container2}`}
         >
@@ -1809,7 +1809,7 @@ export function CreateStampRecursiveContent(
           </h2>
           <ScrollContainer
             class={`flex flex-1 flex-col scrollbar-background-layer1
-              mobileLg:min-h-0
+              tablet-sm:min-h-0
               ${mode === "preview" ? "hidden" : ""}`}
           >
             <CollapsibleSection
@@ -1913,8 +1913,8 @@ export function CreateStampRecursiveContent(
                     <hr class="my-3" />
                     <div class="flex flex-col gap-1">
                       <h5 class={labelXs}>RECENT</h5>
-                      <div class="grid grid-cols-5 min-[420px]:grid-cols-6
-                      mobileMd:grid-cols-7 mobileLg:grid-cols-5 gap-3">
+                      <div class="grid grid-cols-5 mobile-sm:grid-cols-6
+                      mobile-lg:grid-cols-7 tablet-sm:grid-cols-5 gap-3">
                         {recent.map((r, i) => (
                           <button
                             type="button"
@@ -1922,9 +1922,9 @@ export function CreateStampRecursiveContent(
                             class={`${container2Hover} ${shadowGlowPurpleSm} !rounded-xl aspect-square overflow-hidden p-0
                             ${
                               i >= 12
-                                ? "hidden mobileMd:block mobileLg:hidden"
+                                ? "hidden mobile-lg:block tablet-sm:hidden"
                                 : i >= 10
-                                ? "hidden min-[420px]:block mobileLg:hidden"
+                                ? "hidden mobile-sm:block tablet-sm:hidden"
                                 : ""
                             }`}
                             onClick={() => {
@@ -2579,9 +2579,9 @@ export function CreateStampRecursiveContent(
 
         {/* CANVAS */}
         <div
-          class={`w-full mobileLg:flex-1 min-w-0
-            h-[340px] min-[480px]:h-[400px] mobileMd:h-[480px]
-            mobileLg:h-[640px] min-[1080px]:h-[690px]
+          class={`w-full tablet-sm:flex-1 min-w-0
+            h-[340px] min-[480px]:h-[400px] mobile-lg:h-[480px]
+            tablet-sm:h-[640px] desktop-md:h-[690px]
             flex flex-col overflow-hidden ${container2}`}
         >
           <StampPreviewStage

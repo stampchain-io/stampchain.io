@@ -29,7 +29,6 @@ export const ToggleButton = ({
     | "neutral"
     | "primary"
     | "secondary"
-    | "test"
     | "custom";
   className?: string;
 }) => {

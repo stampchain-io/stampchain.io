@@ -106,16 +106,18 @@ async function runChunks<T>(
 }
 
 export class LeaderboardRepository {
-  static async getSrc721Bodies(): Promise<Src721BodyRow[]> {
-    const rows = await run(src721BodiesQuery());
+  static async getSrc721Bodies(
+    blockFrom?: number,
+  ): Promise<Src721BodyRow[]> {
+    const rows = await run(src721BodiesQuery(blockFrom));
     return rows.map((row) => ({
       cpid: text(row.cpid),
       stamp_base64: row.stamp_base64 == null ? null : String(row.stamp_base64),
     }));
   }
 
-  static async getStampFlags(): Promise<StampFlagRow[]> {
-    const rows = await run(stampFlagsQuery());
+  static async getStampFlags(blockFrom?: number): Promise<StampFlagRow[]> {
+    const rows = await run(stampFlagsQuery(blockFrom));
     return rows.map((row) => ({
       cpid: text(row.cpid),
       divisible: isDivisible(row.divisible),
@@ -123,8 +125,11 @@ export class LeaderboardRepository {
     }));
   }
 
-  static async getAggregates(excluded: string[]): Promise<AggregateRow[]> {
-    const rows = await run(aggregateQuery(excluded));
+  static async getAggregates(
+    excluded: string[],
+    blockFrom?: number,
+  ): Promise<AggregateRow[]> {
+    const rows = await run(aggregateQuery(excluded, blockFrom));
     return rows.map((row) => ({
       address: text(row.address),
       stampCount: num(row.stamp_count),
@@ -132,22 +137,30 @@ export class LeaderboardRepository {
     }));
   }
 
-  static getHoldingsForCpids(cpids: string[]): Promise<HoldingRow[]> {
-    return runChunks(cpids, holdingsByCpidQuery, (row) => ({
-      address: text(row.address),
-      cpid: text(row.cpid),
-      quantity: num(row.quantity),
-      divisible: isDivisible(row.divisible),
-    }));
+  static getHoldingsForCpids(
+    cpids: string[],
+    blockFrom?: number,
+  ): Promise<HoldingRow[]> {
+    return runChunks(
+      cpids,
+      (chunk) => holdingsByCpidQuery(chunk, blockFrom),
+      (row) => ({
+        address: text(row.address),
+        cpid: text(row.cpid),
+        quantity: num(row.quantity),
+        divisible: isDivisible(row.divisible),
+      }),
+    );
   }
 
   static getHoldingsForAddresses(
     addresses: string[],
     excluded: string[],
+    blockFrom?: number,
   ): Promise<HoldingRow[]> {
     return runChunks(
       addresses,
-      (chunk) => holdingsByAddressQuery(chunk, excluded),
+      (chunk) => holdingsByAddressQuery(chunk, excluded, blockFrom),
       (row) => ({
         address: text(row.address),
         cpid: text(row.cpid),
@@ -160,10 +173,11 @@ export class LeaderboardRepository {
   static getImagesForAddresses(
     addresses: string[],
     excluded: string[],
+    blockFrom?: number,
   ): Promise<ImageRow[]> {
     return runChunks(
       addresses,
-      (chunk) => imagesByAddressQuery(chunk, excluded),
+      (chunk) => imagesByAddressQuery(chunk, excluded, blockFrom),
       (row) => {
         const stamp = num(row.stamp);
         const mimetype = text(row.stamp_mimetype);
@@ -177,18 +191,25 @@ export class LeaderboardRepository {
     );
   }
 
-  static getStampImages(cpids: string[]): Promise<StampImageRow[]> {
-    return runChunks(cpids, stampImagesByCpidQuery, (row) => {
-      const stamp = num(row.stamp);
-      const mimetype = text(row.stamp_mimetype);
-      return {
-        cpid: text(row.cpid),
-        url: thumbnailUrl(mimetype, text(row.stamp_url), stamp),
-        stamp,
-        mimetype,
-        floor: numOrNull(row.floor_price_btc),
-      };
-    });
+  static getStampImages(
+    cpids: string[],
+    blockFrom?: number,
+  ): Promise<StampImageRow[]> {
+    return runChunks(
+      cpids,
+      (chunk) => stampImagesByCpidQuery(chunk, blockFrom),
+      (row) => {
+        const stamp = num(row.stamp);
+        const mimetype = text(row.stamp_mimetype);
+        return {
+          cpid: text(row.cpid),
+          url: thumbnailUrl(mimetype, text(row.stamp_url), stamp),
+          stamp,
+          mimetype,
+          floor: numOrNull(row.floor_price_btc),
+        };
+      },
+    );
   }
 
   static async getCreatorNames(

@@ -236,7 +236,7 @@ SortingComponent.Label = function SortingLabel({
             weight="normal"
             size="md"
             color="custom"
-            className={`stroke-color-grey-light ${transitionAll} ${
+            className={`stroke-color-neutral-200 ${transitionAll} ${
               sortState.direction === "desc" ? "scale-y-[-1]" : ""
             }`}
           />

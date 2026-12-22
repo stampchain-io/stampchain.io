@@ -17,21 +17,23 @@ const formatLines = (text: string) => {
 /* ===== COMPONENT ===== */
 export function List({ title, image, description }: HowToStepProps) {
   return (
-    <li class="list-decimal list-inside mb-5 mobileLg:mb-7.5 marker:font-black marker:text-2xl marker:text-color-neutral-400">
+    <li class="list-decimal list-inside mb-5 tablet-sm:mb-7.5 marker:font-bold marker:text-xl marker:text-color-neutral-500">
       {/* ===== LIST TITLE ===== */}
-      <span class={`${subtitleNeutral} pl-1 !whitespace-normal`}>
+      <span class={`${subtitleNeutral} pl-1.5 !whitespace-normal`}>
         {title}
       </span>
 
       {/* ===== LIST CONTENT ===== */}
       <section class="flex flex-col gap-3">
         {/* ===== LIST IMAGE ===== */}
-        <img
-          src={image}
-          width="100%"
-          alt="Screenshot"
-          class="my-2 rounded-2xl aspect-16/9"
-        />
+        {image && (
+          <img
+            src={image}
+            width="100%"
+            alt="Screenshot"
+            class="my-2 rounded-2xl aspect-16/9"
+          />
+        )}
 
         {/* ===== LIST DESCRIPTION ===== */}
         <div class="flex flex-col">
