@@ -557,12 +557,12 @@ const ecxLabel = (height: number | null) => ({
 
 Deno.test({
   ...opts,
-  name: "explorer pill: ECX uses the indexer label, Bitcoin uses the tip",
+  name: "explorer pill: ECX uses the indexer label, Bitcoin uses stampchain",
   async fn() {
     clientChain.setClientChain(ECX_CHAIN);
     try {
       let reads = 0;
-      const readBitcoinTip = () => {
+      const readIndexedHeight = () => {
         reads += 1;
         return Promise.resolve(900_000);
       };
@@ -571,7 +571,7 @@ Deno.test({
       };
       const ecx = await resolveExplorerIndexedBlock(labelled, {
         chain: "ecx",
-        readBitcoinTip,
+        readIndexedHeight,
       });
       assertEquals(reads, 0);
       assertEquals(ecx, {
@@ -580,14 +580,14 @@ Deno.test({
       });
       const missing = await resolveExplorerIndexedBlock(
         { chainLabel: ecxLabel(null) },
-        { chain: "ecx", readBitcoinTip },
+        { chain: "ecx", readIndexedHeight },
       );
       assertEquals(reads, 0);
       assertEquals(missing, { height: null, href: null });
 
       const bitcoin = await resolveExplorerIndexedBlock(labelled, {
         chain: "bitcoin",
-        readBitcoinTip,
+        readIndexedHeight,
       });
       assertEquals(reads, 1);
       assertEquals(bitcoin, {
@@ -597,7 +597,7 @@ Deno.test({
 
       const failed = await resolveExplorerIndexedBlock(labelled, {
         chain: "bitcoin",
-        readBitcoinTip: () => Promise.reject(new Error("down")),
+        readIndexedHeight: () => Promise.reject(new Error("down")),
       });
       assertEquals(failed, { height: null, href: null });
 
@@ -605,7 +605,7 @@ Deno.test({
       const late = await resolveExplorerIndexedBlock(undefined, {
         chain: "bitcoin",
         budgetMs: 30,
-        readBitcoinTip: () => new Promise<number | null>(() => {}),
+        readIndexedHeight: () => new Promise<number | null>(() => {}),
       });
       assertEquals(late, { height: null, href: null });
       assert(Date.now() - started < 500);
