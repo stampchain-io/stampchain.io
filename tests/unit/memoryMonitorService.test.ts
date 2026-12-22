@@ -87,7 +87,41 @@ describe("MemoryMonitorService", () => {
   });
 
   describe("Health Status", () => {
+    // These tests compare the process's real RSS with the configured limit.
+    // Without a container limit the service falls back to 2 GB, and a test
+    // worker can pass 2 GB when the suite runs in parallel. Each test therefore
+    // sets the limit as a multiple of the current RSS, so the expected band
+    // holds whatever the host's memory is, and restores the limits afterwards.
+    let savedLimits: {
+      heapLimit: number;
+      warningThreshold: number;
+      criticalThreshold: number;
+      maxAllowedRSS: number;
+    };
+
+    beforeEach(() => {
+      const { heapLimit, warningThreshold, criticalThreshold, maxAllowedRSS } =
+        memoryMonitor.getMemoryStats().limits;
+      savedLimits = {
+        heapLimit,
+        warningThreshold,
+        criticalThreshold,
+        maxAllowedRSS,
+      };
+    });
+
+    afterEach(() => {
+      memoryMonitor.setMemoryLimits(savedLimits);
+    });
+
+    function setLimitFromCurrentRss(multiple: number): void {
+      const rss = memoryMonitor.getMemoryStats().usage.current.rss;
+      memoryMonitor.setMemoryLimits({ heapLimit: Math.ceil(rss * multiple) });
+    }
+
     it("should return valid health status", () => {
+      // RSS is about 25% of the limit: far from every threshold
+      setLimitFromCurrentRss(4);
       const health = memoryMonitor.getHealthStatus();
 
       assertExists(health.status);
@@ -116,33 +150,22 @@ describe("MemoryMonitorService", () => {
       assert(typeof health.metrics.leakDetected === "boolean");
     });
 
-    it("should calculate memory pressure correctly", () => {
-      const stats = memoryMonitor.getMemoryStats();
+    it("should report low pressure well under the limit", () => {
+      setLimitFromCurrentRss(4);
       const health = memoryMonitor.getHealthStatus();
 
-      // Memory pressure should correspond to usage percentage
-      const usagePercent = (stats.usage.current.rss / stats.limits.heapLimit) *
-        100;
+      assertEquals(health.metrics.memoryPressure, "low");
+      assert(health.metrics.memoryUsagePercent < 50);
+    });
 
-      // Test that the memory pressure matches the expected thresholds
-      // We can't predict exact memory usage in tests, so verify the logic
-      const expectedPressure = usagePercent >= 85
-        ? "critical"
-        : usagePercent >= 70
-        ? "high"
-        : usagePercent >= 50
-        ? "medium"
-        : "low";
+    it("should report critical pressure above the limit", () => {
+      // RSS is about 200% of the limit: usage over 100% is a real reading
+      setLimitFromCurrentRss(0.5);
+      const health = memoryMonitor.getHealthStatus();
 
-      assertEquals(health.metrics.memoryPressure, expectedPressure);
-
-      // Also verify that the pressure is one of the valid values
-      assert(
-        ["low", "medium", "high", "critical"].includes(
-          health.metrics.memoryPressure,
-        ),
-        `Invalid memory pressure value: ${health.metrics.memoryPressure}`,
-      );
+      assertEquals(health.metrics.memoryPressure, "critical");
+      assertEquals(health.status, "critical");
+      assert(health.metrics.memoryUsagePercent > 100);
     });
   });
 
