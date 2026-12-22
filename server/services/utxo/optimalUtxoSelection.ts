@@ -297,7 +297,7 @@ export class OptimalUTXOSelection {
       // Enhanced UTXO analysis logging when selection fails
       const totalAvailable = spendableUTXOs.reduce((sum, u) => sum + BigInt(u.value ?? 0), BigInt(0));
       const totalRequired = targetValue;
-      const estimatedFee = this.estimateFeeForInputCount(spendableUTXOs.length, outputs.length, feeRate);
+      const estimatedFee = this.estimateFeeForInputCount(spendableUTXOs.length, outputs, feeRate);
       const totalWithFee = totalRequired + estimatedFee;
 
       // Detailed breakdown of why funds are insufficient
@@ -596,7 +596,7 @@ export class OptimalUTXOSelection {
     options: SelectionOptions
   ): SelectionResult | null {
     // Use a target slightly higher than needed to account for fees
-    const feeEstimate = this.estimateFeeForInputCount(3, outputs.length, options.feeRate);
+    const feeEstimate = this.estimateFeeForInputCount(3, outputs, options.feeRate);
     const targetWithFee = options.targetValue + feeEstimate + BigInt(options.dustThreshold! * 2);
 
     // Sort by value
@@ -850,84 +850,84 @@ export class OptimalUTXOSelection {
     outputs: Output[],
     feeRate: number
   ): bigint {
-    try {
-      // Convert to format expected by calculateMiningFee
-      // Simple fee calculation
-      // Base transaction overhead (version + locktime)
-      let totalWeight = 10 * 4;
-
-      // Add input weights
-      for (const input of inputs) {
-        const inputSize = this.getInputSize(input.scriptType || "P2WPKH");
-        const isWitness = (input.scriptType || "P2WPKH").toUpperCase().includes("P2W");
-
-        if (isWitness) {
-          // For witness inputs: base bytes * 4 + witness bytes * 1
-          totalWeight += 41 * 4 + 27 * 1; // Typical P2WPKH
-        } else {
-          totalWeight += inputSize * 4;
-        }
-      }
-
-      // Add output weights
-      // Process outputs
-      for (const output of outputs) {
-        if ('address' in output && output.address) {
-          // Estimate based on address type
-          if (output.address.startsWith('bc1')) {
-            // P2WSH addresses are longer than P2WPKH
-            // P2WPKH: bc1q... (42 chars)
-            // P2WSH: bc1q... (62 chars)
-            if (output.address.length > 50) {
-              totalWeight += 43 * 4; // P2WSH output
-            } else {
-              totalWeight += 31 * 4; // P2WPKH output
-            }
-          } else if (output.address.startsWith('3')) {
-            totalWeight += 32 * 4; // P2SH output
-          } else {
-            totalWeight += 34 * 4; // P2PKH output
-          }
-        } else {
-          totalWeight += 31 * 4; // Default to P2WPKH
-        }
-      }
-
-      // Add change output
-      totalWeight += 31 * 4; // P2WPKH change
-
-      // Convert weight to vbytes
-      const vbytes = Math.ceil(totalWeight / 4);
-
-      return BigInt(Math.ceil(vbytes * feeRate));
-    } catch (error) {
-      logger.error("transaction-utxo-service", {
-        message: "Error calculating fee",
-        error: error instanceof Error ? error.message : String(error),
-        inputCount: inputs.length,
-        outputCount: outputs.length,
-        feeRate
-      });
-      // Fallback to simple calculation
-      return this.estimateFeeForInputCount(inputs.length, outputs.length, feeRate);
-    }
+    const vbytes = this.estimateSignedVsize(
+      inputs.map((input) => input.scriptType || "P2WPKH"),
+      outputs,
+    );
+    return BigInt(Math.ceil(vbytes * feeRate));
   }
 
   /**
-   * Estimate fee for a given number of inputs
+   * Virtual size of the signed transaction: inputs with their witness, every
+   * output sized from its script bytes, plus a P2WPKH change output.
+   * Exposed for tests; the fee is feeRate times this value.
+   */
+  static estimateSignedVsize(
+    inputScriptTypes: ScriptType[],
+    outputs: Output[],
+  ): number {
+    // version (4) + locktime (4) + input count (1) + output count (1)
+    let weight = 10 * 4;
+    if (inputScriptTypes.some((type) => this.isWitnessInput(type))) {
+      weight += 2; // segwit marker and flag, witness bytes
+    }
+    for (const type of inputScriptTypes) {
+      // getInputSize is already in vbytes and includes the signed witness
+      weight += this.getInputSize(type) * 4;
+    }
+    for (const output of outputs) {
+      weight += this.getOutputSize(output) * 4;
+    }
+    weight += 31 * 4; // P2WPKH change
+    return Math.ceil(weight / 4);
+  }
+
+  private static isWitnessInput(scriptType: ScriptType): boolean {
+    // P2SH is treated as P2SH-P2WPKH by getInputSize
+    return scriptType !== "P2PKH";
+  }
+
+  /**
+   * Serialized output size: value (8) + script length varint + script.
+   * Uses the script bytes when the output carries a hex script (SRC-20 and
+   * OLGA outputs do); otherwise falls back to the address type.
+   */
+  private static getOutputSize(output: Output): number {
+    const script = output.script;
+    if (
+      typeof script === "string" && script.length > 0 &&
+      script.length % 2 === 0 && /^[0-9a-fA-F]+$/.test(script)
+    ) {
+      const scriptBytes = script.length / 2;
+      const varint = scriptBytes < 0xfd ? 1 : 3;
+      return 8 + varint + scriptBytes;
+    }
+    const address = output.address;
+    if (address) {
+      const lower = address.toLowerCase();
+      if (lower.startsWith("bc1p") || lower.startsWith("tb1p")) return 43; // P2TR
+      if (lower.startsWith("bc1") || lower.startsWith("tb1")) {
+        return address.length > 50 ? 43 : 31; // P2WSH : P2WPKH
+      }
+      if (address.startsWith("3") || address.startsWith("2")) return 32; // P2SH
+      return 34; // P2PKH
+    }
+    return 31; // Default to P2WPKH
+  }
+
+  /**
+   * Estimate fee for a given number of P2WPKH inputs
    */
   private static estimateFeeForInputCount(
     inputCount: number,
-    outputCount: number,
+    outputs: Output[],
     feeRate: number
   ): bigint {
-    // Assume P2WPKH inputs (68 vbytes each)
-    const baseSize = 10; // Version + locktime
-    const inputSize = inputCount * 68;
-    const outputSize = outputCount * 31 + 31; // Outputs + change
-    const totalSize = baseSize + inputSize + outputSize;
-
-    return BigInt(Math.ceil(totalSize * feeRate));
+    const vbytes = this.estimateSignedVsize(
+      Array.from({ length: inputCount }, () => "P2WPKH" as ScriptType),
+      outputs,
+    );
+    return BigInt(Math.ceil(vbytes * feeRate));
   }
 
   /**
