@@ -2,6 +2,7 @@ import {
   StampCreationService,
   StampValidationService,
 } from "$server/services/stamp/index.ts";
+import { MAX_CP_STAMP_FILE_BYTES } from "$lib/utils/bitcoin/minting/olga/olgaSizeLimits.ts";
 import { assertEquals, assertExists } from "@std/assert";
 import { Psbt } from "bitcoinjs-lib";
 
@@ -442,8 +443,8 @@ Deno.test("Fee normalization for Stamp creation", async () => {
 // Test error cases specifically
 Deno.test("Stamp creation error handling", async (t) => {
   await t.step("Oversized file error", async () => {
-    // Create a string that's larger than the 64KB limit
-    const largeFile = "A".repeat(70 * 1024); // 70KB of data
+    // Create a base64 payload whose decoded size exceeds the 74,237-byte limit
+    const largeFile = btoa("A".repeat(MAX_CP_STAMP_FILE_BYTES + 1));
 
     try {
       await StampCreationService.createStampIssuance({
@@ -465,7 +466,9 @@ Deno.test("Stamp creation error handling", async (t) => {
         ? error.message
         : String(error);
       assertEquals(
-        /file size|too large|exceeds/i.test(errorMessage),
+        /file size|too large|exceeds|most this data can hold/i.test(
+          errorMessage,
+        ),
         true,
         `Error should mention file size: ${errorMessage}`,
       );

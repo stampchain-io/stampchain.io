@@ -56,7 +56,7 @@ export default function GetStampingCta() {
           <p>
             Whichever way you stamp, the machine handles everything, from low-fi
             pixel art (png/jpg/gif) to hi-res vector art (svg/html) - up to
-            65kB.
+            72kB.
             <br />
             Set your editions, tune the fee with the slider and preview your
             stamp in fullscreen or as a stamp card before you sign.

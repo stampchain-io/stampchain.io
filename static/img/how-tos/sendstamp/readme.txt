@@ -15,10 +15,10 @@ This feature gives creators more flexibility and branding options while adhering
 Both types of stamps ensure immutability and permanence within the blockchain.
 
 OLGA:
-OLGA is a new encoding format in the Stamps protocol that eliminates the need for Base64 encoding. It reduces transaction sizes by 50% and minting costs by 60–70% while preserving original functionality. First implemented in Block 833000, OLGA enhances storage efficiency for images on the Bitcoin blockchain, making STAMPS up to 64kB more accessible and cost-effective.
+OLGA is a new encoding format in the Stamps protocol that eliminates the need for Base64 encoding. It reduces transaction sizes by 50% and minting costs by 60–70% while preserving original functionality. First implemented in Block 833000, OLGA enhances storage efficiency for images on the Bitcoin blockchain, making STAMPS up to 72kB more accessible and cost-effective.
 
 1- Complete the information
-Upload Art: Click on the Upload Image icon to select an image file (PNG, JPG, GIF, or SVG) with a maximum size of 64kB. Once uploaded you will see the preview at the right.
+Upload Art: Click on the Upload Image icon to select an image file (PNG, JPG, GIF, or SVG) with a maximum size of 72kB. Once uploaded you will see the preview at the right.
 Editions: How many would you like to create (you can use + or - to increase or decrease to adjust the number)
 Lock Editions: by checking the box, it will not be possible in the future to add new editions. By leaving the checkbox empty, you can increase the number of editions. Be aware that this functionality is not offered in the platform. 
 Posh stamp: by checking the box, a new field will appear. You can name your stamp. A few remarks, the name cannot start with A and must be max 13 characters. And has additional costs in XCP??
