@@ -5,6 +5,7 @@
  * This test file imports and tests the actual production BitcoinUtxoManager
  * to ensure coverage tracking works properly.
  */
+import "../helpers/isolatedEnv.ts";
 
 import { assertEquals } from "@std/assert";
 import { utxoFixtures } from "../fixtures/utxoFixtures.ts";

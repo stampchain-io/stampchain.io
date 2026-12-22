@@ -2,6 +2,7 @@
  * @fileoverview Comprehensive tests for Dependency-Injected QuicknodeService
  * Tests all RPC methods, retry logic, fallback mechanisms, and error scenarios
  */
+import "../helpers/isolatedEnv.ts";
 
 import { assertEquals, assertExists } from "@std/assert";
 import { beforeEach, describe, it } from "jsr:@std/testing@1.0.14/bdd";

@@ -2,6 +2,7 @@
  * Comprehensive tests for SRC20MarketService
  * Tests DB-sourced implementation (no external API calls)
  */
+import "../helpers/isolatedEnv.ts";
 
 import { SRC20MarketService } from "$server/services/src20/marketService.ts";
 import { assertEquals, assertExists } from "@std/assert";

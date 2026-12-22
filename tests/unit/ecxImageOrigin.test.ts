@@ -1,3 +1,4 @@
+import "../helpers/isolatedEnv.ts";
 import { assertEquals } from "@std/assert";
 import { getCdnUrl, getStampImageSrc } from "$lib/utils/ui/media/imageUtils.ts";
 

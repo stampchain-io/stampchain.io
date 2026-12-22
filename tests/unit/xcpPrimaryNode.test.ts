@@ -3,6 +3,7 @@
  * the public node is the fallback. The node's address is private: it must not
  * appear in any error message a route could return to a client.
  */
+import "../helpers/isolatedEnv.ts";
 import { assert, assertEquals } from "@std/assert";
 import { restore, stub } from "@std/testing/mock";
 

@@ -37,7 +37,8 @@ if (!env[INSTALLED]) {
   // A key mapped to undefined has been deleted in this worker.
   const overlay = new Map<string, string | undefined>();
 
-  env.get = (key: string) => overlay.has(key) ? overlay.get(key) : real.get(key);
+  env.get = (key: string) =>
+    overlay.has(key) ? overlay.get(key) : real.get(key);
   env.has = (key: string) =>
     overlay.has(key) ? overlay.get(key) !== undefined : real.has(key);
   env.set = (key: string, value: string) => {

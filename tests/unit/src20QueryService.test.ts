@@ -2,6 +2,7 @@
  * @fileoverview Comprehensive tests for SRC20QueryService
  * Aims for 100% coverage with mocked dependencies and fixtures
  */
+import "../helpers/isolatedEnv.ts";
 
 import { assertEquals, assertExists, assertRejects } from "@std/assert";
 import {

@@ -4,6 +4,7 @@
  * Tests configuration loading, environment variable parsing, validation,
  * and client configuration generation.
  */
+import "../helpers/isolatedEnv.ts";
 
 import { assertEquals, assertExists, assertThrows } from "@std/assert";
 import {

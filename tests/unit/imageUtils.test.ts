@@ -1,3 +1,4 @@
+import "../helpers/isolatedEnv.ts";
 import {
   getSRC101Data,
   getSRC20ImageSrc,

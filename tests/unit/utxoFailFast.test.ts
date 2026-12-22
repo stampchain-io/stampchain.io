@@ -9,6 +9,7 @@
  *   refuses the build when Counterparty cannot answer;
  * - compose routes answer 503 + Retry-After at their deadline.
  */
+import "../helpers/isolatedEnv.ts";
 import {
   assert,
   assertEquals,

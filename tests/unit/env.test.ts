@@ -5,6 +5,7 @@
  * Note: env.ts sets environment variables and global state when imported,
  * so we test the logic indirectly by examining its effects
  */
+import "../helpers/isolatedEnv.ts";
 
 import { assertEquals, assertExists } from "@std/assert";
 
