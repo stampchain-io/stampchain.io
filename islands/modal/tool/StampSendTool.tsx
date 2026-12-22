@@ -590,7 +590,7 @@ export function StampSendTool() {
                         e.preventDefault();
                         handleStampSelect(stamp.stamp?.toString() ?? "");
                       }}
-                      class={`${inputFieldDropdownHover} gap-1.5`}
+                      class={`${inputFieldDropdownHover} gap-3`}
                     >
                       <img
                         src={`/api/v2/stamp/${stamp.stamp}/preview`}
