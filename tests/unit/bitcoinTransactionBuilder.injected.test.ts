@@ -2,6 +2,7 @@
  * @fileoverview BitcoinTransactionBuilder tests using dependency injection and UTXO fixtures
  * This version uses the refactored BitcoinTransactionBuilder with injected dependencies
  */
+import "../helpers/isolatedEnv.ts";
 
 import { assertEquals, assertExists, assertRejects } from "@std/assert";
 import {

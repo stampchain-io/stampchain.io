@@ -2,6 +2,7 @@
  * @fileoverview Comprehensive BitcoinTransactionBuilder tests with dependency injection and fixtures
  * Combines unit tests, integration tests, and fixture-based tests for full coverage
  */
+import "../helpers/isolatedEnv.ts";
 
 import {
   assertEquals,

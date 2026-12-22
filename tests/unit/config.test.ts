@@ -4,6 +4,7 @@
  * Tests the server configuration module including environment variable handling
  * and client configuration generation.
  */
+import "../helpers/isolatedEnv.ts";
 
 import { assert, assertEquals, assertExists } from "@std/assert";
 import {

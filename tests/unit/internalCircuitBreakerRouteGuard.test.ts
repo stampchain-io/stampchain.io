@@ -3,6 +3,7 @@
  * for both methods. It shipped unguarded, so anyone could POST to re-open every
  * circuit breaker in production and GET upstream health metrics.
  */
+import "../helpers/isolatedEnv.ts";
 import { assertEquals } from "@std/assert";
 import { handler } from "../../routes/api/internal/test-reset-circuit-breakers.ts";
 

@@ -3,6 +3,7 @@
  * Extends existing logger.test.ts to achieve near 100% coverage
  * Focuses on file writing, client-side scenarios, and edge cases
  */
+import "../helpers/isolatedEnv.ts";
 
 import { logger } from "$lib/utils/logger.ts";
 import { assert, assertEquals } from "@std/assert";

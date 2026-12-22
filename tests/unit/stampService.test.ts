@@ -1,3 +1,4 @@
+import "../helpers/isolatedEnv.ts";
 import { assertEquals, assertExists } from "@std/assert";
 
 // Set environment to skip Redis before importing database-related modules

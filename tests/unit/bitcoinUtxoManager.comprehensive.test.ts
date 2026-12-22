@@ -3,6 +3,7 @@
  * Tests the estimateVoutSize static method using UTXO fixtures
  * CI-compatible with no external dependencies
  */
+import "../helpers/isolatedEnv.ts";
 
 import { assertEquals, assertExists } from "@std/assert";
 import { describe, it } from "jsr:@std/testing@1.0.14/bdd";

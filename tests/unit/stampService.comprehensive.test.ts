@@ -3,6 +3,7 @@
  * Tests all public methods using mocked repository and service dependencies
  * Ensures CI compatibility with proper mocking and fixtures
  */
+import "../helpers/isolatedEnv.ts";
 
 import { assertEquals, assertExists, assertRejects } from "@std/assert";
 import {

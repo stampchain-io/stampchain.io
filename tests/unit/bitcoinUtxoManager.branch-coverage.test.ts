@@ -10,6 +10,7 @@
  * - Fee calculation branches
  * - UTXO filtering and exclusion logic
  */
+import "../helpers/isolatedEnv.ts";
 
 import { assertEquals, assertExists, assertRejects } from "@std/assert";
 import { Buffer } from "node:buffer";

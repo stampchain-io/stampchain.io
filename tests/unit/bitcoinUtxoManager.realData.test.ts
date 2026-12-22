@@ -3,6 +3,7 @@
  * Tests with actual Bitcoin UTXO data from mempool.space
  * Validates that our estimates work with real-world data
  */
+import "../helpers/isolatedEnv.ts";
 
 import { assertEquals, assertExists } from "@std/assert";
 import { describe, it } from "jsr:@std/testing@1.0.14/bdd";

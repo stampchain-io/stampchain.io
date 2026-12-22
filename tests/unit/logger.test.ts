@@ -1,3 +1,4 @@
+import "../helpers/isolatedEnv.ts";
 import { assert, assertEquals } from "@std/assert";
 import { logger } from "$lib/utils/logger.ts";
 

@@ -4,6 +4,7 @@
  * including deprecated methods and route detection logic.
  * Fixed to work properly in CI with correct HTTP status expectations.
  */
+import "../helpers/isolatedEnv.ts";
 
 import { ResponseUtil } from "$lib/utils/api/responses/responseUtil.ts";
 import { RouteType } from "$server/services/infrastructure/cacheService.ts";

@@ -2,6 +2,7 @@
  * Comprehensive unit tests for SRC20UtilityService
  * Covers all methods including formatSRC20Row, calculateTickHash, validation methods, and edge cases
  */
+import "../helpers/isolatedEnv.ts";
 
 import { DatabaseManager } from "$server/database/databaseManager.ts";
 import { SRC20QueryService } from "$server/services/src20/queryService.ts";

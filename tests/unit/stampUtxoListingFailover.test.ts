@@ -3,6 +3,7 @@
  * Cursors are node-local: continuing page 2 on a different node than page 1
  * can skip rows, and a skipped row is a stamp UTXO spent as a fee input.
  */
+import "../helpers/isolatedEnv.ts";
 import { assert, assertEquals } from "@std/assert";
 import { restore, stub } from "@std/testing/mock";
 

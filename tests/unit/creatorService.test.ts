@@ -1,3 +1,4 @@
+import "../helpers/isolatedEnv.ts";
 import { CreatorService } from "$server/services/creator/creatorService.ts";
 import { StampService } from "$server/services/stampService.ts";
 import { assertEquals } from "@std/assert";
