@@ -13,6 +13,7 @@ import {
 import { assertSpyCall, spy } from "@std/testing@1.0.14/mock";
 import { Buffer } from "node:buffer";
 import * as bitcoinjsMock from "../mocks/bitcoinjs-lib.mock.ts";
+import { MAX_CP_STAMP_FILE_BYTES } from "$lib/utils/bitcoin/minting/olga/olgaSizeLimits.ts";
 
 const mockCIP33 = {
   base64_to_hex: spy((base64: string) =>
@@ -161,7 +162,7 @@ describe("StampCreationService", () => {
     });
 
     it("should validate file size limits", async () => {
-      const maxFileSize = 64 * 1024; // 64KB limit
+      const maxFileSize = MAX_CP_STAMP_FILE_BYTES; // 74,237 bytes (about 72KB)
       const mockService = {
         createStampIssuance: (params: any) => {
           const fileSize = Math.ceil((params.file.length * 3) / 4); // Base64 to bytes
@@ -177,7 +178,7 @@ describe("StampCreationService", () => {
       };
 
       // Create oversized file (base64 encoding adds ~33% overhead)
-      const oversizedFile = "A".repeat(90 * 1024); // ~90KB base64 = ~67KB decoded
+      const oversizedFile = "A".repeat(110 * 1024); // ~110KB base64 = ~82KB decoded
 
       await assertRejects(
         () =>

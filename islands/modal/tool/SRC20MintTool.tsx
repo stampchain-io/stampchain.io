@@ -539,7 +539,7 @@ export function SRC20MintTool({
               {dropdown.isOpen &&
                 searchResults.length > 0 && !isSelecting && (
                 <ul
-                  class={`${inputFieldDropdown} max-h-[199px] ${dropdown.listClass}`}
+                  class={`${inputFieldDropdown} max-h-[198px] ${dropdown.listClass}`}
                 >
                   {searchResults.map((result: SearchResult) => (
                     <li

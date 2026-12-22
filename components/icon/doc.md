@@ -219,7 +219,7 @@ cursor: pointer
   - **Component**: `LogoIcon`
   - **Purpose**: Renders the Stampchain wordmark/logo as a clickable link (defaults to `/home`)
   - **Props**: `href`, `onClick`, `className`, `ariaLabel`, `"f-partial"`, `children`
-  - **Implementation note**: Uses the `stampchain` icon (`type="icon"`) rather than an `<img>` tag loading an SVG asset directly, because the logo's gradient-based static SVGs (`static/img/logo/logo-duotone-gradient.svg`) break `stroke:url(#gradient)` references during Fresh island hydration. `type="icon"` is used instead of `iconButton` to avoid nesting a second `<a>` inside the wrapping link, which would break the flex layout during SSR.
+  - **Implementation note**: Uses the `stampchain` icon (`type="icon"`) rather than an `<img>` of a gradient SVG, because `stroke:url(#gradient)` references break during Fresh island hydration. `type="icon"` is used instead of `iconButton` to avoid nesting a second `<a>` inside the wrapping link, which would break the flex layout during SSR.
   - **Location**: `components/icon/LogoIcon.tsx`
 
 - **UserProfileIcon.tsx**: Shared creator/artist avatar icon

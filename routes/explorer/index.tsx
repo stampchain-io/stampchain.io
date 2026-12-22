@@ -19,9 +19,9 @@ import {
   DATA_PLACEHOLDER_PROD_EXPLORER_OVERVIEW_PAGE,
 } from "$lib/utils/dataPlaceholderProd.ts";
 import { ErrorHandlingUtils } from "$lib/utils/errorHandling.ts";
-import { getCurrentBlock, MAX_RETRIES } from "$lib/utils/mempool.ts";
 import { StampController } from "$server/controller/stampController.ts";
 import { ExplorerFeedRepository } from "$server/database/explorerFeedRepository.ts";
+import { BlockService } from "$server/services/core/blockService.ts";
 import { CollectionService } from "$server/services/core/collectionService.ts";
 import { SRC20Service } from "$server/services/src20/index.ts";
 import type { StampPageProps } from "$types/api.d.ts";
@@ -642,22 +642,23 @@ export type IndexedBlock = {
 };
 
 /** Confirmed height for the explorer title pill.
- * ECX reads the indexer tip on `chainLabel`. Bitcoin reads the mempool tip
- * and never that label. A timeout or a failed lookup is a null height.
+ * ECX reads the indexer tip on `chainLabel`. Bitcoin reads the stampchain
+ * indexed height (`last_block` on the stamps API). A timeout or a failed
+ * lookup is a null height.
  */
 export async function resolveExplorerIndexedBlock(
   state: { chainLabel?: ChainLabel | null } | undefined,
   options?: {
     chain?: ChainId;
-    readBitcoinTip?: () => Promise<number | null>;
+    readIndexedHeight?: () => Promise<number | null>;
     budgetMs?: number;
   },
 ): Promise<IndexedBlock> {
   if ((options?.chain ?? getChainId()) === "ecx") {
     return indexedBlockFrom(state) ?? { height: null, href: null };
   }
-  const height = await bitcoinConfirmedHeight(
-    options?.readBitcoinTip ?? (() => getCurrentBlock(MAX_RETRIES)),
+  const height = await indexedHeight(
+    options?.readIndexedHeight ?? readStampchainHeight,
     options?.budgetMs ?? TIP_BUDGET_MS,
   );
   return {
@@ -666,8 +667,20 @@ export async function resolveExplorerIndexedBlock(
   };
 }
 
-/** Mempool tip, or null when the lookup misses the short deadline. */
-async function bitcoinConfirmedHeight(
+/** Stampchain indexed tip, the same height the stamps API returns. */
+async function readStampchainHeight(): Promise<number | null> {
+  try {
+    const height = await BlockService.getLastBlock();
+    return typeof height === "number" && Number.isFinite(height)
+      ? height
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Indexed tip, or null when the lookup misses the short deadline. */
+async function indexedHeight(
   read: () => Promise<number | null>,
   budgetMs: number,
 ): Promise<number | null> {

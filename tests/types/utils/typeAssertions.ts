@@ -5,6 +5,8 @@
  * at compile time using TypeScript's type system.
  */
 
+import { MAX_CP_STAMP_FILE_BYTES } from "$lib/utils/bitcoin/minting/olga/olgaSizeLimits.ts";
+
 // Basic type equality assertion
 export type AssertEqual<T, U> = T extends U ? U extends T ? true : false
   : false;
@@ -402,7 +404,8 @@ export function isValidBase64StampData(data: string): boolean {
     // Check if it's valid base64
     const decoded = atob(data);
     // Check if it has reasonable length for stamp data
-    return decoded.length > 0 && decoded.length <= 64000; // 64KB max
+    return decoded.length > 0 &&
+      decoded.length <= MAX_CP_STAMP_FILE_BYTES; // 74,237 bytes (about 72KB)
   } catch {
     return false;
   }
