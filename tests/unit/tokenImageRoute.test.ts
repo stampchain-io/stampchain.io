@@ -77,3 +77,89 @@ Deno.test({
     assertEquals((await call("not-a-hash")).status, 404);
   },
 });
+
+// Exact wire contract of every branch: a response helper must not add headers
+// (site CSP, Vary, X-API-Version, immutable cache) to this route.
+const SVG = '<svg xmlns="http://www.w3.org/2000/svg"></svg>';
+const empty = (status: number) => ({ status, headers: {}, body: "" });
+const contract: [
+  string,
+  string,
+  () => Promise<Response>,
+  { status: number; headers: Record<string, string>; body: string },
+][] = [
+  [
+    "malformed hash",
+    "not-a-hash",
+    () => Promise.reject(new Error("must not fetch")),
+    empty(404),
+  ],
+  [
+    "non-SRC-20 stamp",
+    OTHER,
+    () => Promise.reject(new Error("must not fetch")),
+    empty(404),
+  ],
+  [
+    "upstream 404",
+    SRC20,
+    () => Promise.resolve(new Response("missing", { status: 404 })),
+    empty(404),
+  ],
+  [
+    "upstream 500",
+    SRC20,
+    () => Promise.resolve(new Response("broken", { status: 500 })),
+    empty(502),
+  ],
+  [
+    "upstream body is not an SVG",
+    SRC20,
+    () => Promise.resolve(new Response("<html></html>")),
+    empty(502),
+  ],
+  [
+    "upstream fetch throws",
+    SRC20,
+    () => Promise.reject(new Error("timeout")),
+    empty(502),
+  ],
+  [
+    "SVG success",
+    SRC20,
+    () => Promise.resolve(new Response(SVG)),
+    {
+      status: 200,
+      headers: {
+        "cache-control": "public, max-age=86400",
+        "content-security-policy":
+          "sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:",
+        "content-type": "image/svg+xml; charset=utf-8",
+        "x-content-type-options": "nosniff",
+      },
+      body: SVG,
+    },
+  ],
+];
+for (const [name, txHash, upstream, expected] of contract) {
+  Deno.test({
+    ...opts,
+    name: `exact status, headers and body: ${name}`,
+    async fn() {
+      stub(globalThis, "fetch", upstream);
+      try {
+        const res = await call(txHash);
+        assertEquals(
+          {
+            status: res.status,
+            headers: Object.fromEntries(res.headers),
+            body: await res.text(),
+          },
+          expected,
+        );
+      } finally {
+        restore();
+      }
+    },
+  });
+}

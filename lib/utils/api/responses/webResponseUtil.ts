@@ -329,6 +329,19 @@ export class WebResponseUtil {
     });
   }
 
+  /**
+   * Response carrying exactly the given headers: no security, cache, `Vary`
+   * or `X-API-Version` defaults. For routes that own their full header set,
+   * such as a sandboxed SVG or an empty-bodied error.
+   */
+  static bare(
+    body: BodyInit | null,
+    status: number,
+    headers: Record<string, string> = {},
+  ): Response {
+    return new Response(body, { status, headers });
+  }
+
   static binaryResponse(
     data: Uint8Array | ArrayBuffer,
     mimeType: string,
