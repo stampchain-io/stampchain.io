@@ -4,6 +4,7 @@ import {
   stripSrc20JsonOverlay,
 } from "$lib/utils/ui/media/imageUtils.ts";
 
+import { WebResponseUtil } from "$lib/utils/api/responses/webResponseUtil.ts";
 import { isSrc20StampTx } from "$server/database/src20StampLookup.ts";
 
 const TX_HASH = /^[a-f0-9]{64}$/;
@@ -33,12 +34,12 @@ export const handler: Handlers = {
   async GET(_req, ctx) {
     const txHash = (ctx.params.txHash ?? "").toLowerCase();
     if (!TX_HASH.test(txHash)) {
-      return new Response(null, { status: 404 });
+      return WebResponseUtil.bare(null, 404);
     }
 
     try {
       if (!(await isSrc20StampTx(txHash))) {
-        return new Response(null, { status: 404 });
+        return WebResponseUtil.bare(null, 404);
       }
       const upstream = await fetch(`${getCdnUrl()}/stamps/${txHash}.svg`, {
         signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
@@ -48,21 +49,20 @@ export const handler: Handlers = {
         },
       });
       if (!upstream.ok) {
-        return new Response(null, {
-          status: upstream.status === 404 ? 404 : 502,
-        });
+        return WebResponseUtil.bare(
+          null,
+          upstream.status === 404 ? 404 : 502,
+        );
       }
 
       const svg = await upstream.text();
       if (!svg.includes("<svg")) {
-        return new Response(null, { status: 502 });
+        return WebResponseUtil.bare(null, 502);
       }
 
-      return new Response(stripSrc20JsonOverlay(svg), {
-        headers: SVG_HEADERS,
-      });
+      return WebResponseUtil.bare(stripSrc20JsonOverlay(svg), 200, SVG_HEADERS);
     } catch {
-      return new Response(null, { status: 502 });
+      return WebResponseUtil.bare(null, 502);
     }
   },
 };
