@@ -86,9 +86,13 @@ export const handler: Handlers<SRC20CreateResponse | TXError> = {
         }
 
         return ApiResponseUtil.badRequest(
-          `Missing required SRC20 fields: ${
-            missingFields.join(", ")
-          }. Please ensure your wallet is connected.`,
+          `Missing required SRC20 fields: ${missingFields.join(", ")}.${
+            !body.tick ? " Enter a ticker name." : ""
+          }${
+            !(body.sourceAddress || body.fromAddress || body.changeAddress)
+              ? " Please ensure your wallet is connected."
+              : ""
+          }`,
         );
       }
 

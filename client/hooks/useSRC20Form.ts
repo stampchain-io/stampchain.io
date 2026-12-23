@@ -465,8 +465,8 @@ export function useSRC20Form(
     action: string,
   ): { isValid: boolean; error?: string } {
     // Basic validations
-    if (!formState.token) {
-      return { isValid: false, error: "Token is required" };
+    if (!formState.token.trim()) {
+      return { isValid: false, error: "Please enter a ticker name." };
     }
     if (formState.fee <= 0) {
       return { isValid: false, error: "Fee must be greater than 0" };
@@ -510,6 +510,15 @@ export function useSRC20Form(
 
     return { isValid: true };
   }
+
+  const validateForm = () => {
+    const { isValid, error } = validateFormState(formState, action);
+    setApiError(error || "");
+    if (!formState.token.trim()) {
+      setFormState((prev) => ({ ...prev, tokenError: error || "" }));
+    }
+    return isValid;
+  };
 
   // Update the effect to use validation
   useEffect(() => {
@@ -730,6 +739,9 @@ export function useSRC20Form(
         return;
       }
 
+      // Validate deployment before using a cached PSBT or requesting a new one.
+      if (action === "deploy" && !validateForm()) return;
+
       // Validate required fields for the operation
       if (action === "mint" && (!formState.token || formState.token === "")) {
         logger.error("src20-mint", {
@@ -944,6 +956,7 @@ export function useSRC20Form(
     handleChangeFee,
     handleInputChange,
     handleSubmit,
+    validateForm,
     fetchFees,
     forceRefresh,
     config,
