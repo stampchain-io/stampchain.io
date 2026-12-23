@@ -300,6 +300,13 @@ export class SRC20QueryService {
       throw new Error(`Tick ${tick} not found`);
     }
     const { max_supply, total_minted } = mint_status;
+    if (total_minted == null) {
+      // Fail closed: without indexed token stats we cannot tell whether this
+      // mint would exceed max supply (ECX had IRONB/BTC reading as 0 minted).
+      throw new Error(
+        `Mint supply for ${tick} is not available yet; refusing to check minted-out status`,
+      );
+    }
     const isMintedOut = new Big(total_minted).plus(amount).gt(max_supply);
     return { ...mint_status, minted_out: isMintedOut };
   }
@@ -1038,7 +1045,7 @@ export class SRC20QueryService {
                   market_data_sources: market.market_data_sources || market.market_data || {},
                 };
                 (enriched[i + index] as any).market_data = enrichedMarketData;
-                (enriched[i + index] as any).holders = row.holders || (market as any).holder_count || 0;
+                (enriched[i + index] as any).holders = row.holders ?? (market as any).holder_count ?? null;
               } else {
                 // Optional: Log if a tick is not found in the market map, can be noisy
                 console.log(`[enrichData] Market data not found for tick: '${row.tick}' (lookup key: '${tickForLookup}')`);
@@ -1075,7 +1082,7 @@ export class SRC20QueryService {
               price_source_type: row.price_source_type || "unknown", // Default to "unknown" if not present
               volume_24h_btc: row.volume_24h_btc || "0",
               change_24h_percent: row.price_change_24h_percent || 0, // Keep consistent with schema
-              holder_count: row.holders || 0
+              holder_count: row.holders ?? null
             };
 
             // 🎯 V2.3 CLEAN: Remove duplicate root fields
@@ -1090,10 +1097,11 @@ export class SRC20QueryService {
                     // ✅ CLEAN MINT PROGRESS STRUCTURE
           if (row.progress !== undefined || row.minted_amt !== undefined || row.total_mints !== undefined) {
             row.mint_progress = {
-              progress: row.progress || "0.00",
-              current: row.minted_amt || "0",
+              // null = stats not indexed for this tick (unknown, not zero)
+              progress: row.progress ?? null,
+              current: row.minted_amt ?? null,
               max: row.max || "0",
-              total_mints: row.total_mints || 0
+              total_mints: row.total_mints ?? null
             };
 
             // 🎯 V2.3 CLEAN: Remove duplicate root fields
