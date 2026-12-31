@@ -1,3 +1,4 @@
+import { serviceFeeInputError } from "$server/services/validation/serviceFeeInput.ts";
 import { TX_CONSTANTS } from "$constants";
 import { Handlers } from "$fresh/server.ts";
 import { ApiResponseUtil } from "$lib/utils/api/responses/apiResponseUtil.ts";
@@ -28,6 +29,9 @@ export const handler: Handlers = {
 
     try {
       const body: EstimateRequest = await req.json();
+
+      const serviceFeeError = serviceFeeInputError(body.service_fee);
+      if (serviceFeeError) return ApiResponseUtil.badRequest(serviceFeeError);
 
       logger.debug("stamps", {
         message: "Fee estimation request parsed",

@@ -1,3 +1,4 @@
+import { serviceFeeInputError } from "$server/services/validation/serviceFeeInput.ts";
 import { withComposeDeadline } from "$lib/utils/api/composeDeadline.ts";
 import { TX_CONSTANTS } from "$constants";
 import { Handlers } from "$fresh/server.ts";
@@ -50,6 +51,9 @@ const composeHandler: Handlers = {
         service_fee_address,
         dryRun,
       } = body;
+
+      const serviceFeeError = serviceFeeInputError(body.service_fee);
+      if (serviceFeeError) return ResponseUtil.badRequest(serviceFeeError);
       // The website's fairmint form sends its rate as options.satsPerVB; API
       // callers may send satsPerVB or satsPerKB, at the top level or in options.
       const options = (body.options ?? {}) as Record<string, unknown>;
