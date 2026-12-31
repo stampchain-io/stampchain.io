@@ -88,6 +88,33 @@ const composeHandler: Handlers = {
         return ApiResponseUtil.badRequest("Invalid inputs_set format.");
       }
 
+      // The input to sign must be one of the caller's own UTXOs (as
+      // create_psbt checks for the seller).
+      if (inputs_set) {
+        const [ownTxid, ownVout] = inputs_set.split(":");
+        let ownScript: string | undefined;
+        let addressScript: string | undefined;
+        try {
+          ownScript = (await commonUtxoService.getSpecificUTXO(
+            ownTxid,
+            parseInt(ownVout, 10),
+          ))?.script;
+          addressScript = Buffer.from(
+            bjsAddress.toOutputScript(address, network),
+          ).toString("hex");
+        } catch {
+          // Unknown UTXO or unusable address: answered below.
+        }
+        if (
+          !ownScript || !addressScript ||
+          ownScript.toLowerCase() !== addressScript
+        ) {
+          return ApiResponseUtil.badRequest(
+            "inputs_set UTXO does not belong to the provided address",
+          );
+        }
+      }
+
       const cpid = await StampController.resolveToCpid(identifier);
 
       const xcpApiCallOptions: any = {
