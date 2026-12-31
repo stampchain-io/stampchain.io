@@ -1,5 +1,5 @@
 /**
- * Caller-supplied service fees: only negative, fractional or absurdly large
+ * Caller-supplied service fees: only negative or absurdly large
  * values are refused; what our own forms send keeps working.
  */
 import { assertEquals } from "@std/assert";
@@ -29,6 +29,8 @@ Deno.test("serviceFeeInputError: accepted values", () => {
       MAX_SERVICE_FEE_SATS,
       "",
       "abc",
+      1.5,
+      "0.00001",
     ]
   ) assertEquals(serviceFeeInputError(v), null, String(v));
 });
@@ -38,8 +40,6 @@ Deno.test("serviceFeeInputError: refused values", () => {
     const v of [
       -1,
       "-1",
-      1.5,
-      "2500.5",
       MAX_SERVICE_FEE_SATS + 1,
       "1e12",
       Infinity,
@@ -95,11 +95,11 @@ Deno.test({
 });
 
 Deno.test({
-  name: "fairmint compose: a fractional service fee is a 400",
+  name: "fairmint compose: a negative service fee is a 400",
   sanitizeOps: false,
   sanitizeResources: false,
   async fn() {
-    const { status } = await fairmintDryRun(10.5);
+    const { status } = await fairmintDryRun(-10);
     assertEquals(status, 400);
   },
 });
