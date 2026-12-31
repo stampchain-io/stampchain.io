@@ -9,6 +9,7 @@ import {
   DEFAULT_PAGINATION,
   validateRequiredParams,
 } from "$server/services/validation/routeValidationService.ts";
+import { validateSortDirection } from "$server/services/validation/validationService.ts";
 
 export const handler: Handlers<AddressHandlerContext> = {
   async GET(req: Request, ctx) {
@@ -32,7 +33,13 @@ export const handler: Handlers<AddressHandlerContext> = {
 
       const { page, limit } = pagination;
       const enhanced = url.searchParams.get("enhanced") === "true";
-      const sortBy = url.searchParams.get("sortBy") || "DESC";
+      const sortValidation = validateSortDirection(
+        url.searchParams.get("sortBy"),
+      );
+      if (sortValidation instanceof Response) {
+        return sortValidation;
+      }
+      const sortBy = sortValidation;
 
       console.log(
         `[StampBalance] Processing request for ${address}, enhanced: ${enhanced}`,
@@ -53,7 +60,7 @@ export const handler: Handlers<AddressHandlerContext> = {
           address,
           limit || DEFAULT_PAGINATION.limit,
           page || DEFAULT_PAGINATION.page,
-          sortBy as "ASC" | "DESC",
+          sortBy,
         );
 
         // 🚀 MARKET DATA CONSOLIDATION: Always transform to v2.3 format
@@ -97,7 +104,7 @@ export const handler: Handlers<AddressHandlerContext> = {
           address,
           limit || DEFAULT_PAGINATION.limit,
           page || DEFAULT_PAGINATION.page,
-          sortBy as "ASC" | "DESC",
+          sortBy,
         );
       }
 
