@@ -264,8 +264,9 @@ export function StampBuyTool({
         });
       }
 
-      const feeRateKB = formState.fee * 1000;
-      const options = { return_psbt: true, fee_per_kb: feeRateKB };
+      // The fee is chosen in sat/vB; send it as such so rates under 1 sat/vB
+      // are not read as already-converted values by the server.
+      const options = { return_psbt: true, satsPerVB: formState.fee };
 
       const response = await fetch("/api/v2/create/dispense", {
         method: "POST",
