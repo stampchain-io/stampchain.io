@@ -442,6 +442,41 @@ export class BitcoinTransactionBuilder {
     }
   }
 
+  /**
+   * Script and value of one transaction output, read from the output itself
+   * rather than from an address lookup. Falls back to the raw transaction
+   * when the UTXO service has no script for it.
+   */
+  static async readFundingOutput(
+    txid: string,
+    vout: number,
+    knownValue?: number | string | bigint,
+  ): Promise<{ script: string; value: number; rawTxHex?: string }> {
+    const output = await BitcoinTransactionBuilder.commonUtxoService
+      .getSpecificUTXO(txid, vout);
+    let script = output?.script;
+    let value: number | undefined = output?.value !== undefined
+      ? Number(output.value)
+      : knownValue !== undefined
+      ? Number(knownValue)
+      : undefined;
+    let rawTxHex: string | undefined;
+    if (!script || value === undefined) {
+      const hex = await BitcoinTransactionBuilder.commonUtxoService
+        .getRawTransactionHex(txid);
+      const out = hex ? bitcoin.Transaction.fromHex(hex).outs[vout] : undefined;
+      if (out) {
+        rawTxHex = hex ?? undefined;
+        script ||= Buffer.from(out.script).toString("hex");
+        value ??= Number(out.value);
+      }
+    }
+    if (!script || value === undefined) {
+      throw new Error("Buyer's UTXO not found or already spent");
+    }
+    return { script, value, ...(rawTxHex ? { rawTxHex } : {}) };
+  }
+
   static async completePSBT(
     sellerPsbtHex: string,
     buyerUtxoString: string,
@@ -483,16 +518,28 @@ export class BitcoinTransactionBuilder {
       throw new Error("Buyer's UTXO not found or already spent");
     }
 
-    const buyerUtxo = buyerUtxoInfo.utxo;
-    if (!buyerUtxo.script || buyerUtxo.value === undefined) {
-      throw new Error("Incomplete buyer UTXO data.");
+    // The address lookup above can fill in a script built from the address
+    // when its provider leaves the script out, so read the output itself (as
+    // validateUTXOOwnership does) and check it pays the buyer's address.
+    const { script: buyerScript, value: buyerValue, rawTxHex: fetchedRawHex } =
+      await BitcoinTransactionBuilder.readFundingOutput(
+        buyerTxid,
+        buyerVout,
+        buyerUtxoInfo.utxo.value,
+      );
+    const buyerAddressScript = Buffer.from(
+      bitcoin.address.toOutputScript(buyerAddress, network),
+    ).toString("hex");
+    if (buyerScript.toLowerCase() !== buyerAddressScript) {
+      throw new Error("Buyer's UTXO does not belong to the buyer address");
     }
 
-    const scriptInfo = getScriptTypeInfo(buyerUtxo.script);
+    const scriptInfo = getScriptTypeInfo(buyerScript);
     let rawTxHex: string | undefined;
     if (!scriptInfo.isWitness) {
-      const hex = await BitcoinTransactionBuilder.commonUtxoService
-        .getRawTransactionHex(buyerTxid);
+      const hex = fetchedRawHex ??
+        await BitcoinTransactionBuilder.commonUtxoService
+          .getRawTransactionHex(buyerTxid);
       if (!hex) {
         throw new Error("Missing raw transaction for a legacy funding UTXO");
       }
@@ -508,8 +555,8 @@ export class BitcoinTransactionBuilder {
       {
         txid: buyerTxid,
         vout: buyerVout,
-        value: Number(buyerUtxo.value),
-        scriptHex: buyerUtxo.script,
+        value: Number(buyerValue),
+        scriptHex: buyerScript,
         ...(rawTxHex ? { rawTxHex } : {}),
         isWitness: scriptInfo.isWitness,
       },
