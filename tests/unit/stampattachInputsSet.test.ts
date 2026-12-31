@@ -81,5 +81,9 @@ Deno.test({
       body.error,
       "inputs_set UTXO does not belong to the provided address",
     );
+    assertNotEquals(
+      body.error,
+      "inputs_set UTXO could not be found or is already spent",
+    );
   },
 });
