@@ -99,16 +99,22 @@ const composeHandler: Handlers = {
             ownTxid,
             parseInt(ownVout, 10),
           ))?.script;
+        } catch {
+          // Lookup failed: answered below.
+        }
+        if (!ownScript) {
+          return ApiResponseUtil.badRequest(
+            "inputs_set UTXO could not be found or is already spent",
+          );
+        }
+        try {
           addressScript = Buffer.from(
             bjsAddress.toOutputScript(address, network),
           ).toString("hex");
         } catch {
-          // Unknown UTXO or unusable address: answered below.
+          // Unusable address: answered below.
         }
-        if (
-          !ownScript || !addressScript ||
-          ownScript.toLowerCase() !== addressScript
-        ) {
+        if (!addressScript || ownScript.toLowerCase() !== addressScript) {
           return ApiResponseUtil.badRequest(
             "inputs_set UTXO does not belong to the provided address",
           );
