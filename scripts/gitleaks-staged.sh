@@ -26,7 +26,7 @@ if [ ! -x "$BIN" ]; then
   mkdir -p "$DIR" || exit 0
   TMP="$(mktemp "${TMPDIR:-/tmp}/gitleaks.XXXXXX")" || exit 0
   URL="https://github.com/gitleaks/gitleaks/releases/download/v$VERSION/gitleaks_${VERSION}_${ASSET}.tar.gz"
-  if ! curl -sSfL -o "$TMP" "$URL"; then
+  if ! curl -sSfL --connect-timeout 10 --max-time 60 -o "$TMP" "$URL"; then
     rm -f "$TMP"
     echo "gitleaks: download failed; skipping local secret scan" >&2
     exit 0
@@ -36,7 +36,11 @@ if [ ! -x "$BIN" ]; then
     echo "gitleaks: checksum mismatch for the downloaded release; not using it" >&2
     exit 0
   fi
-  tar -xzf "$TMP" -C "$DIR" gitleaks && chmod +x "$BIN"
+  if ! { tar -xzf "$TMP" -C "$DIR" gitleaks && chmod +x "$BIN"; }; then
+    rm -f "$TMP" "$BIN"
+    echo "gitleaks: could not unpack the release; skipping local secret scan" >&2
+    exit 0
+  fi
   rm -f "$TMP"
 fi
 
