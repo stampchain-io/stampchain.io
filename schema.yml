@@ -4430,11 +4430,13 @@ components:
           properties:
             progress:
               type: string
-              description: "Minting progress as percentage string (e.g., '75.50')"
+              nullable: true
+              description: "Minting progress as percentage string (e.g., '75.50'); null when token stats are not indexed"
               example: "75.50"
             current:
               type: string
-              description: "Current total minted amount as string to preserve precision"
+              nullable: true
+              description: "Current total minted amount as string to preserve precision; null when unknown"
               example: "15750000000.000000000000000000"
             max:
               type: string
@@ -4442,7 +4444,8 @@ components:
               example: "21000000000.000000000000000000"
             total_mints:
               type: integer
-              description: "Total count of MINT transactions for this token (v2.3+)"
+              nullable: true
+              description: "Total count of MINT transactions for this token (v2.3+); null when unknown"
               example: 1234
 
         # 🚀 V2.3 CLEAN STRUCTURE: Market Data Object (for DEPLOY operations)
@@ -4503,7 +4506,8 @@ components:
               description: "7-day price change percentage"
             holders:
               type: number
-              description: "Number of unique token holders"
+              nullable: true
+              description: "Number of unique token holders; null when unknown"
               example: 31558
             last_updated:
               type: string
@@ -4743,10 +4747,22 @@ components:
           type: string
         total_minted:
           type: string
+          nullable: true
+          description: "Total minted; null when token stats are not indexed yet (unknown, not zero)"
         total_mints:
           type: number
         progress:
           type: string
+          nullable: true
+          description: "Mint progress percentage clamped to 0-100; null when unknown"
+        holders:
+          type: number
+          nullable: true
+          description: "Holder count from token stats; null when unknown"
+        stats_updated_at:
+          type: string
+          nullable: true
+          description: "When the token stats behind these numbers were last refreshed"
         decimals:
           type: number
         limit:

@@ -508,11 +508,13 @@ export interface Deployment {
  */
 export interface SRC20MintStatus {
   max_supply: string; // Maximum supply
-  total_minted: string; // Total minted so far
+  total_minted: string | null; // Total minted so far; null = stats not indexed
   limit: string; // Per-mint limit
   total_mints: number; // Total mint operations
-  progress: string; // Progress percentage
+  progress: string | null; // Progress percentage (0-100); null = unknown
   decimals: number; // Token decimals
+  holders?: number | null; // Holder count; null = unknown
+  stats_updated_at?: string | null; // When token stats were last refreshed
   tx_hash: string; // Associated transaction
 }
 
