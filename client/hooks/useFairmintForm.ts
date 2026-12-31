@@ -110,7 +110,7 @@ export function useFairmintForm(fairminters: any[]) {
         asset,
         quantity,
         options: {
-          fee_per_kb: fee * 1000,
+          satsPerVB: fee,
         },
         service_fee: config?.MINTING_SERVICE_FEE,
         service_fee_address: config?.MINTING_SERVICE_FEE_ADDRESS,
@@ -310,7 +310,7 @@ export function useFairmintForm(fairminters: any[]) {
           address,
           asset: formState.asset,
           quantity: formState.quantity,
-          fee_per_kb: formState.fee * 1000,
+          satsPerVB: formState.fee,
         },
       });
 
@@ -320,7 +320,7 @@ export function useFairmintForm(fairminters: any[]) {
         asset: formState.asset,
         quantity: formState.quantity,
         options: {
-          fee_per_kb: formState.fee * 1000,
+          satsPerVB: formState.fee,
         },
         service_fee: config?.MINTING_SERVICE_FEE,
         service_fee_address: config?.MINTING_SERVICE_FEE_ADDRESS,

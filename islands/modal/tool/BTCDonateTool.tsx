@@ -236,7 +236,7 @@ export function BTCDonateTool({
 
       const options = {
         return_psbt: true,
-        fee_per_kb: formState.fee * 1000,
+        satsPerVB: formState.fee,
       };
 
       const response = await fetch("/api/v2/create/dispense", {
