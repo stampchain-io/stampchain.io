@@ -7,20 +7,27 @@ Uses the test variable values from Newman CI to ensure all test endpoints have d
 Only selects columns that exist in both production AND test schema.
 """
 
-import pymysql
+import os
 import sys
+
+import pymysql
 from datetime import datetime
 
-# Production DB config (from .env)
-DB_CONFIG = {
-    "host": "3.81.158.147",
-    "port": 3306,
-    "user": "bitname",
-    "password": "mMwuB+StpoS6JxPjEGaj3g==",
-    "database": "btc_stamps",
-    "connect_timeout": 30,
-    "read_timeout": 60,
-}
+# Database connection, read from the environment. Nothing is hard-coded here.
+# Required: DB_HOST, DB_USER, DB_PASSWORD. Optional: DB_PORT (3306), DB_NAME (btc_stamps).
+def _db_config():
+    missing = [k for k in ("DB_HOST", "DB_USER", "DB_PASSWORD") if not os.environ.get(k)]
+    if missing:
+        sys.exit(f"Set {', '.join(missing)} in the environment before running this script.")
+    return {
+        "host": os.environ["DB_HOST"],
+        "port": int(os.environ.get("DB_PORT", "3306")),
+        "user": os.environ["DB_USER"],
+        "password": os.environ["DB_PASSWORD"],
+        "database": os.environ.get("DB_NAME", "btc_stamps"),
+        "connect_timeout": 30,
+        "read_timeout": 60,
+    }
 
 # Newman test variables - these drive what data we need
 TEST_VARS = {
@@ -561,7 +568,7 @@ def generate_sql(sections):
 
 def main():
     print("Connecting to production database...")
-    conn = pymysql.connect(**DB_CONFIG)
+    conn = pymysql.connect(**_db_config())
     print("Connected!")
 
     try:
