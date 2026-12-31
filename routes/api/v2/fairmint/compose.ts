@@ -50,8 +50,8 @@ const composeHandler: Handlers = {
         service_fee_address,
         dryRun,
       } = body;
-      // The website's fairmint form sends its rate as options.fee_per_kb (sats
-      // per kB), like the attach/detach forms; API callers send satsPerVB.
+      // The website's fairmint form sends its rate as options.satsPerVB; API
+      // callers may send satsPerVB or satsPerKB, at the top level or in options.
       const options = (body.options ?? {}) as Record<string, unknown>;
 
       // `quantity` is required for PAID fairminters but must be OMITTED for free

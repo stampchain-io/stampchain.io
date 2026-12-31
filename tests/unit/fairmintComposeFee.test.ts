@@ -145,7 +145,7 @@ Deno.test({
       );
     });
     try {
-      // Exactly what client/hooks/useFairmintForm.ts sends.
+      // A rate sent as options.fee_per_kb (sats per kB), as API callers may.
       const req = new Request("http://localhost/api/v2/fairmint/compose", {
         method: "POST",
         headers: { "content-type": "application/json" },
