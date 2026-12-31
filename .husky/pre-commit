@@ -1,4 +1,6 @@
 # Pre-commit Hook - Quick Validation
 # Aligned with CI/CD strategy - catches issues before commit
-# Runs: format check, lint, type check, import validation (report mode)
+# Runs: secret scan of staged changes, format check, lint, type check,
+# import validation (report mode)
+sh scripts/gitleaks-staged.sh || exit 1
 deno task validate:quick
