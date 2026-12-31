@@ -1,0 +1,40 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: ACM certificate and HTTPS listener for the stampchain.io prod ALB
+# Not deployed. The stack waits until the DNS validation records exist; DNS is at Cloudflare,
+# so someone with access adds them by hand (read them from the ACM console or describe-certificate).
+# The port 80 listener is not touched. Changing Cloudflare's SSL mode for the apex and www to
+# Full (strict) is a separate step, taken only after this listener answers.
+
+Parameters:
+  LoadBalancerArn:
+    Type: String
+    AllowedPattern: 'arn:aws:elasticloadbalancing:.+:loadbalancer/app/.+'
+  TargetGroupArn:
+    Type: String
+    AllowedPattern: 'arn:aws:elasticloadbalancing:.+:targetgroup/.+'
+    Description: The target group the port 80 listener forwards to
+  DomainName:
+    Type: String
+    Default: stampchain.io
+
+Resources:
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref DomainName
+      SubjectAlternativeNames:
+        - !Sub 'www.${DomainName}'
+      ValidationMethod: DNS
+
+  HttpsListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref LoadBalancerArn
+      Port: 443
+      Protocol: HTTPS
+      SslPolicy: ELBSecurityPolicy-TLS13-1-2-2021-06
+      Certificates:
+        - CertificateArn: !Ref Certificate
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn: !Ref TargetGroupArn
