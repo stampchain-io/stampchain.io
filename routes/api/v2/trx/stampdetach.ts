@@ -1,3 +1,4 @@
+import { serviceFeeInputError } from "$server/services/validation/serviceFeeInput.ts";
 import { withComposeDeadline } from "$lib/utils/api/composeDeadline.ts";
 import { TX_CONSTANTS } from "$constants";
 import { Handlers } from "$fresh/server.ts";
@@ -29,6 +30,10 @@ const composeHandler: Handlers = {
 
       const body = await req.json();
       const { utxo, destination, options = {} } = body;
+
+      const serviceFeeError = serviceFeeInputError(body.service_fee) ??
+        serviceFeeInputError(options?.service_fee);
+      if (serviceFeeError) return ApiResponseUtil.badRequest(serviceFeeError);
 
       // Validate required parameters
       if (!utxo) {

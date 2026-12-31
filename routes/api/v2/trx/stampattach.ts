@@ -1,3 +1,4 @@
+import { serviceFeeInputError } from "$server/services/validation/serviceFeeInput.ts";
 import { withComposeDeadline } from "$lib/utils/api/composeDeadline.ts";
 import { isUserFundsError } from "$server/services/src20/userFundsError.ts";
 import { TX_CONSTANTS } from "$constants";
@@ -58,6 +59,10 @@ const composeHandler: Handlers = {
       });
 
       const { address, identifier, quantity, inputs_set, options } = body;
+
+      const serviceFeeError = serviceFeeInputError(body.service_fee) ??
+        serviceFeeInputError(options?.service_fee);
+      if (serviceFeeError) return ApiResponseUtil.badRequest(serviceFeeError);
       const network = networks.bitcoin; // Or determine from address
 
       // Prepare args for normalizeFeeRate carefully due to exactOptionalPropertyTypes

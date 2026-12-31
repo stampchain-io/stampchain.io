@@ -1,3 +1,4 @@
+import { serviceFeeInputError } from "$server/services/validation/serviceFeeInput.ts";
 import { withComposeDeadline } from "$lib/utils/api/composeDeadline.ts";
 import { isUserFundsError } from "$server/services/src20/userFundsError.ts";
 import { FreshContext, Handlers } from "$fresh/server.ts";
@@ -31,6 +32,9 @@ const composeHandler: Handlers<NormalizedMintResponse | { error: string }> = {
     } catch (_error) {
       return ApiResponseUtil.badRequest("Invalid JSON format in request body");
     }
+
+    const serviceFeeError = serviceFeeInputError(body.service_fee);
+    if (serviceFeeError) return ApiResponseUtil.badRequest(serviceFeeError);
 
     // Check dryRun status early to handle dummy address logic
     const isDryRun = body.dryRun === true;
