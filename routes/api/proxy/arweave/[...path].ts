@@ -2,6 +2,11 @@ import { FreshContext } from "$fresh/server.ts";
 import { logger } from "$lib/utils/logger.ts";
 import { WebResponseUtil } from "$lib/utils/api/responses/webResponseUtil.ts";
 import { ApiResponseUtil } from "$lib/utils/api/responses/apiResponseUtil.ts";
+import {
+  PROXY_CONTENT_HEADERS,
+  PROXY_MAX_BYTES,
+  readUpstreamBody,
+} from "$server/services/proxy/externalContentProxy.ts";
 
 export const handler = async (
   _req: Request,
@@ -33,12 +38,21 @@ export const handler = async (
     }
 
     // Get the content and headers
-    const content = await response.arrayBuffer();
     const contentType = response.headers.get("content-type") ||
       "application/octet-stream";
-
-    // Convert to Uint8Array for direct response
-    const uint8Array = new Uint8Array(content);
+    const uint8Array = await readUpstreamBody(response);
+    if (!uint8Array) {
+      logger.warn("content", {
+        message: "Arweave content larger than the proxy limit",
+        url: arweaveUrl,
+        maxBytes: PROXY_MAX_BYTES,
+      });
+      return ApiResponseUtil.custom(
+        { error: "Arweave content is too large to proxy" },
+        502,
+        { forceNoCache: true },
+      );
+    }
 
     // Return binary content using ApiResponseUtil.custom for proper handling
     return ApiResponseUtil.custom(uint8Array, 200, {
@@ -50,6 +64,7 @@ export const handler = async (
         "Access-Control-Allow-Headers":
           "Content-Type, Accept, Origin, Authorization",
         "X-Proxy-Source": "arweave.net",
+        ...PROXY_CONTENT_HEADERS,
       },
     });
   } catch (error) {
