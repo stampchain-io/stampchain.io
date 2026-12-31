@@ -1319,6 +1319,8 @@ export class StampRepository {
     xcpBalances: XcpBalance[],
     order = "DESC"
   ): Promise<StampBalance[]> {
+    // Only ASC or DESC may reach the ORDER BY clause; anything else is DESC.
+    const direction = String(order).toUpperCase() === "ASC" ? "ASC" : "DESC";
     try {
       const assets = xcpBalances.map((balance) => balance.cpid);
       if (assets.length === 0) return [];
@@ -1346,7 +1348,7 @@ export class StampRepository {
         FROM ${STAMP_TABLE} st
         LEFT JOIN creator cr ON st.creator = cr.address
         WHERE st.cpid IN (${assets.map(() => "?").join(",")})
-        ORDER BY st.stamp ${order}
+        ORDER BY st.stamp ${direction}
         LIMIT ${limit}
         OFFSET ${offset}
       `;
