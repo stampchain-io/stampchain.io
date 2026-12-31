@@ -268,6 +268,22 @@ function stubMempool() {
   });
 }
 
+/** Answer the direct output lookup completePSBT makes for the buyer's UTXO. */
+function stubFundingOutputs(buyerScript = BUYER_SCRIPT) {
+  const service = (BitcoinTransactionBuilder as any).commonUtxoService;
+  return stub(
+    service,
+    "getSpecificUTXO",
+    (txid: unknown, vout: unknown) =>
+      Promise.resolve({
+        txid,
+        vout,
+        script: txid === BUYER_TXID ? buyerScript : ADDRESS_SCRIPT,
+        value: txid === BUYER_TXID ? 200_000 : 100_000,
+      }) as any,
+  );
+}
+
 /** A seller offer as create_psbt builds it under the given chain. */
 async function sellerOffer(env: Overrides): Promise<string> {
   const psbt = await buildListing(env);
@@ -284,6 +300,7 @@ async function completeListing(
   sellerHex: string,
 ): Promise<bitcoin.Psbt> {
   const fetchStub = stubMempool();
+  const outputStub = stubFundingOutputs();
   try {
     const sale = await withEnv(
       env,
@@ -297,6 +314,7 @@ async function completeListing(
     );
     return bitcoin.Psbt.fromHex(sale.completedPsbt);
   } finally {
+    outputStub.restore();
     fetchStub.restore();
   }
 }
@@ -334,4 +352,66 @@ Deno.test("complete_psbt: CHAIN=ecx refuses an offer without the marker", async 
     Error,
     "replay marker",
   );
+});
+
+Deno.test("complete_psbt: refuses a funding UTXO that pays another address", async () => {
+  const offer = await sellerOffer(BITCOIN);
+  const fetchStub = stubMempool();
+  const outputStub = stubFundingOutputs(ADDRESS_SCRIPT);
+  try {
+    await assertRejects(
+      () =>
+        withEnv(
+          BITCOIN,
+          () =>
+            BitcoinTransactionBuilder.completePSBT(
+              offer,
+              `${BUYER_TXID}:0`,
+              BUYER,
+              5,
+            ),
+        ),
+      Error,
+      "does not belong to the buyer address",
+    );
+  } finally {
+    outputStub.restore();
+    fetchStub.restore();
+  }
+});
+
+Deno.test("complete_psbt: reads the script from the raw transaction when the lookup has none", async () => {
+  const offer = await sellerOffer(BITCOIN);
+  const tx = new bitcoin.Transaction();
+  tx.addInput(Buffer.alloc(32, 1), 0);
+  tx.addOutput(Buffer.from(BUYER_SCRIPT, "hex"), 200_000n);
+  const service = (BitcoinTransactionBuilder as any).commonUtxoService;
+  const fetchStub = stubMempool();
+  const outputStub = stub(
+    service,
+    "getSpecificUTXO",
+    () => Promise.resolve(null) as any,
+  );
+  const rawStub = stub(
+    service,
+    "getRawTransactionHex",
+    () => Promise.resolve(tx.toHex()) as any,
+  );
+  try {
+    const sale = await withEnv(
+      BITCOIN,
+      () =>
+        BitcoinTransactionBuilder.completePSBT(
+          offer,
+          `${BUYER_TXID}:0`,
+          BUYER,
+          5,
+        ),
+    );
+    assertEquals(bitcoin.Psbt.fromHex(sale.completedPsbt).txInputs.length, 2);
+  } finally {
+    rawStub.restore();
+    outputStub.restore();
+    fetchStub.restore();
+  }
 });
