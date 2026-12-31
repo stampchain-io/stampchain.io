@@ -93,6 +93,26 @@ export interface XcpBalanceOptions {
   showUnconfirmed?: boolean; // Include mempool results
 }
 
+/**
+ * Path segment for an address in a Counterparty API request path.
+ */
+export function xcpAddressPath(address: string): string {
+  return encodeURIComponent(String(address));
+}
+
+const UTXO_ID = /^[0-9a-fA-F]{64}:\d+$/;
+
+/**
+ * Path segment for a UTXO ("txid:vout") in a Counterparty API request path.
+ * The txid must be 64 hex characters and the vout a whole number.
+ */
+export function xcpUtxoPath(utxo: string): string {
+  if (typeof utxo !== "string" || !UTXO_ID.test(utxo)) {
+    throw new Error("Invalid UTXO. Expected format: 'txid:vout'");
+  }
+  return utxo;
+}
+
 export function normalizeFeeRate(params: {
   satsPerKB?: number;
   satsPerVB?: number;
@@ -837,7 +857,7 @@ export class CounterpartyApiManager {
     utxoOnly: boolean = false,
     options: XcpBalanceOptions = {},
   ): Promise<{ balances: XcpBalance[]; total: number; next_cursor?: string }> {
-    const baseEndpoint = `/addresses/${address}/balances`;
+    const baseEndpoint = `/addresses/${xcpAddressPath(address)}/balances`;
     const endpoint = cpid ? `${baseEndpoint}/${cpid}` : baseEndpoint;
 
     const defaultParams = new URLSearchParams();
@@ -956,7 +976,7 @@ export class CounterpartyApiManager {
    * rather than paying for an unknown UTXO.
    */
   static async getUtxoBalances(utxo: string): Promise<XcpBalance[]> {
-    const endpoint = `/utxos/${utxo}/balances`;
+    const endpoint = `/utxos/${xcpUtxoPath(utxo)}/balances`;
     const response = await fetchXcpV2WithCache<any>(
       endpoint,
       new URLSearchParams([["limit", "50"]]),
@@ -1029,7 +1049,7 @@ export class CounterpartyApiManager {
     node: (typeof XCP_V2_NODES)[number],
     address: string,
   ): Promise<Set<string>> {
-    const endpoint = `/addresses/${encodeURIComponent(address)}/balances`;
+    const endpoint = `/addresses/${xcpAddressPath(address)}/balances`;
     const pageSize = STAMP_FILTER_PAGE_SIZE;
     const utxos = new Set<string>();
     let cursor: string | null = null;
@@ -1454,7 +1474,7 @@ export class CounterpartyApiManager {
       show_unconfirmed?: boolean;
     } = {},
   ): Promise<any> {
-    const endpoint = `/addresses/${address}/compose/dispense`;
+    const endpoint = `/addresses/${xcpAddressPath(address)}/compose/dispense`;
     const queryParams = new URLSearchParams();
 
     queryParams.append("dispenser", dispenser);
@@ -1605,7 +1625,7 @@ export class CounterpartyApiManager {
       show_unconfirmed?: boolean;
     } = {},
   ): Promise<any> {
-    const endpoint = `/addresses/${address}/compose/send`;
+    const endpoint = `/addresses/${xcpAddressPath(address)}/compose/send`;
     const queryParams = new URLSearchParams();
 
     queryParams.append("destination", destination);
@@ -1687,7 +1707,7 @@ export class CounterpartyApiManager {
     quantity: number,
     options: ComposeAttachOptions = {},
   ): Promise<any> {
-    const endpoint = `/addresses/${address}/compose/attach`;
+    const endpoint = `/addresses/${xcpAddressPath(address)}/compose/attach`;
     const queryParams = new URLSearchParams();
 
     queryParams.append("asset", asset);
@@ -1782,7 +1802,7 @@ export class CounterpartyApiManager {
     destination: string,
     options: ComposeDetachOptions = {},
   ): Promise<any> {
-    const endpoint = `/utxos/${utxo}/compose/detach`;
+    const endpoint = `/utxos/${xcpUtxoPath(utxo)}/compose/detach`;
     const queryParams = new URLSearchParams();
 
     // Required parameters
@@ -1900,7 +1920,7 @@ export class CounterpartyApiManager {
       show_unconfirmed?: boolean;
     } = {},
   ): Promise<any> {
-    const endpoint = `/addresses/${address}/compose/dispenser`;
+    const endpoint = `/addresses/${xcpAddressPath(address)}/compose/dispenser`;
     const queryParams = new URLSearchParams();
 
     queryParams.append("asset", asset);
@@ -2003,7 +2023,7 @@ export class CounterpartyApiManager {
       show_unconfirmed?: boolean;
     } = {},
   ): Promise<any> {
-    const endpoint = `/addresses/${address}/compose/fairmint`;
+    const endpoint = `/addresses/${xcpAddressPath(address)}/compose/fairmint`;
     const queryParams = new URLSearchParams();
 
     queryParams.append("asset", asset);
@@ -2245,7 +2265,7 @@ export class CounterpartyApiManager {
       );
     }
 
-    const endpoint = `/addresses/${address}/compose/issuance`;
+    const endpoint = `/addresses/${xcpAddressPath(address)}/compose/issuance`;
     const queryParams = new URLSearchParams();
 
     // Add required parameters
@@ -2433,7 +2453,7 @@ export class CounterpartyApiManager {
       show_unconfirmed?: boolean;
     } = {},
   ): Promise<{ dispensers: Dispenser[]; total: number }> {
-    const endpoint = `/addresses/${address}/dispensers`;
+    const endpoint = `/addresses/${xcpAddressPath(address)}/dispensers`;
     const queryParams = new URLSearchParams();
 
     // Add optional parameters if they exist
