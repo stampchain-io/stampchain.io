@@ -1,0 +1,69 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Ingress of the stampchain.io prod ALB security group (Cloudflare ranges only)
+# Adopt the existing group with a CloudFormation resource IMPORT change set; do not create it.
+# Review the change set first. It must show an import and no rule change.
+# Ranges: https://www.cloudflare.com/ips-v4 and /ips-v6 (as of 2026-12-31).
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: VPC of the existing group
+Resources:
+  AlbIngressSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      GroupName: "stamps-app-prod-PublicHTTPLoadBalancerSecurityGroup-1WBUQX0RH82MZ"
+      GroupDescription: "HTTP access to the public facing load balancer"
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "173.245.48.0/20", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "103.21.244.0/22", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "103.22.200.0/22", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "103.31.4.0/22", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "141.101.64.0/18", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "108.162.192.0/18", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "190.93.240.0/20", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "188.114.96.0/20", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "197.234.240.0/22", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "198.41.128.0/17", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "162.158.0.0/15", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "104.16.0.0/13", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "104.24.0.0/14", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "172.64.0.0/13", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: "131.0.72.0/22", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIpv6: "2400:cb00::/32", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIpv6: "2606:4700::/32", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIpv6: "2803:f800::/32", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIpv6: "2405:b500::/32", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIpv6: "2405:8100::/32", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIpv6: "2a06:98c0::/29", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIpv6: "2c0f:f248::/32", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "173.245.48.0/20", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "103.21.244.0/22", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "103.22.200.0/22", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "103.31.4.0/22", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "141.101.64.0/18", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "108.162.192.0/18", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "190.93.240.0/20", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "188.114.96.0/20", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "197.234.240.0/22", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "198.41.128.0/17", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "162.158.0.0/15", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "104.16.0.0/13", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "104.24.0.0/14", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "172.64.0.0/13", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: "131.0.72.0/22", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIpv6: "2400:cb00::/32", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIpv6: "2606:4700::/32", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIpv6: "2803:f800::/32", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIpv6: "2405:b500::/32", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIpv6: "2405:8100::/32", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIpv6: "2a06:98c0::/29", Description: "Cloudflare t2280u" }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIpv6: "2c0f:f248::/32", Description: "Cloudflare t2280u" }
+      SecurityGroupEgress:
+        - { IpProtocol: "-1", CidrIp: "0.0.0.0/0" }
+      Tags:
+        - { Key: "copilot-application", Value: "stamps-app" }
+        - { Key: "Name", Value: "copilot-stamps-app-prod-lb-http" }
+        - { Key: "copilot-environment", Value: "prod" }
