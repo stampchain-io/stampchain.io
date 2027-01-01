@@ -47,6 +47,7 @@ export function SRC20DeployTool(
     handleChangeFee,
     handleInputChange,
     handleSubmit,
+    validateForm,
     isSubmitting,
     submissionMessage,
     apiError,
@@ -55,6 +56,8 @@ export function SRC20DeployTool(
 
   /* ===== LOCAL STATE ===== */
   const [fileUploadError, setFileUploadError] = useState<string | null>(null);
+  const [isPreparing, setIsPreparing] = useState(false);
+  const submissionInProgress = useRef(false);
   const [tosAgreed, setTosAgreed] = useState(false);
   const [tooltipPosition, setTooltipPosition] = useState({ x: 0, y: 0 });
   const [isUploadTooltipVisible, setIsUploadTooltipVisible] = useState(false);
@@ -116,6 +119,7 @@ export function SRC20DeployTool(
       showConnectModal();
       return;
     }
+    if (!validateForm()) return;
     try {
       // Get exact fees before final submission
       const exactFees = await estimateExact();
@@ -159,84 +163,77 @@ export function SRC20DeployTool(
   };
 
   /* ===== FILE UPLOAD HANDLER ===== */
-  const handleFileUpload = (file: File) => {
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onloadend = async () => {
-      const base64String = reader.result as string;
-
-      try {
-        const csrfToken = await getCSRFToken();
-
-        logger.debug("stamps", {
-          message: "Preparing background image upload",
-          tick: formState.token,
-          fileSize: file.size,
-          mimeType: file.type,
-          csrfTokenPresent: !!csrfToken,
-          csrfTokenPreview: csrfToken ? csrfToken.slice(0, 10) + "..." : "none",
-        });
-
-        const response = await axiod.post<UploadResponse>(
-          "/api/internal/src20Background",
-          {
-            fileData: base64String,
-            tick: formState.token,
-          },
-          {
-            headers: {
-              "Content-Type": "application/json",
-              "X-CSRF-Token": csrfToken,
-            },
-          },
-        );
-
-        if (!response.data.success) {
-          throw new Error(response.data.message || "Upload failed");
-        }
-
-        logger.debug("stamps", {
-          message: "Background image uploaded successfully",
-          tick: formState.token,
-          url: response.data.url,
-        });
-      } catch (error) {
-        // Improved error logging
-        const errorMessage = error instanceof Error
-          ? error.message
-          : (error as { response?: { data?: { message?: string } } })?.response
-            ?.data?.message ||
-            "Unknown error";
-
-        logger.error("stamps", {
-          message: "Background image upload failed",
-          error: errorMessage,
-          tick: formState.token,
-          details: error instanceof Error ? error.stack : undefined,
-        });
-
-        setFileUploadError(
-          // `File upload failed: ${errorMessage}. The deployment will continue without the background image.`,
-          `File upload failed: The deployment will continue without the background image.`,
-        );
-      }
-    };
-
-    reader.onerror = (error) => {
-      logger.error("stamps", {
-        message: "Failed to read image file",
-        error: error,
-        tick: formState.token,
+  const handleFileUpload = async (file: File) => {
+    setFileUploadError(null);
+    try {
+      const base64String = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.onerror = () =>
+          reject(new Error("Failed to read the image file"));
+        reader.onabort = () =>
+          reject(new Error("Image file reading cancelled"));
+        reader.readAsDataURL(file);
       });
-      setFileUploadError("Failed to read the image file");
-    };
+      const csrfToken = await getCSRFToken();
 
-    reader.readAsDataURL(file);
+      logger.debug("stamps", {
+        message: "Preparing background image upload",
+        tick: formState.token,
+        fileSize: file.size,
+        mimeType: file.type,
+        csrfTokenPresent: !!csrfToken,
+        csrfTokenPreview: csrfToken ? csrfToken.slice(0, 10) + "..." : "none",
+      });
+
+      const response = await axiod.post<UploadResponse>(
+        "/api/internal/src20Background",
+        {
+          fileData: base64String,
+          tick: formState.token,
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRF-Token": csrfToken,
+          },
+        },
+      );
+
+      if (!response.data.success) {
+        throw new Error(response.data.message || "Upload failed");
+      }
+
+      logger.debug("stamps", {
+        message: "Background image uploaded successfully",
+        tick: formState.token,
+        url: response.data.url,
+      });
+    } catch (error) {
+      // Improved error logging
+      const errorMessage = error instanceof Error
+        ? error.message
+        : (error as { response?: { data?: { message?: string } } })?.response
+          ?.data?.message ||
+          "Unknown error";
+
+      logger.error("stamps", {
+        message: "Background image upload failed",
+        error: errorMessage,
+        tick: formState.token,
+        details: error instanceof Error ? error.stack : undefined,
+      });
+
+      setFileUploadError(
+        // `File upload failed: ${errorMessage}. The deployment will continue without the background image.`,
+        `File upload failed: The deployment will continue without the background image.`,
+      );
+    }
   };
 
   /* ===== SUBMIT HANDLER ===== */
   const handleSubmitWithUpload = async () => {
+    if (submissionInProgress.current || isSubmitting) return;
     if (!isConnected) {
       logger.debug("stamps", {
         message: "Showing wallet connect modal - user not connected",
@@ -244,17 +241,19 @@ export function SRC20DeployTool(
       walletContext.showConnectModal();
       return;
     }
+    if (!validateForm()) return;
 
-    if (formState.file) {
-      try {
+    submissionInProgress.current = true;
+    setIsPreparing(true);
+    try {
+      if (formState.file) {
         await handleFileUpload(formState.file);
-      } catch (error) {
-        console.error("File upload error:", error);
-        // Continue with deployment even if file upload fails
       }
+      await handleDeployWithExactFees();
+    } finally {
+      submissionInProgress.current = false;
+      setIsPreparing(false);
     }
-
-    await handleDeployWithExactFees();
   };
 
   /* ===== ADANCED OPTIONS TOGGLE ===== */
@@ -446,13 +445,7 @@ export function SRC20DeployTool(
                 type="text"
                 placeholder="Ticker name"
                 value={formState.token}
-                onChange={(e) => {
-                  const newValue = (e.target as HTMLInputElement).value
-                    .toUpperCase();
-                  if (newValue !== formState.token) {
-                    handleInputChange(e, "token");
-                  }
-                }}
+                onChange={(value) => handleInputChange(value, "token")}
                 onBlur={() => handleInputBlur("token")}
                 error={formState.tokenError}
                 maxLength={5}
@@ -553,14 +546,12 @@ export function SRC20DeployTool(
               type="text"
               placeholder="EXTERNAL IMAGE LINK"
               value={formState.img || ""}
-              onChange={(e) => {
-                const value = (e.target as HTMLInputElement).value;
+              onChange={(value) => {
                 // If it's an st: reference and longer than allowed, normalize it
-                if (value.startsWith("st:") && value.length > 23) {
-                  const normalizedValue = `st:${value.substring(3, 23)}`;
-                  (e.target as HTMLInputElement).value = normalizedValue;
-                }
-                handleInputChange(e, "img");
+                const normalizedValue = value.startsWith("st:")
+                  ? value.slice(0, 23)
+                  : value;
+                handleInputChange(normalizedValue, "img");
               }}
               maxLength={32}
             />
@@ -580,8 +571,8 @@ export function SRC20DeployTool(
           handleChangeFee={handleChangeFee}
           type="src20"
           BTCPrice={formState.BTCPrice}
-          isSubmitting={isSubmitting}
-          onSubmit={handleDeployWithExactFees}
+          isSubmitting={isSubmitting || isPreparing}
+          onSubmit={handleSubmitWithUpload}
           onCancel={handleModalClose}
           buttonName={isConnected ? "DEPLOY" : "CONNECT WALLET"}
           tosAgreed={tosAgreed}
